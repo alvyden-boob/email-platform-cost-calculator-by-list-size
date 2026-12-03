@@ -1,0 +1,128 @@
+// The words the site's own code writes, in every language the site serves.
+//
+// Page copy lives in content/*.json. Everything else a visitor reads comes
+// from here: a tool's labels, buttons, placeholders, progress and result
+// states, error messages and their fixes, aria-labels, the header's and the
+// footer's own words. A component never writes a sentence inline.
+//
+// How a page uses it: the page (a server component) knows its language
+// (the resolved locale's code, or siteConfig.language) and passes
+// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
+// renders `t.someKey`. This module imports nothing, so a client component
+// that does import it ships only these strings, never lib/site-config.json.
+// A new language is then a data change: add its entry below and its pages
+// under /{code}/, and no component changes.
+
+/** Every string the site's code uses, in the primary language. */
+const primary = {
+  // chrome
+  skipToContent: "Skip to content",
+  navLabel: "Main navigation",
+  signIn: "Sign in",
+  signInUnavailable:
+    "Google sign-in is not connected yet. The calculator runs fine without an account.",
+  // the calculator
+  toolRegionLabel: "Email marketing cost calculator",
+  resultRegionLabel: "Your cost receipt",
+  receiptEmpty: "Your estimates print here.",
+  receiptTitle: "Cost estimate",
+  checkedLine: "Checked {date}",
+  captureStamp: "checked {date}",
+  contactsLabel: "Contacts on your list",
+  contactsHint: "",
+  sendsLabel: "Emails per month (optional)",
+  sendsHint: "Leave blank if you are not sure",
+  billingLabel: "Billing period",
+  billingMonthly: "Monthly",
+  billingYearly: "Yearly",
+  calculate: "Calculate my email costs",
+  calculateWaiting: "Enter your contact count",
+  calculating: "Printing the receipt…",
+  tryExample: "Try an example: {example}",
+  exampleInputs: "12,500 contacts, 10,000 emails",
+  reset: "Start over",
+  colMonthly: "Monthly",
+  colYearly: "Yearly",
+  totalMonthly: "Total, monthly billing",
+  totalYearly: "Total, yearly billing",
+  freeStamp: "free tier",
+  estimateStamp: "estimate",
+  confirmStamp: "confirm at checkout",
+  downloadCsv: "Download receipt (CSV)",
+  paywallTitle: "Saving and exporting need a paid plan",
+  paywallBody:
+    "The receipt stays on screen either way. The paid plans add saved scenarios, exports you can hand on, and alerts when a platform's published price changes.",
+  paywallCta: "See the plans",
+  usageLine: "{used} of 10 free calculations used this month",
+  usageOver:
+    "That is past the 10 free calculations this month. The receipt still prints; a paid plan adds saving and exports.",
+  validationContacts: "Enter your contact count to print the receipt.",
+  validationContactsRange: "Enter a contact count between 1 and 2,000,000.",
+  validationSends: "Monthly sends must be between 0 and 500,000.",
+  runtimeError: "The receipt could not be printed. Check your numbers and try again.",
+  toolNoteAria: "About this calculator",
+  // capture table
+  capturesSearchLabel: "Search the capture table",
+  capturesSearchPlaceholder: "Mailchimp, yearly, 97…",
+  capturesStatus: "{shown} of {total} captures shown",
+  capturesEmpty: "No capture matches that search.",
+  // media
+  mediaAlt: "A business owner at a desk comparing three platforms' pricing pages on paper.",
+  mediaCaption: "The desk where each vendor's pricing page was checked and dated on 2 December 2026.",
+  // contact form
+  contactNameLabel: "Your name",
+  contactNamePlaceholder: "Alex Rivera",
+  contactEmailLabel: "Your email",
+  contactEmailPlaceholder: "you@company.com",
+  contactMessageLabel: "What do you need?",
+  contactMessagePlaceholder: "Tell us what you were doing and what you expected.",
+  contactSubmit: "Send message",
+  contactSending: "Sending…",
+  contactOk: "Message stored. We read everything and reply within two business days.",
+  contactInvalid: "Check the highlighted fields and try again.",
+  contactError: "That did not go through. Check your connection and try again.",
+  // pricing page + section words the site's own code writes
+  capturedLine: "Captured {date} from each vendor's own pricing page",
+  tableCheckedLine: "Table checked {date}",
+  faqTitle: "Questions people ask this calculator",
+  closingTitle: "Run the numbers on your own list",
+  contactFormTitle: "Send us a message",
+  mostPopularBadge: "Most popular",
+  plansNotSelling: "Online checkout isn't open yet. While it's closed, the calculator itself stays free: no account, ten calculations a month.",
+  checkoutButton: "Start checkout — {plan}",
+  smsAddOn: "Include SMS in the estimate",
+  smsAddOnHint: "Where a vendor publishes SMS terms the figures change; where SMS is sold in-app only, the receipt says so.",
+  methodLabel: "Method",
+  noticesLabel: "Notices",
+} satisfies Record<string, string>;
+
+export type UiStringKey = keyof typeof primary;
+export type UiStrings = Record<UiStringKey, string>;
+
+/** Each secondary language, keyed by its locale code ("es", "pt"). Written
+ * for that market, not translated word for word: its examples, units and
+ * genres are the ones its visitors know. A key left out shows the primary
+ * text, which QA reports on that locale's pages. */
+const translations: Record<string, Partial<UiStrings>> = {};
+
+/** The strings of one language, the primary text filling any key it lacks. */
+export function uiStringsFor(language: string): UiStrings {
+  const code = (language || "").trim().toLowerCase();
+  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
+  return { ...primary, ...own } as UiStrings;
+}
+
+/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
+export function formatMessage(template: string, values: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
+}
+
+/** A number as this language writes it (1,234.5 or 1.234,5). */
+export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
+  return new Intl.NumberFormat(language || "en", options).format(value);
+}
+
+/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
+export function formatPrice(amount: number, currency: string, language: string): string {
+  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+}

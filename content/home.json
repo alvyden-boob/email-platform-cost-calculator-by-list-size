@@ -1,0 +1,179 @@
+{
+  "title": "Email Marketing Cost Calculator – Mailchimp, Brevo, Klaviyo",
+  "description": "Free email marketing cost calculator. Enter your contacts and sends to see what Mailchimp, Brevo and Klaviyo charge, each figure dated and sourced.",
+  "h1": "Email Marketing Cost Calculator",
+  "heroText": "Enter your contact count and monthly send volume, and this email marketing cost calculator shows what Mailchimp, Brevo and Klaviyo would charge you, monthly and yearly. Every figure comes from the platform's own published pricing page, with the date it was checked, so you are comparing real bills, not marketing pages. It runs in your browser, no sign-up needed, and the first 10 calculations each month are free.",
+  "ctas": [
+    {
+      "label": "Calculate my email costs",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the paid plans",
+      "href": "/pricing/",
+      "primary": false
+    },
+    {
+      "label": "Refund policy",
+      "href": "/refund-policy/",
+      "primary": false
+    },
+    {
+      "label": "Privacy policy",
+      "href": "/privacy/",
+      "primary": false
+    },
+    {
+      "label": "Terms of use",
+      "href": "/terms/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "What you enter, get back",
+      "body": "The calculator asks for the three things your platform bill actually depends on.",
+      "items": [
+        {
+          "title": "Your contact count",
+          "body": "Platforms price by how many contacts you store, in steps. Enter your list size and the calculator places you in each platform's price step, including the free tiers and their cutoffs: 250 contacts and 500 emails a month on Mailchimp, no contact cap on Brevo's free tier (300 emails a day) and 250 active profiles on Klaviyo."
+        },
+        {
+          "title": "Your monthly sends",
+          "body": "Some plans also cap how many emails you may send per month. Enter your volume and results show where your plan's send limit bites and when an upgrade is the cheaper path."
+        },
+        {
+          "title": "Billing period and extras",
+          "body": "Pick monthly or yearly billing and any add-ons, and the price updates to that exact configuration, annual discount applied where the platform offers one."
+        },
+        {
+          "title": "The answer",
+          "body": "You get three dated monthly and yearly figures side by side, plus free-tier cutoffs, overage warnings and any current promotion, so a sale price is never mistaken for the normal one."
+        }
+      ]
+    },
+    {
+      "id": "where-numbers-come-from",
+      "title": "Where the numbers come from",
+      "body": "Each figure is computed from the vendor's own pricing page, captured on 2 December 2026 and re-checked on 3 December 2026. The re-check caught Mailchimp's free cutoff moving from 500 contacts to 250; the correction is applied everywhere and logged in the [price-change log](/updates/). When a capture goes stale it is flagged, never silently reused.",
+      "items": [
+        {
+          "title": "Mailchimp",
+          "body": "Free plan up to 250 contacts and 500 emails a month — corrected on 3 December 2026 after the 2 December capture claimed 500; Essentials at $13.00/month for 12 months is the first paid step; Standard from $20.00/month for the first 12 months, with a 15% discount from 10,000 contacts, and overage fees once a limit is exceeded, per [Mailchimp's pricing page](https://mailchimp.com/pricing/) (checked 3 December 2026)."
+        },
+        {
+          "title": "Brevo",
+          "body": "Free plan (300 emails a day, about 9,000 a month), Starter $9/month or $97/year, Standard $18/month or $194/year, Professional $499/month or $5,389/year — each list placed by the catalog's contact caps per email-volume tier, per [Brevo's pricing page](https://www.brevo.com/pricing/) (checked 3 December 2026)."
+        },
+        {
+          "title": "Klaviyo",
+          "body": "Free plan up to 250 active profiles and 500 emails per month, with the first paid email step at $20/month for 251–500 active profiles; a 10,000-profile list runs roughly $150/month for email, per [Klaviyo's pricing page](https://www.klaviyo.com/pricing) (checked 3 December 2026). Klaviyo is running a limited-time $1 first month on an eligible plan — a promotion; the figures here are regular prices."
+        }
+      ]
+    },
+    {
+      "id": "free-vs-paid",
+      "title": "Free to use, with a paid planning layer",
+      "body": "The calculation itself is free arithmetic in your browser and costs you nothing but the 10-calculations-a-month limit. If you keep a planning file as your list grows, the paid plans add the parts a spreadsheet usually holds.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "Run the calculator without an account: any list size, all three platforms, dated figures, cutoff and overage warnings. Ten calculations a month, nothing saved."
+        },
+        {
+          "title": "Planner and Pro",
+          "body": "Saved scenarios you can revisit, side-by-side annual projections, exports you can hand to a boss or an accountant, and alerts when a platform's published price changes. [See the plans](/pricing/)."
+        }
+      ]
+    },
+    {
+      "id": "fees-note",
+      "title": "What these figures do and don't cover",
+      "body": "The estimates cover platform fees only: the subscription and sending charges each vendor publishes. They do not cover your obligations as a sender under rules such as the CAN-SPAM Act, and they are planning estimates, not a quote from any vendor. If a result looks wrong, [tell us](/contact/) with your inputs and the figure you expected, and we will re-check the source page."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this email marketing cost calculator really free?",
+      "answer": "Yes. The calculation runs in your browser and needs no account. You get ten calculations a month free; the paid plans are only for saving scenarios, exporting comparisons and price-change alerts, not for getting the basic answer."
+    },
+    {
+      "question": "How current are the prices it uses?",
+      "answer": "Email marketing pricing can move between monthly checks, so every result carries the date each figure was captured, and you judge freshness yourself. Anything older than a month is worth confirming at the vendor's checkout before you commit to a yearly plan. Moves we catch are recorded in the [price-change log](/updates/)."
+    },
+    {
+      "question": "Why Mailchimp, Brevo and Klaviyo only?",
+      "answer": "These are the three platforms the site covers at launch, chosen because they are the entry choices for small US businesses in the roughly 500 to 50,000 contact range the site serves. More platforms wait until their figures can be sourced as reliably as these three."
+    },
+    {
+      "question": "Does the result include taxes or add-ons like SMS?",
+      "answer": "Sales tax depends on your billing address and what each vendor charges it on, so the estimates exclude it. Your vendor's checkout shows the final taxed total before you pay. The SMS add-on checkbox works with what each vendor publishes: Klaviyo's per-message SMS rates are noted, Mailchimp sells SMS as in-app credit blocks with no published price, and Brevo's SMS add-on has no captured rate — the receipt says which."
+    },
+    {
+      "question": "What is the difference between yearly and monthly billing?",
+      "answer": "Where a platform discounts annual billing, the calculator applies it, so a yearly figure is what you would actually pay over twelve months on that plan. Comparing both periods on one screen shows when prepaying a year is worth it and when it is not."
+    },
+    {
+      "question": "Can I use this if my list is small, say under 300 contacts?",
+      "answer": "Yes. The calculator covers the free tiers too, including their cutoffs: Mailchimp's free plan stops at 250 contacts and 500 emails a month, Brevo doesn't cap contacts on its free plan but caps sending at 300 emails a day, and Klaviyo's free plan stops at 250 active profiles. The result tells you the first paid step above your list size, so you know the cost per contact of growth before it happens."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Email Marketing Cost Calculator",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web browser",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Planner",
+            "price": "9",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "19",
+            "priceCurrency": "USD"
+          }
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Email Marketing Cost Calculator"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this email marketing cost calculator really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The calculation runs in your browser and needs no account. You get ten calculations a month free; the paid plans are only for saving scenarios, exporting comparisons and price-change alerts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How current are the prices it uses?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every figure is captured from the platform's own pricing page and carries its capture date, currently 3 December 2026 — the re-check that day corrected Mailchimp's free cutoff from 500 to 250 contacts. Captures are re-checked monthly, and anything stale is flagged instead of reused."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+_(none yet)_
+
+## Never do
+_(none yet)_
+
+## Product decisions
+- 2026-12-03 · Maker chose build: On /pricing/, each paid card (Planner, Pro) carries a working checkout button in both Monthly and Yearly modes that starts /api/pay/checkout for that plan and b — why: The layer that caused the block is the frontend build, not an upstream decision. The blocking evidence is a build defect: the Worker's /api/pay/checkout flow is fully implemented (backend/pay.mjs lines 63-110) but /pricing/ renders "buttons (from run_46a0862b-1a7-infra-qa)
+- 2026-12-02 · Direction is "dated receipt ledger": deep petrol ground #0e2229, warm-paper receipt card #f4f1e8, amber accent #f5b31c, Bricolage Grotesque + Public Sans; signature is the dated receipt line-item with the "checked 2 Dec  — why: Owner verdict: only publish numbers computed from dated, cited captures of each vendor's pricing page; the look and the tool's answer format both express that. (from run_95a5b610-72d-design)
+
+## Open issues
+- 2026-12-03 · Vendor-fact rules the calculator must honor (fixed this run, re-verify monthly): Mailchimp free cutoff is 250 contacts (their live page said so on 3 Dec 2026, after our 2 Dec capture claimed 500); Brevo is modeled by con — why: The dated-receipt promise breaks if any receipt figure contradicts the vendor page it cites — the 500-contact claim was stale one day after its own capture date. (from run_46a0862b-1a7-infra-qa)
+- 2026-12-02 · render_draft on this site failed with site_browser_busy (no_free_browser) on 8 consecutive attempts across turns 1-3; the home draft is kept and passes self_check_draft clean, but was never seen as a picture. — why: Owner's Cloudflare browser concurrency, not a draft defect — next run should retry the render first thing instead of reworking the draft. (from run_95a5b610-72d-design)
+
+## Lessons
+- 2026-12-03 · Pricing cards shipped with no checkout buttons while the Worker's /api/pay/checkout flow was already complete — frontend rendered the plans without wiring the existing backend, so /pricing/ could not do its job even thou — why: QA run_46a0862b-1a7-infra-qa: buttons:[] on both paid cards in both billing modes; page.pricing blocked only on the missing call to action. (from run_46a0862b-1a7-infra-qa)

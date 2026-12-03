@@ -1,0 +1,54 @@
+{
+  "title": "Terms of Use – Email Marketing Cost Calculator",
+  "description": "The terms that govern use of the Email Marketing Cost Calculator: acceptable use, what the estimates are, and limits of liability.",
+  "h1": "Terms of Use",
+  "heroText": "By using this site you agree to these terms. They are short because the product is simple: a calculator over published prices, plus a paid planning layer.",
+  "ctas": [
+    {
+      "label": "Read the refund policy",
+      "href": "/refund-policy/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Use the site for planning your own email marketing costs. Don't scrape it at volumes that degrade it for others, don't resell its output as your own service, and don't attempt to break the paid plans' limits by automated means. We may suspend accounts that do."
+    },
+    {
+      "id": "estimates",
+      "title": "What the estimates are",
+      "body": "All figures are informational estimates computed from each vendor's published pricing pages on the date shown. They are not financial, legal or accounting advice, not a quote from any vendor, and not a guarantee of what any vendor will actually charge you. Vendors change prices; check the vendor's own page before you buy."
+    },
+    {
+      "id": "can-spam",
+      "title": "Platform fees only",
+      "body": "The estimates cover platform fees only. They do not address your legal obligations as a sender, such as the unsubscribe, identification and opt-in requirements of the CAN-SPAM Act or similar laws; meeting those is your responsibility with your own counsel, whichever platform you pick."
+    },
+    {
+      "id": "warranty",
+      "title": "No warranty",
+      "body": "The site is provided as is. We work hard to keep the captured figures correct and dated, but we don't warrant that they are complete, current at the moment you read them, or fit for your particular decision."
+    },
+    {
+      "id": "liability",
+      "title": "Limit of liability",
+      "body": "To the extent the law allows, our total liability for any claim connected to the site is capped at the amount you paid us in the twelve months before the claim, and we are not liable for lost profits or indirect damages."
+    },
+    {
+      "id": "termination",
+      "title": "Termination",
+      "body": "You can stop using the site at any time and cancel a subscription per the [refund and cancellation policy](/refund-policy/). We can suspend or terminate access for breach of these terms, and we will tell you why when we do."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Use",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Email Marketing Cost Calculator"
+    }
+  }
+}
