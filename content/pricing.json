@@ -73,6 +73,7 @@
       "table": {
         "caption": "What separates the plans",
         "columns": [
+          "",
           "Free",
           "Planner",
           "Pro"
@@ -82,6 +83,7 @@
             "cells": [
               "Calculations",
               "10 a month",
+              "No stated cap",
               "No stated cap"
             ],
             "status": "unconfirmed",
@@ -93,7 +95,8 @@
             "cells": [
               "Saved scenarios",
               "0",
-              "20"
+              "20",
+              "100"
             ],
             "status": "unconfirmed",
             "recordKey": "scenarios",
@@ -104,7 +107,8 @@
             "cells": [
               "Exports per month",
               "0",
-              "30"
+              "30",
+              "200"
             ],
             "status": "unconfirmed",
             "recordKey": "exports",
@@ -115,7 +119,8 @@
             "cells": [
               "Price-change alerts",
               "0",
-              "3 platforms"
+              "3 platforms",
+              "10 platforms"
             ],
             "status": "unconfirmed",
             "recordKey": "alerts",
@@ -126,6 +131,7 @@
             "cells": [
               "Side-by-side annual projections",
               "—",
+              "Yes",
               "Yes"
             ],
             "status": "unconfirmed",
@@ -137,15 +143,15 @@
             "cells": [
               "Branded PDF reports",
               "—",
-              "—"
+              "—",
+              "Yes"
             ],
             "status": "unconfirmed",
             "recordKey": "pdf",
             "observedAt": "2026-12-02",
             "sourceUrl": "https://site.example/pricing/"
           }
-        ],
-        "lastCheckedAt": "2026-12-02"
+        ]
       }
     },
     {

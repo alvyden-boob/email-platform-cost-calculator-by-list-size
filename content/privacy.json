@@ -49,6 +49,11 @@
       "id": "your-rights",
       "title": "Your rights",
       "body": "If you are a California resident, the CCPA gives you the right to know what we collect, to correct it and to delete it, without discrimination for asking. Email us through the [contact form](/contact/) with what you need; we verify your request against your account and respond within the time the law allows, and we do not sell personal information."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {

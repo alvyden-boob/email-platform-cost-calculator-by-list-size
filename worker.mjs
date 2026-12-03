@@ -1,3 +1,20 @@
+// Email Marketing Cost Calculator — the site's own Worker.
+//
+// Transport + security headers below were written with the platform's starter
+// and must stay behavior-identical (QA's check_transport probe measures them):
+//   - https_redirect: http → https once, 301 for GET/HEAD, 308 otherwise.
+//   - slash_redirect: a page without its trailing slash → 308 to the slash
+//     form (the assets layer answers 307; permanentRedirectStatus upgrades it).
+//   - hashed_asset_cache: /_next/static/ and /__shipsite/static/ are immutable.
+//   - preview_noindex: every preview page and redirect carries
+//     X-Robots-Tag: noindex, nofollow (production says neither).
+//   - security_headers: HSTS, nosniff, frame refusal in production, a CSP
+//     that never blocks what the site itself uses.
+//
+// The /api/* routes are the site's backend (backend/*.mjs): Google sign-in,
+// saved scenarios, the pay contract routes, first-party events and the
+// contact form. They run before the asset layer and are never redirected.
+
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -19,6 +36,12 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
+import { handleAuth } from "./backend/auth.mjs";
+import { handleScenarios } from "./backend/scenarios.mjs";
+import { handlePay } from "./backend/pay.mjs";
+import { handleMisc } from "./backend/misc.mjs";
+import { errorJson } from "./backend/util.mjs";
+
 const cspManifestCache = new WeakMap();
 
 function loadCspManifest(env, requestUrl) {
@@ -110,10 +133,53 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+async function handleApi(request, env, pathname, method) {
+  if (pathname.startsWith("/api/auth/")) return handleAuth(request, env, pathname);
+  if (pathname.startsWith("/api/scenarios")) return handleScenarios(request, env, pathname, method);
+  if (pathname.startsWith("/api/pay/")) return handlePay(request, env, pathname, method);
+  if (pathname.startsWith("/api/_site/")) return handleMisc(request, env, pathname, method);
+  return errorJson(404, "not_found");
+}
+
+// The headers every response carries, pages and API routes alike.
+function applySecurityHeaders(headers, env, request) {
+  const preview = env.SHIPSITE_ENVIRONMENT === "preview";
+  headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
+  headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+  headers.set("X-Content-Type-Options", "nosniff");
+  if (!preview) headers.set("X-Frame-Options", "DENY");
+  else headers.delete("X-Frame-Options");
+  headers.set("Referrer-Policy", referrerPolicyFor(request.url));
+  headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
+  if (preview) headers.set("X-Robots-Tag", "noindex, nofollow");
+  if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
+}
+
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
-    if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    if (secureUrl) {
+      const redirectHeaders = new Headers({ Location: secureUrl, "Cache-Control": "public, max-age=3600" });
+      if (env.SHIPSITE_ENVIRONMENT === "preview") redirectHeaders.set("X-Robots-Tag", "noindex, nofollow");
+      return new Response(null, { status: httpsRedirectStatus(request.method), headers: redirectHeaders });
+    }
+    const url = new URL(request.url);
+    if (url.pathname.startsWith("/api/")) {
+      let apiResponse;
+      try {
+        apiResponse = await handleApi(request, env, url.pathname, request.method);
+      } catch (error) {
+        console.error(`api-error:${url.pathname}: ${error?.message ?? error}`);
+        apiResponse = errorJson(500, "internal_error");
+      }
+      const apiHeaders = new Headers(apiResponse.headers);
+      applySecurityHeaders(apiHeaders, env, request);
+      return new Response(apiResponse.body, {
+        status: apiResponse.status,
+        statusText: apiResponse.statusText,
+        headers: apiHeaders,
+      });
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
@@ -126,15 +192,7 @@ export default {
     // without a declared type is served as plain text, so the block message
     // names an honest type and the 404 stays diagnosable as a 404.
     if (!headers.has("Content-Type")) headers.set("Content-Type", "text/plain; charset=utf-8");
-    const preview = env.SHIPSITE_ENVIRONMENT === "preview";
-    headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
-    headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
-    headers.set("X-Content-Type-Options", "nosniff");
-    if (!preview) headers.set("X-Frame-Options", "DENY");
-    else headers.delete("X-Frame-Options");
-    headers.set("Referrer-Policy", referrerPolicyFor(request.url));
-    headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
-    if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
+    applySecurityHeaders(headers, env, request);
     const enforceScriptSrc = String(env.CSP_SCRIPT_SRC ?? "").toLowerCase() === "enforce";
     if (enforceScriptSrc && (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {
       const manifest = await loadCspManifest(env, request.url);

@@ -21,6 +21,15 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-6f894022-5f4-email-platform.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_6f894022-5f4"
+
+# The site's own D1 database: sign-in sessions, the payment references,
+# contact messages, first-party events and saved scenarios. A separate
+# database per environment, so QA's test rows never reach visitors' data.
+[[d1_databases]]
+binding = "DB"
+database_name = "email-platform-calc-db-production"
+database_id = "c5097fe0-1310-43e6-b1df-7fc9dede0652"
 
 [env.preview]
 name = "shipsite-site-prj-6f894022-5f4-email-platform-preview"
@@ -41,6 +50,12 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-6f894022-5f4-email-platform.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_6f894022-5f4"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "email-platform-calc-db-preview"
+database_id = "9a076e09-34b0-474a-9e05-17e84fda2354"
 
 [env.production]
 name = "shipsite-site-prj-6f894022-5f4-email-platform"
@@ -61,3 +76,9 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-6f894022-5f4-email-platform.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_6f894022-5f4"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "email-platform-calc-db-production"
+database_id = "c5097fe0-1310-43e6-b1df-7fc9dede0652"

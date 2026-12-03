@@ -12,13 +12,83 @@
 // that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // chrome
+  skipToContent: "Skip to content",
+  navLabel: "Main navigation",
+  signIn: "Sign in",
+  signInUnavailable:
+    "Google sign-in is not connected yet. The calculator runs fine without an account.",
+  // the calculator
+  toolRegionLabel: "Email marketing cost calculator",
+  resultRegionLabel: "Your cost receipt",
+  receiptEmpty: "Your estimates print here.",
+  receiptTitle: "Cost estimate",
+  checkedLine: "Checked {date}",
+  captureStamp: "checked {date}",
+  contactsLabel: "Contacts on your list",
+  contactsHint: "e.g. 2,500",
+  sendsLabel: "Emails per month (optional)",
+  sendsHint: "Leave blank if you are not sure",
+  billingLabel: "Billing period",
+  billingMonthly: "Monthly",
+  billingYearly: "Yearly",
+  calculate: "Calculate my email costs",
+  calculateWaiting: "Enter your contact count",
+  calculating: "Printing the receipt…",
+  tryExample: "Try an example: {example}",
+  exampleInputs: "2,500 contacts, 2,000 emails",
+  reset: "Start over",
+  colMonthly: "Monthly",
+  colYearly: "Yearly",
+  totalMonthly: "Total, monthly billing",
+  totalYearly: "Total, yearly billing",
+  freeStamp: "free tier",
+  estimateStamp: "estimate",
+  confirmStamp: "confirm at checkout",
+  downloadCsv: "Download receipt (CSV)",
+  paywallTitle: "Saving and exporting need a paid plan",
+  paywallBody:
+    "The receipt stays on screen either way. The paid plans add saved scenarios, exports you can hand on, and alerts when a platform's published price changes.",
+  paywallCta: "See the plans",
+  usageLine: "{used} of 10 free calculations used this month",
+  usageOver:
+    "That is past the 10 free calculations this month. The receipt still prints; a paid plan adds saving and exports.",
+  validationContacts: "Enter your contact count to print the receipt.",
+  validationContactsRange: "Enter a contact count between 1 and 2,000,000.",
+  validationSends: "Monthly sends must be between 0 and 500,000.",
+  runtimeError: "The receipt could not be printed. Check your numbers and try again.",
+  toolNoteAria: "About this calculator",
+  // capture table
+  capturesSearchLabel: "Search the capture table",
+  capturesSearchPlaceholder: "Mailchimp, yearly, 97…",
+  capturesStatus: "{shown} of {total} captures shown",
+  capturesEmpty: "No capture matches that search.",
+  // media
+  mediaAlt: "A business owner at a desk comparing three platforms' pricing pages on paper.",
+  mediaCaption: "The desk where each vendor's pricing page was checked and dated on 2 December 2026.",
+  // contact form
+  contactNameLabel: "Your name",
+  contactNamePlaceholder: "Alex Rivera",
+  contactEmailLabel: "Your email",
+  contactEmailPlaceholder: "you@company.com",
+  contactMessageLabel: "What do you need?",
+  contactMessagePlaceholder: "Tell us what you were doing and what you expected.",
+  contactSubmit: "Send message",
+  contactSending: "Sending…",
+  contactOk: "Message stored. We read everything and reply within two business days.",
+  contactInvalid: "Check the highlighted fields and try again.",
+  contactError: "That did not go through. Check your connection and try again.",
+  // pricing page + section words the site's own code writes
+  capturedLine: "Captured {date} from each vendor's own pricing page",
+  tableCheckedLine: "Table checked {date}",
+  faqTitle: "Questions people ask this calculator",
+  closingTitle: "Run the numbers on your own list",
+  contactFormTitle: "Send us a message",
+  mostPopularBadge: "Most popular",
+  plansNotSelling: "Online checkout isn't open yet. While it's closed, the calculator itself stays free: no account, ten calculations a month.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
@@ -28,8 +98,7 @@ export type UiStrings = Record<UiStringKey, string>;
  * for that market, not translated word for word: its examples, units and
  * genres are the ones its visitors know. A key left out shows the primary
  * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
+const translations: Record<string, Partial<UiStrings>> = {};
 
 /** The strings of one language, the primary text filling any key it lacks. */
 export function uiStringsFor(language: string): UiStrings {
