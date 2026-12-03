@@ -38,7 +38,7 @@
       "items": [
         {
           "title": "Your contact count",
-          "body": "Platforms price by how many contacts you store, in steps. Enter your list size and the calculator places you in each platform's price step, including the free tiers and their cutoffs: 500 contacts on Mailchimp, unlimited contacts on Brevo (300 emails/day) and 250 active profiles on Klaviyo."
+          "body": "Platforms price by how many contacts you store, in steps. Enter your list size and the calculator places you in each platform's price step, including the free tiers and their cutoffs: 500 contacts on Mailchimp, no contact cap on Brevo's free tier (300 emails a day) and 250 active profiles on Klaviyo."
         },
         {
           "title": "Your monthly sends",
@@ -117,7 +117,7 @@
     },
     {
       "question": "Can I use this if my list is small, say under 500 contacts?",
-      "answer": "Yes. The calculator covers the free tiers too, including their cutoffs: Mailchimp's free plan stops at 500 contacts, Brevo's stores unlimited contacts but caps sending at 300 emails a day, and Klaviyo's free plan stops at 250 active profiles. The result tells you the first paid step above your list size so you know what growth costs before it happens."
+      "answer": "Yes. The calculator covers the free tiers too, including their cutoffs: Mailchimp's free plan stops at 500 contacts, Brevo doesn't cap contacts on its free plan but caps sending at 300 emails a day, and Klaviyo's free plan stops at 250 active profiles. The result tells you the first paid step above your list size so you know what growth costs before it happens."
     }
   ],
   "schema": {

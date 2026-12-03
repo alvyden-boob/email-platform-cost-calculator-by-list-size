@@ -67,6 +67,19 @@ export function CaptureTable({
           }),
         );
         setDataState("success");
+      } else if (query.trim() === "") {
+        setTable({
+          columns: dataset.columns,
+          rows: dataset.rows.map((cells) => ({ cells })),
+          total: dataset.rows.length,
+        });
+        setStatus(
+          formatMessage(t.capturesStatus, {
+            shown: dataset.rows.length,
+            total: dataset.rows.length,
+          }),
+        );
+        setDataState("success");
       } else {
         setTable(null);
         setStatus(t.capturesEmpty);
@@ -84,6 +97,7 @@ export function CaptureTable({
       data-capability="pricing-captures"
       data-operation="dataset-query"
       data-state={dataState}
+      data-jtbd-output="captures"
     >
       <div className="capture-table__bar">
         <label className="field-label" htmlFor="capture-search">
@@ -93,6 +107,7 @@ export function CaptureTable({
           id="capture-search"
           className="input capture-table__input"
           type="search"
+          data-jtbd-action="capture-search"
           value={query}
           placeholder={t.capturesSearchPlaceholder}
           onChange={(event) => setQuery(event.target.value)}

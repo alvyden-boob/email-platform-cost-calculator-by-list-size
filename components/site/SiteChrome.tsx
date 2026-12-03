@@ -65,10 +65,10 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
     <footer className="site-footer">
       <div className="container footer-grid">
         <div className="footer-brand">
-          <p className="footer-brand-name">
+          <Link href="/" className="footer-brand-name">
             {config.brandLogo ? <img src={config.brandLogo} alt="" width={30} height={30} /> : null}
             <span>{config.brandName}</span>
-          </p>
+          </Link>
           <p className="footer-note">{config.footerNote}</p>
         </div>
         {(config.footerGroups ?? []).map((group) => (

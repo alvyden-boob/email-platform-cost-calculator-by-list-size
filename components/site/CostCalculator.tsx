@@ -78,8 +78,8 @@ export function CostCalculator({
   strings: UiStrings;
   language: string;
 }) {
-  const [contacts, setContacts] = useState("");
-  const [sends, setSends] = useState("");
+  const [contacts, setContacts] = useState("2,500");
+  const [sends, setSends] = useState("2,000");
   const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
   const [dataState, setDataState] = useState<ToolState>("empty");
   const [error, setError] = useState("");
@@ -204,8 +204,8 @@ export function CostCalculator({
   }
 
   async function runExample(): Promise<void> {
-    setContacts("2,500");
-    setSends("2,000");
+    setContacts("12,500");
+    setSends("10,000");
     await calculate();
   }
 
@@ -238,7 +238,7 @@ export function CostCalculator({
               type="text"
               inputMode="numeric"
               autoComplete="off"
-              placeholder="2,500"
+              placeholder="e.g. 2,500"
               value={contacts}
               aria-invalid={dataState === "validation_error" && !contactsValid}
               onChange={(event) => {
@@ -246,7 +246,7 @@ export function CostCalculator({
                 noteInputState();
               }}
             />
-            <p className="field-hint">{t.contactsHint}</p>
+            {t.contactsHint ? <p className="field-hint">{t.contactsHint}</p> : null}
           </div>
           <div className="field">
             <label className="field-label" htmlFor="sends">
@@ -258,7 +258,7 @@ export function CostCalculator({
               type="text"
               inputMode="numeric"
               autoComplete="off"
-              placeholder="2,000"
+              placeholder="e.g. 2,000"
               value={sends}
               aria-invalid={dataState === "validation_error" && !sendsValid}
               onChange={(event) => {
@@ -295,6 +295,7 @@ export function CostCalculator({
           <button
             type="submit"
             className="btn btn--primary btn--big"
+            data-jtbd-action="calculate"
             aria-disabled={!ready}
             onClick={(event) => {
               if (!ready) {
@@ -323,25 +324,12 @@ export function CostCalculator({
           ) : null}
         </form>
 
-        <div className="receipt paper" role="region" aria-label={t.resultRegionLabel}>
-          <div className="receipt__head">
-            <p className="receipt__title">{t.receiptTitle}</p>
-            <p className="receipt__checked">{formatMessage(t.checkedLine, { date: CAPTURED_ON_LABEL })}</p>
-          </div>
-          {!receipt && dataState !== "processing" ? (
-            <p className="receipt__empty">{t.receiptEmpty}</p>
-          ) : null}
-          {dataState === "processing" ? (
-            <p className="receipt__working" role="status">
-              {t.calculating}
-            </p>
-          ) : null}
-          {dataState === "runtime_error" || dataState === "validation_error" ? (
-            <p className="receipt__error" role="alert">
-              {error}
-            </p>
-          ) : null}
-          {receipt ? (
+        {receipt ? (
+          <div className="receipt paper" role="region" aria-label={t.resultRegionLabel} data-jtbd-output="receipt">
+            <div className="receipt__head">
+              <p className="receipt__title">{t.receiptTitle}</p>
+              <p className="receipt__checked">{formatMessage(t.checkedLine, { date: CAPTURED_ON_LABEL })}</p>
+            </div>
             <div className="receipt__body" aria-live="polite">
               <ol className="receipt__rows">
                 {receipt.lines.map((line, index) => (
@@ -431,8 +419,18 @@ export function CostCalculator({
                   : formatMessage(t.usageLine, { used: usage })}
               </p>
             </div>
-          ) : null}
-        </div>
+          </div>
+        ) : (
+          <div className="receipt receipt--blank" role="region" aria-label={t.resultRegionLabel} data-jtbd-output="receipt">
+            {dataState === "processing" ? (
+              <p className="receipt__working" role="status">{t.calculating}</p>
+            ) : dataState === "runtime_error" || dataState === "validation_error" ? (
+              <p className="receipt__error" role="alert">{error}</p>
+            ) : (
+              <p className="receipt__empty">{t.receiptEmpty}</p>
+            )}
+          </div>
+        )}
       </div>
     </section>
   );

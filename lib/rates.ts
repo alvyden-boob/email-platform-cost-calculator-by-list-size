@@ -99,7 +99,7 @@ function mailchimpQuote(contacts: number, sends: number | null): PlatformQuote {
 }
 
 /**
- * Brevo — priced by monthly send volume; contacts are unlimited.
+ * Brevo — priced by monthly send volume; contacts are uncapped.
  * Captured 2 Dec 2026: Free plan (300 emails a day); Starter $9/mo or $97/yr;
  * Standard $18/mo or $194/yr; Professional $499/mo or $5,389/yr.
  * Starter's $97 annual price is the vendor's own captured figure.
@@ -108,7 +108,7 @@ function brevoQuote(contacts: number, sends: number | null): PlatformQuote {
   void contacts; // Brevo does not price by contacts
   const volume = sends ?? 0;
   if (volume <= 300) {
-    const notes = ["Free tier covers 300 emails a day on an unlimited contact list (captured 2 Dec 2026)."];
+    const notes = ["Free tier covers 300 emails a day with no contact cap (captured 2 Dec 2026)."];
     if (sends === null) notes.push("Enter your monthly send volume to check it against Brevo's Free plan.");
     return {
       vendor: BREVO.vendor,
