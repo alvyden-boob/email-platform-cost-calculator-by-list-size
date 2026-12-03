@@ -5,9 +5,14 @@
 // approved plan copy: the intro price is the headline with the regular price
 // struck beside it and the "then" line under it; annual plans show their
 // monthly equivalent with the saving and the billed line beside it.
+//
+// The site launches free first: while the payment platform is not connected
+// the paid cards carry no checkout control and no link into /api/pay — only a
+// "Coming soon" marker. The ?checkout=closed notice below stays for a visitor
+// who opens a checkout address directly and is redirected back here.
 
 import { useEffect, useState } from "react";
-import { formatMessage, type UiStrings } from "../../lib/ui-strings";
+import { type UiStrings } from "../../lib/ui-strings";
 
 export type PlanCard = {
   id: string;
@@ -49,9 +54,9 @@ function PlanCardView({ card, hidden, strings: t }: { card: PlanCard; hidden: bo
       <p className="plan-specs">{card.specs}</p>
       {card.tail ? <p className="plan-tail">{card.tail}</p> : null}
       {card.id !== "free" ? (
-        <a className="btn btn--primary plan-buy" href={`/api/pay/checkout?plan=${card.id}`}>
-          {formatMessage(t.checkoutButton, { plan: card.title })}
-        </a>
+        <p className="price-chip">
+          <span className="stamp stamp--soon">{t.planComingSoon}</span>
+        </p>
       ) : null}
     </article>
   );

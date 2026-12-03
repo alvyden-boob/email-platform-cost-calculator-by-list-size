@@ -1,10 +1,9 @@
 // The pricing page: three cards side by side with the monthly/annual toggle
 // (it opens on monthly, per the pricing contract), the separating limits as
 // one table, the most-popular note, the FAQ, and one action back to the
-// calculator. Every paid card carries its checkout button aimed at the
-// Worker's /api/pay/checkout for that plan and billing period; while the
-// payment platform is not connected the Worker redirects the click back here
-// with ?checkout=closed and the cards' notice says so in plain words.
+// calculator. The site launches free first: until the payment platform is
+// connected the paid cards carry no checkout control and no link into
+// /api/pay — only a "Coming soon" marker.
 
 import pricingContent from "../../content/pricing.json";
 import Link from "next/link";

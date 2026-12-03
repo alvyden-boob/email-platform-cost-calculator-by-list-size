@@ -89,6 +89,7 @@ const primary = {
   contactFormTitle: "Send us a message",
   mostPopularBadge: "Most popular",
   plansNotSelling: "Online checkout isn't open yet. While it's closed, the calculator itself stays free: no account, ten calculations a month.",
+  planComingSoon: "Coming soon",
   checkoutButton: "Start checkout — {plan}",
   smsAddOn: "Include SMS in the estimate",
   smsAddOnHint: "Where a vendor publishes SMS terms the figures change; where SMS is sold in-app only, the receipt says so.",

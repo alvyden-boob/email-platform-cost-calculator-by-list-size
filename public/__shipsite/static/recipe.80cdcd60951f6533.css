@@ -244,6 +244,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
   font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
 }
 .stamp--outline { background: transparent; border: 1px solid var(--accent); color: var(--accent); }
+.stamp--soon { background: var(--amber-dark-bg); color: var(--amber-dark-text); border: 1px solid var(--paper-line-strong); }
 .receipt-total { display: flex; align-items: baseline; gap: 10px; margin-top: 10px; padding-top: 14px; border-top: 2px dashed var(--paper-line); }
 .receipt-total-label { font-weight: 700; }
 .receipt-total-amount { margin-left: auto; font-family: var(--font-display); font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
