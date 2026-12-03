@@ -404,6 +404,10 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .receipt.paper { display: flex; flex-direction: column; }
 .receipt__empty { margin: 16px 0 0; padding-top: 0; color: rgba(14, 34, 41, 0.78); font-size: var(--fs-small); }
 /* Capture source links sit apart so they never read as one word. */
+/* The checked line is a wrapping row so the date span and the source links
+   keep a real gap between them instead of running together ("…pricing page
+   Mailchimp pricing"). */
+.capture-table__checked { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
 .capture-table__sources { display: inline-flex; flex-wrap: wrap; gap: 6px 16px; }
 
 @media (prefers-reduced-motion: reduce) {

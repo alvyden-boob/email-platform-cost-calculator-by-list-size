@@ -6,7 +6,7 @@
 // runner only filters them. Every word the table itself prints comes from
 // ui-strings; the data comes from the approved copy.
 
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { capabilityContracts, capabilityRunners } from "../../lib/capabilities";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 
@@ -129,14 +129,16 @@ export function CaptureTable({
         <span>
           <time dateTime={dataset.lastCheckedAt}>
             {formatMessage(t.capturedLine, { date: humanDate(dataset.lastCheckedAt) })}
-          </time>
+          </time>{" "}
         </span>
         {sources && sources.length > 0 ? (
           <span className="capture-table__sources">
             {sources.map((source) => (
-              <a key={source.href} href={source.href} target="_blank" rel="noopener">
-                {source.label}
-              </a>
+              <Fragment key={source.href}>
+                <a href={source.href} target="_blank" rel="noopener">
+                  {source.label}
+                </a>{" "}
+              </Fragment>
             ))}
           </span>
         ) : null}

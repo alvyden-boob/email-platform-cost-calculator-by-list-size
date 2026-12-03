@@ -16,7 +16,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
-import { NavLinks } from "./NavClient";
 
 export type SiteHeaderProps = {
   config: SiteConfig;
@@ -39,7 +38,22 @@ export function SiteHeader({ config, currentPath }: SiteHeaderProps) {
             {config.brandLogo ? <img src={config.brandLogo} alt="" width={30} height={30} /> : null}
             <span>{config.brandName}</span>
           </Link>
-          <NavLinks items={config.nav} label={t.navLabel} currentPath={path} />
+          <nav className="main-nav" aria-label={t.navLabel}>
+            {config.nav.map((item) => {
+              const current =
+                path === item.href || (item.href !== "/" && path.startsWith(item.href));
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="nav-link"
+                  aria-current={current ? "page" : undefined}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
         </div>
       </header>
     </>
