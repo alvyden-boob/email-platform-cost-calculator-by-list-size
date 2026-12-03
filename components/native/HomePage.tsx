@@ -66,7 +66,7 @@ const captureSources = rateCaptures.map((capture) => ({
 export default function HomePage() {
   return (
     <>
-      <SiteHeader />
+      <SiteHeader config={config} />
       <main id="main">
         <div className="container">
           <div className="home-top">
@@ -191,7 +191,7 @@ export default function HomePage() {
           </section>
         </div>
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }

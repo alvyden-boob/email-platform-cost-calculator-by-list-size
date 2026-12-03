@@ -28,7 +28,7 @@ const t = uiStringsFor(config.language ?? "en");
 export function LegalDoc({ doc }: { doc: LegalContent }) {
   return (
     <>
-      <SiteHeader />
+      <SiteHeader config={config} />
       <main id="main" className="legal-page">
         <div className="container">
           <header className="legal-hero">
@@ -64,7 +64,7 @@ export function LegalDoc({ doc }: { doc: LegalContent }) {
           </div>
         </div>
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }

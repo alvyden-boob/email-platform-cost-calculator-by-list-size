@@ -1,19 +1,33 @@
+"use client";
+
 // The site's shared chrome: one header and one footer every page renders.
-// The look lives in the site's recipe sheet (components/native/recipe-styles.ts);
-// this file only carries the structure and the approved config's data.
+// The header is a client component because aria-current needs the live
+// pathname (usePathname); pages hand the site config in as a prop - a client
+// component never imports lib/site-config itself. The look lives in the
+// site's recipe sheet (components/native/recipe-styles.ts); this file only
+// carries the structure and the config's data.
 //
-// Header: brand on the left, nav links grouped close together, the main
-// action (Sign in) on the far right. Footer: the config's groups, the
-// provenance note, and the Free-plan link home.
+// Header: brand on the left, the nav grouped close together. Footer: the
+// config's groups, the provenance note, and the Free-plan link home.
+// This launch state is free-first: use needs no account and nothing is sold,
+// so the header carries no sign-in control and the pricing page no checkout.
 
 import Link from "next/link";
-import { siteConfig as config } from "../../lib/site-config";
+import { usePathname } from "next/navigation";
+import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { NavLinks } from "./NavClient";
 
-const t = uiStringsFor(config.language);
+export type SiteHeaderProps = {
+  config: SiteConfig;
+  /** Optional override of the live pathname (frozen pages and tests). */
+  currentPath?: string;
+};
 
-export function SiteHeader() {
+export function SiteHeader({ config, currentPath }: SiteHeaderProps) {
+  const pathname = usePathname();
+  const path = currentPath ?? pathname ?? "/";
+  const t = uiStringsFor(config.language);
   return (
     <>
       <a className="skip-link" href="#main">
@@ -22,28 +36,23 @@ export function SiteHeader() {
       <header className="site-header">
         <div className="container site-header__inner">
           <Link href="/" className="brand" aria-label={`${config.brandName} — home`}>
-            <img src={config.brandLogo ?? undefined} alt="" width={30} height={30} />
+            {config.brandLogo ? <img src={config.brandLogo} alt="" width={30} height={30} /> : null}
             <span>{config.brandName}</span>
           </Link>
-          <NavLinks items={config.nav} label={t.navLabel} />
-          <div className="header-actions">
-            <a className="btn btn--outline" href="/api/auth/google/start" data-shipsite-google-login>
-              {t.signIn}
-            </a>
-          </div>
+          <NavLinks items={config.nav} label={t.navLabel} currentPath={path} />
         </div>
       </header>
     </>
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ config }: { config: SiteConfig }) {
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
         <div className="footer-brand">
           <p className="footer-brand-name">
-            <img src={config.brandLogo ?? undefined} alt="" width={30} height={30} />
+            {config.brandLogo ? <img src={config.brandLogo} alt="" width={30} height={30} /> : null}
             <span>{config.brandName}</span>
           </p>
           <p className="footer-note">{config.footerNote}</p>

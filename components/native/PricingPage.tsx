@@ -113,7 +113,7 @@ export default function PricingPage() {
   const backCta = (content.ctas ?? []).find((cta) => !cta.product && cta.href === "/");
   return (
     <>
-      <SiteHeader />
+      <SiteHeader config={config} />
       <main id="main">
         <div className="container">
           <header className="pricing-hero">
@@ -192,27 +192,30 @@ export default function PricingPage() {
             </section>
           ) : null}
 
-          <section className="section section--tight closing">
-            {backCta ? (
-              <Link className="btn btn--primary" href={backCta.href}>
-                {backCta.label}
-              </Link>
-            ) : null}
-            <ul className="closing-links">
-              {(content.ctas ?? [])
-                .filter((cta) => !cta.product && cta.href !== "/")
-                .map((cta) => (
-                  <li key={cta.href}>
-                    <Link className="quiet-link" href={cta.href}>
-                      {cta.label}
-                    </Link>
-                  </li>
-                ))}
-            </ul>
+          <section className="section section--tight">
+            <h2 className="panel-title">{t.closingTitle}</h2>
+            <div className="closing">
+              {backCta ? (
+                <Link className="btn btn--primary" href={backCta.href}>
+                  {backCta.label}
+                </Link>
+              ) : null}
+              <ul className="closing-links">
+                {(content.ctas ?? [])
+                  .filter((cta) => !cta.product && cta.href !== "/")
+                  .map((cta) => (
+                    <li key={cta.href}>
+                      <Link className="quiet-link" href={cta.href}>
+                        {cta.label}
+                      </Link>
+                    </li>
+                  ))}
+              </ul>
+            </div>
           </section>
         </div>
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }

@@ -10,13 +10,22 @@ import { usePathname } from "next/navigation";
 
 export type NavLinkItem = { label: string; href: string };
 
-export function NavLinks({ items, label }: { items: NavLinkItem[]; label: string }) {
+export function NavLinks({
+  items,
+  label,
+  currentPath,
+}: {
+  items: NavLinkItem[];
+  label: string;
+  currentPath?: string;
+}) {
   const pathname = usePathname();
+  const path = currentPath ?? pathname ?? "/";
   return (
     <nav className="main-nav" aria-label={label}>
       {items.map((item) => {
         const current =
-          pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
+          path === item.href || (item.href !== "/" && path.startsWith(item.href));
         return (
           <Link
             key={item.href}

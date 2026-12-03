@@ -29,7 +29,7 @@ const content = contactContent as unknown as ContactContent;
 export default function ContactPage() {
   return (
     <>
-      <SiteHeader />
+      <SiteHeader config={config} />
       <main id="main">
         <div className="container">
           <header className="contact-hero">
@@ -59,7 +59,7 @@ export default function ContactPage() {
           </div>
         </div>
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }

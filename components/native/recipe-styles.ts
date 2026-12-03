@@ -89,7 +89,14 @@ a:hover { color: #a5ded2; }
 .section--flush-top { padding-top: var(--space-section); }
 .section--tight { padding-block: var(--space-section); }
 .pricing-hero { padding-bottom: 0; }
-.section--band { background: var(--bg-deep); }
+/* The free-vs-paid band paints edge to edge of the screen; its own padding
+   puts the text back on the container's content edge, so the painted box is
+   padded and the text still shares the page's one content edge. */
+.section--band {
+  background: var(--bg-deep);
+  margin-inline: calc(50% - 50vw);
+  padding-inline: calc(50vw - 50%);
+}
 
 .prose { max-width: 74ch; }
 .prose--center { margin-inline: auto; }
@@ -118,8 +125,9 @@ a:hover { color: #a5ded2; }
 }
 .nav-link:hover { color: var(--accent); background: rgba(245, 179, 28, 0.08); }
 .nav-link[aria-current="page"] { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
-.header-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
-@media (max-width: 560px) { .header-actions { margin-left: 0; } }
+/* Desktop: the nav sits grouped on the far side of the bar; a phone keeps it
+   right after the brand on its own wrapped line. */
+@media (min-width: 701px) { .site-header__inner .main-nav { margin-left: auto; } }
 
 .site-footer { background: var(--bg-deep); padding-block: clamp(40px, 6vw, 64px) 28px; }
 .footer-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 48px); }
