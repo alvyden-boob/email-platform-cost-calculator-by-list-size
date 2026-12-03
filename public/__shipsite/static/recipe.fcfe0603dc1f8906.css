@@ -497,3 +497,30 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .paywall { margin-top: 16px; background: var(--amber-dark-bg); color: var(--amber-dark-text); border-radius: 10px; padding: 16px 18px; }
 .paywall__title { margin: 0 0 6px; font-family: var(--font-display); font-size: 1rem; }
 .paywall__body { margin: 0; font-size: 14px; }
+
+/* ---------- repair additions (3 Dec 2026 round) ---------- */
+.plan-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.plan-mark { display: inline-block; margin-left: 10px; vertical-align: middle; font-size: 0.72rem; letter-spacing: 0.02em; }
+.plan-buy { margin-top: 4px; width: 100%; }
+.footer-link { padding: 10px 0; }
+.receipt__notices { list-style: none; margin: 12px 0 0; padding: 10px 12px; border: 1px dashed var(--paper-line-strong); border-radius: 8px; }
+.receipt__notices li { font-size: 0.85rem; margin: 0 0 6px; }
+.receipt__notices li:last-child { margin-bottom: 0; }
+.receipt__method { font-size: 0.8rem; color: var(--ink-muted); margin: 10px 0 0; line-height: 1.5; }
+.receipt__method-label { font-weight: 700; color: var(--ink); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.72rem; }
+.field--check .check { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; min-height: 44px; padding-top: 2px; }
+.field--check input[type="checkbox"] { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); flex: none; }
+.pricing-hero .lead, .most-popular p, .faq p, .section > .muted { max-width: 68ch; }
+.updates-hero { padding-bottom: 8px; }
+.updates-log { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 16px; }
+.updates-entry { background: var(--paper); color: var(--ink); border: 1px solid var(--paper-line-strong); border-radius: 12px; padding: 18px 20px; }
+.updates-entry__head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 6px; }
+.updates-entry__date { font-family: var(--font-display); font-weight: 700; font-size: 0.9rem; letter-spacing: 0.02em; }
+.updates-entry__vendor { color: var(--ink-muted); font-size: 0.85rem; }
+.updates-entry__heading { margin: 0 0 6px; font-size: 1.05rem; }
+.updates-entry p { margin: 0 0 6px; max-width: 68ch; }
+.updates-entry__sources { font-size: 0.85rem; color: var(--ink-muted); }
+.updates-entry__sources a { color: var(--ink); text-decoration: underline; }
+.updates-how { margin-top: 32px; max-width: 68ch; }
+.updates-how h2 { font-size: var(--fs-heading); }
+.updates-entry .stamp { background: transparent; border: 1px solid var(--paper-line-strong); color: var(--ink-muted); border-radius: 999px; padding: 2px 10px; font-size: 0.875rem; font-weight: 600; }

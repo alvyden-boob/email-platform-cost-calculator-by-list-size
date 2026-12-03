@@ -45,6 +45,8 @@ type Receipt = {
   footnotes: string[];
   totalMonthly: number;
   totalYearly: number;
+  method: string;
+  notices: string[];
 };
 
 type ToolState = "empty" | "selected_or_uploaded" | "processing" | "success" | "validation_error" | "runtime_error" | "reset";
@@ -81,6 +83,7 @@ export function CostCalculator({
   const [contacts, setContacts] = useState("2,500");
   const [sends, setSends] = useState("2,000");
   const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
+  const [sms, setSms] = useState(false);
   const [dataState, setDataState] = useState<ToolState>("empty");
   const [error, setError] = useState("");
   const [receipt, setReceipt] = useState<Receipt | null>(null);
@@ -140,12 +143,11 @@ export function CostCalculator({
     // The receipt prints top to bottom; the wait is one beat, not a fake job.
     await new Promise((resolve) => setTimeout(resolve, 280));
     try {
-      const quotes = buildQuotes(contactCount, sendCount);
+      const result = buildQuotes(contactCount, sendCount, { sms });
       const lines: ReceiptLine[] = [];
-      const footnotes: string[] = [];
       let totalMonthly = 0;
       let totalYearly = 0;
-      for (const quote of quotes) {
+      for (const quote of result.lines) {
         // Every printed figure is computed by the capability's own runner.
         const monthly = await runFormula(EXPRESSION, {
           contacts: contactCount,
@@ -156,7 +158,7 @@ export function CostCalculator({
           : await runFormula(YEAR_EXPRESSION, { monthly });
         totalMonthly += monthly;
         totalYearly += yearly;
-        const stamps: string[] = [formatMessage(t.captureStamp, { date: "2 Dec" })];
+        const stamps: string[] = [formatMessage(t.captureStamp, { date: quote.capturedOn })];
         if (quote.monthly === 0) stamps.push(t.freeStamp);
         if (quote.beyondCapture) stamps.push(t.confirmStamp);
         else if (quote.approximate) stamps.push(t.estimateStamp);
@@ -170,9 +172,15 @@ export function CostCalculator({
           warning: quote.warning,
           note: quote.notes.join(" "),
         });
-        for (const note of quote.notes) if (!footnotes.includes(note)) footnotes.push(note);
       }
-      setReceipt({ lines, footnotes, totalMonthly, totalYearly });
+      setReceipt({
+        lines,
+        footnotes: result.footnotes,
+        totalMonthly,
+        totalYearly,
+        method: result.method,
+        notices: result.notices,
+      });
       setDataState("success");
       trackEvent("task_complete", { tool: "cost-calculator", contacts: contactCount });
       try {
@@ -292,23 +300,19 @@ export function CostCalculator({
               </label>
             </div>
           </fieldset>
-          <button
-            type="submit"
-            className="btn btn--primary btn--big"
-            data-jtbd-action="calculate"
-            aria-disabled={!ready}
-            onClick={(event) => {
-              if (!ready) {
-                event.preventDefault();
-                if (!contactsValid) {
-                  setDataState("validation_error");
-                  setError(contacts.trim() === "" ? t.validationContacts : t.validationContactsRange);
-                  contactsRef.current?.focus();
-                }
-              }
-            }}
-          >
-            {working ? t.calculating : ready ? t.calculate : t.calculateWaiting}
+          <div className="field field--check">
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={sms}
+                onChange={(event) => setSms(event.target.checked)}
+              />
+              <span>{t.smsAddOn}</span>
+            </label>
+            {t.smsAddOnHint ? <p className="field-hint">{t.smsAddOnHint}</p> : null}
+          </div>
+          <button type="submit" className="btn btn--primary btn--big" data-jtbd-action="calculate">
+            {working ? t.calculating : t.calculate}
           </button>
           <p className="tool__example">
             <button type="button" className="quiet-link" onClick={() => void runExample()}>
@@ -389,6 +393,19 @@ export function CostCalculator({
                     : formatMessage(t.totalMonthly, {}) + ": " + formatPrice(receipt.totalMonthly, "USD", language)}
                 </span>
               </div>
+              {receipt.notices.length ? (
+                <ul className="receipt__notices" aria-label={t.noticesLabel}>
+                  {receipt.notices.map((notice) => (
+                    <li key={notice}>{notice}</li>
+                  ))}
+                </ul>
+              ) : null}
+              {receipt.method ? (
+                <p className="receipt__method">
+                  <span className="receipt__method-label">{t.methodLabel}: </span>
+                  {receipt.method}
+                </p>
+              ) : null}
               {receipt.footnotes.length ? (
                 <ul className="receipt__footnotes">
                   {receipt.footnotes.map((note) => (

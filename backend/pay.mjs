@@ -63,6 +63,13 @@ async function handlePlan(request, env) {
 async function handleCheckout(request, env) {
   const origin = new URL(request.url).origin;
   if (!env.PAYMENT_PROVIDER || !env.PAYMENT_SECRET_KEY) {
+    // Payments are not connected: a browser click goes back to the pricing
+    // page with its not-open notice (a human answer, never raw JSON); a
+    // script still gets the honest 503.
+    const accept = request.headers.get("accept") ?? "";
+    if (accept.includes("text/html")) {
+      return Response.redirect(`${new URL(request.url).origin}/pricing/?checkout=closed`, 302);
+    }
     return errorJson(503, "payments_not_set_up");
   }
   const url = new URL(request.url);

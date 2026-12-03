@@ -1,267 +1,353 @@
-// Dated pricing captures for the three launch platforms.
-//
-// Every figure in this file was read from the vendor's own published pricing
-// page on 2 December 2026 (the home page's capture table cites each one with an
-// outbound link). Nothing is invented: where a vendor's step pricing runs past
-// what the capture pins, the quote says so instead of guessing. This module is
-// the site's single source of truth for prices — pages render the receipt from
-// it, never from hand-typed numbers.
+// Dated pricing model for the three launch platforms. Every figure traces to
+// the vendor's own published pricing page:
+// - Mailchimp: mailchimp.com/pricing/ captured 2 December 2026; the free
+//   limit was re-checked against the live page on 3 December 2026 and
+//   corrected from 500 to 250 contacts (logged at /updates/).
+// - Brevo: brevo.com/pricing.md, Brevo's own machine-readable catalog
+//   (generated 29 September 2026), fetched 3 December 2026 — brevo-catalog.ts.
+// - Klaviyo: klaviyo.com/pricing, checked 3 December 2026. Its $1 first
+//   month is a limited-time promotion and is always labeled as one.
+import { brevoPick, type BrevoQuoteData } from "./brevo-catalog";
 
-export type RateCapture = {
-  vendor: string;
-  sourceUrl: string;
-  checkedOn: string; // the date the pricing page was captured, ISO
-};
+export const MAILCHIMP = "Mailchimp";
+export const BREVO = "Brevo";
+export const KLAVIYO = "Klaviyo";
 
-export type PlatformQuote = {
-  vendor: string;
-  plan: string;
-  monthly: number; // USD per month
-  yearly: number; // USD per year; the vendor's own annual price when annualCaptured
-  annualCaptured: boolean;
-  approximate: boolean; // figure is an estimate between captured anchors
-  beyondCapture: boolean; // list sits outside what the capture pins
-  basis: "contacts" | "sends";
-  notes: string[]; // receipt footnotes, each tied to the capture
-  warning?: string; // free-tier cutoff or cap the visitor should know
-};
-
-export const CAPTURED_ON_LABEL = "2 Dec 2026";
-export const CAPTURED_AT = "2026-12-02";
-
-const MAILCHIMP: RateCapture = {
-  vendor: "Mailchimp",
-  sourceUrl: "https://mailchimp.com/pricing/",
-  checkedOn: CAPTURED_AT,
-};
-const BREVO: RateCapture = {
-  vendor: "Brevo",
-  sourceUrl: "https://www.brevo.com/pricing/",
-  checkedOn: CAPTURED_AT,
-};
-const KLAVIYO: RateCapture = {
-  vendor: "Klaviyo",
-  sourceUrl: "https://www.klaviyo.com/pricing",
-  checkedOn: CAPTURED_AT,
-};
-
-export const rateCaptures: RateCapture[] = [MAILCHIMP, BREVO, KLAVIYO];
+/** The capture sweep the capture table cites (baseline 2 Dec, re-checked). */
+export const CAPTURED_AT = "2026-12-03";
+/** The date the receipt head prints. */
+export const CAPTURED_ON_LABEL = "3 Dec 2026";
+const CHECKED_STAMP = "checked 3 Dec";
 
 export const CONTACTS_MAX = 2_000_000;
 export const SENDS_MAX = 500_000;
 
-/**
- * Mailchimp — priced by contact count.
- * Captured 2 Dec 2026: Free up to 500 contacts (1,000 emails a month);
- * Standard from $20.00/month for the first 12 months; a 15% discount applies
- * from 10,000 contacts. No annual price was captured, so the yearly figure is
- * the monthly price × 12 and says so.
- */
-function mailchimpQuote(contacts: number, sends: number | null): PlatformQuote {
-  if (contacts <= 500 && (sends === null || sends <= 1000)) {
-    const notes = ["Free tier covers 500 contacts with a 1,000-emails-a-month cap (captured 2 Dec 2026)."];
-    if (sends === null) notes.push("Enter your monthly send volume to check it against Mailchimp's Free cap.");
-    return {
-      vendor: MAILCHIMP.vendor,
-      plan: "Free",
-      monthly: 0,
-      yearly: 0,
-      annualCaptured: false,
-      approximate: false,
-      beyondCapture: false,
-      basis: "contacts",
-      notes,
-    };
-  }
-  const notes = [
-    "Standard's entry price is $20.00 a month for the first 12 months (captured 2 Dec 2026); the regular rate applies after the intro period.",
-    "Mailchimp discounts 15% from 10,000 contacts at checkout; the capture pins the entry step, not every step.",
-    "No Mailchimp annual price was captured, so the yearly figure is the monthly price × 12.",
-  ];
-  if (contacts <= 500) {
-    notes.unshift("Your monthly sends pass the Free tier's 1,000-emails-a-month cap, so the first paid step is shown.");
-  }
-  return {
-    vendor: MAILCHIMP.vendor,
-    plan: "Standard",
-    monthly: 20,
-    yearly: 240,
-    annualCaptured: false,
-    approximate: contacts > 1000,
-    beyondCapture: contacts > 1000,
-    basis: "contacts",
-    notes,
-    warning:
-      contacts > 1000
-        ? "Your list sits above the captured entry point; Mailchimp's price rises in contact steps — confirm the step at checkout."
-        : undefined,
-  };
-}
+export type QuoteLine = {
+  vendor: string;
+  plan: string;
+  monthly: number;
+  yearly: number;
+  annualCaptured: boolean;
+  approximate: boolean;
+  beyondCapture: boolean;
+  stamps: string[];
+  warning?: string;
+  notes: string[];
+  capturedOn: string;
+  basis: string;
+};
 
-/**
- * Brevo — priced by monthly send volume; contacts are uncapped.
- * Captured 2 Dec 2026: Free plan (300 emails a day); Starter $9/mo or $97/yr;
- * Standard $18/mo or $194/yr; Professional $499/mo or $5,389/yr.
- * Starter's $97 annual price is the vendor's own captured figure.
- */
-function brevoQuote(contacts: number, sends: number | null): PlatformQuote {
-  void contacts; // Brevo does not price by contacts
-  const volume = sends ?? 0;
-  if (volume <= 300) {
-    const notes = ["Free tier covers 300 emails a day with no contact cap (captured 2 Dec 2026)."];
-    if (sends === null) notes.push("Enter your monthly send volume to check it against Brevo's Free plan.");
-    return {
-      vendor: BREVO.vendor,
-      plan: "Free",
-      monthly: 0,
-      yearly: 0,
-      annualCaptured: false,
-      approximate: false,
-      beyondCapture: false,
-      basis: "sends",
-      notes,
-    };
-  }
-  const beyond = volume > 10_000;
-  const notes = [
-    "Brevo prices by monthly send volume, not contacts; Starter is the first paid step captured 2 Dec 2026 (Standard $18/mo, Professional $499/mo were also captured).",
-    "Brevo publishes annual prices: Starter $97 a year (used here) and Standard $194 a year.",
-  ];
-  if (beyond) {
-    notes.push(
-      "Your send volume is far above the captured entry point and Brevo's step table was not captured — confirm your send step at checkout.",
-    );
-  }
-  return {
-    vendor: BREVO.vendor,
-    plan: "Starter",
-    monthly: 9,
-    yearly: 97,
-    annualCaptured: true,
-    approximate: false,
-    beyondCapture: beyond,
-    basis: "sends",
-    notes,
-    warning: beyond ? "Starter's $9 is the first paid step, not a quote for high volume." : undefined,
-  };
-}
+export type Receipt = {
+  lines: QuoteLine[];
+  totalMonthly: number;
+  totalYearly: number;
+  footnotes: string[];
+  method: string;
+  notices: string[];
+};
 
-/**
- * Klaviyo — priced by active profiles.
- * Captured 2 Dec 2026: free up to 250 profiles (500 emails a month); the first
- * paid email step is $20/month for 251–500 profiles; a 10,000-profile list runs
- * roughly $150/month. Between the captured anchors the figure is an honest
- * straight-line estimate, labelled ≈; above 10,000 profiles nothing was
- * captured, so the receipt says to confirm at checkout.
- */
-function klaviyoQuote(contacts: number, sends: number | null): PlatformQuote {
-  const atTenThousand = 150;
-  const atFiveHundred = 20;
-  const perProfile = (atTenThousand - atFiveHundred) / (10_000 - 500);
-  if (contacts <= 250 && (sends === null || sends <= 500)) {
-    const notes = ["Free tier covers 250 profiles with a 500-emails-a-month cap (captured 2 Dec 2026)."];
-    if (sends === null) notes.push("Enter your monthly send volume to check it against Klaviyo's Free cap.");
+/* ---------- Mailchimp ---------- */
+
+const MC_FREE_CONTACTS = 250;
+const MC_FREE_SENDS = 500;
+const MC_SMS_NOTE =
+  "Mailchimp sells SMS as in-app credit blocks and requires an application; no price is published, so this figure stays email-only.";
+
+export function mailchimpQuote(contacts: number, sends: number, sms: boolean): QuoteLine {
+  const smsNotes = sms ? [MC_SMS_NOTE] : [];
+  if (contacts <= MC_FREE_CONTACTS && sends <= MC_FREE_SENDS) {
+    const contactHeadroom = MC_FREE_CONTACTS - contacts;
+    const sendHeadroom = MC_FREE_SENDS - sends;
     return {
-      vendor: KLAVIYO.vendor,
+      vendor: MAILCHIMP,
       plan: "Free",
       monthly: 0,
       yearly: 0,
-      annualCaptured: false,
+      annualCaptured: true,
       approximate: false,
       beyondCapture: false,
-      basis: "contacts",
-      notes,
+      stamps: ["free tier", CHECKED_STAMP],
+      warning:
+        contactHeadroom > 0 && contactHeadroom <= 50
+          ? `Only ${contactHeadroom} contact${contactHeadroom === 1 ? "" : "s"} of headroom before Mailchimp's paid entry plan.`
+          : sendHeadroom >= 0 && sendHeadroom <= 100
+            ? "Your monthly volume is near Free's 500-email cap; past it Mailchimp pauses sending until you upgrade."
+            : undefined,
+      notes: [
+        `Mailchimp's live pricing page (3 December 2026): Free includes one audience with a maximum of ${MC_FREE_CONTACTS} contacts and up to ${MC_FREE_SENDS} sends a month (250 a day). Sending pauses if a limit is exceeded.`,
+        ...smsNotes,
+      ],
+      capturedOn: CAPTURED_ON_LABEL,
+      basis: "contacts and sends",
     };
   }
+  const cutoffWarning =
+    contacts > MC_FREE_CONTACTS
+      ? `You are past Mailchimp's ${MC_FREE_CONTACTS}-contact Free cutoff, so its paid entry plan applies.`
+      : "Free covers only 500 emails a month; your volume needs a paid plan.";
+  const overageNote = "Paid plans bill overage fees if a contact or email limit is exceeded.";
   if (contacts <= 500) {
     return {
-      vendor: KLAVIYO.vendor,
-      plan: "Email — first paid step",
+      vendor: MAILCHIMP,
+      plan: "Essentials",
+      monthly: 13,
+      yearly: 156,
+      annualCaptured: false,
+      approximate: false,
+      beyondCapture: false,
+      stamps: ["estimate", CHECKED_STAMP],
+      warning: cutoffWarning,
+      notes: [
+        "Essentials runs $13.00 a month for the first 12 months at the 500-contact step, sending up to 6,000 emails a month.",
+        overageNote,
+        ...smsNotes,
+      ],
+      capturedOn: CAPTURED_ON_LABEL,
+      basis: "contacts",
+    };
+  }
+  if (contacts <= 1_500) {
+    const sendNote =
+      sends > 6_000
+        ? " Your monthly volume is past the captured 6,000-email step; send limits rise with contact steps, so confirm at checkout."
+        : "";
+    return {
+      vendor: MAILCHIMP,
+      plan: "Standard",
       monthly: 20,
       yearly: 240,
       annualCaptured: false,
       approximate: false,
       beyondCapture: false,
-      basis: "contacts",
+      stamps: ["estimate", CHECKED_STAMP],
+      warning: cutoffWarning,
       notes: [
-        "Klaviyo's first paid email step is $20 a month for 251–500 profiles (captured 2 Dec 2026).",
-        ...(contacts <= 250 ? ["Your monthly sends pass the Free tier's 500-emails-a-month cap, so the first paid step is shown."] : []),
-        "No Klaviyo annual price was captured, so the yearly figure is the monthly price × 12.",
+        `Standard runs $20.00 a month for the first 12 months at the entry contact step, sending up to 6,000 emails a month.${sendNote}`,
+        "Mailchimp's Standard price rises in contact steps above the entry; the exact step is confirmed at checkout.",
+        overageNote,
+        ...smsNotes,
       ],
+      capturedOn: CAPTURED_ON_LABEL,
+      basis: "contacts",
     };
   }
-  if (contacts < 10_000) {
-    const monthly = Math.round((atFiveHundred + (contacts - 500) * perProfile) * 100) / 100;
-    return {
-      vendor: KLAVIYO.vendor,
-      plan: "Email — estimated step",
-      monthly,
-      yearly: Math.round(monthly * 12 * 100) / 100,
-      annualCaptured: false,
-      approximate: true,
-      beyondCapture: false,
-      basis: "contacts",
-      notes: [
-        "Estimated straight between the captured points: $20 at 500 profiles and about $150 at 10,000 (2 Dec 2026). Klaviyo's real curve moves in profile steps — confirm at checkout.",
-        "No Klaviyo annual price was captured, so the yearly figure is the monthly price × 12.",
-      ],
-    };
-  }
+  const discounted = contacts >= 10_000;
   return {
-    vendor: KLAVIYO.vendor,
-    plan: "Email — at 10,000 profiles",
-    monthly: atTenThousand,
-    yearly: Math.round(atTenThousand * 12 * 100) / 100,
+    vendor: MAILCHIMP,
+    plan: discounted ? "Standard — 15% off, first 12 months" : "Standard — from",
+    monthly: discounted ? 17 : 20,
+    yearly: discounted ? 204 : 240,
     annualCaptured: false,
     approximate: true,
     beyondCapture: true,
-    basis: "contacts",
+    stamps: ["confirm at checkout", CHECKED_STAMP],
+    warning:
+      "Your list sits above the captured entry step; Mailchimp prices Standard in contact steps, so treat this as the floor.",
     notes: [
-      "The capture pins about $150 a month at 10,000 profiles; larger lists were not captured — confirm your step at checkout.",
-      "No Klaviyo annual price was captured, so the yearly figure is the monthly price × 12.",
+      discounted
+        ? "The 15% discount applies to Standard from 10,000 contacts for the first 12 months; the figure applies it to the entry step, so it is the floor."
+        : "Mailchimp publishes the Standard entry step ($20.00 a month for 12 months) and the 15% discount from 10,000 contacts; the step for your exact list size is confirmed at checkout.",
+      overageNote,
+      ...smsNotes,
     ],
+    capturedOn: CAPTURED_ON_LABEL,
+    basis: "contacts",
   };
 }
 
-export function buildQuotes(contacts: number, sends: number | null): PlatformQuote[] {
-  return [mailchimpQuote(contacts, sends), brevoQuote(contacts, sends), klaviyoQuote(contacts, sends)];
+/* ---------- Brevo ---------- */
+
+function brevoLine(data: BrevoQuoteData, sms: boolean, sends: number): QuoteLine {
+  const notes: string[] = sms
+    ? [
+        "Brevo's catalog publishes no SMS rates — SMS is a paid add-on priced per message and country, so this figure stays email-only.",
+      ]
+    : [];
+  if (data.free) {
+    return {
+      vendor: BREVO,
+      plan: "Free",
+      monthly: 0,
+      yearly: 0,
+      annualCaptured: true,
+      approximate: false,
+      beyondCapture: false,
+      stamps: ["free tier", CHECKED_STAMP],
+      notes,
+      capturedOn: CAPTURED_ON_LABEL,
+      basis: "monthly emails",
+      warning: data.nearDailyCeiling
+        ? "Your monthly volume is near Brevo's 300-a-day ceiling; past about 9,000 a month the Starter entry applies."
+        : undefined,
+    };
+  }
+  return {
+    vendor: BREVO,
+    plan: data.plan,
+    monthly: data.monthly,
+    yearly: data.yearly,
+    annualCaptured: true,
+    approximate: false,
+    beyondCapture: data.beyondCapture,
+    stamps: data.beyondCapture ? ["confirm at checkout", CHECKED_STAMP] : [CHECKED_STAMP],
+    warning: data.beyondCapture
+      ? "Past the captured email ceilings; Brevo prices bigger volumes by custom quote — this entry figure is the floor."
+      : undefined,
+    notes: [...notes, `${data.detail} Catalog checked 3 December 2026.`],
+    capturedOn: CAPTURED_ON_LABEL,
+    basis: "monthly email volume (contact caps per tier)",
+  };
 }
 
-/** Validate the raw field values the way the capability contract does. */
-export function validateInputs(contactsRaw: string, sendsRaw: string): { contacts?: number; sends?: number | null; error?: string } {
-  const contacts = Number(String(contactsRaw).replace(/[, ]+/g, ""));
-  if (!String(contactsRaw).trim() || Number.isNaN(contacts) || !Number.isFinite(contacts)) {
-    return { error: "Enter your contact count to print the receipt." };
+/* ---------- Klaviyo ---------- */
+
+const KV_FREE_PROFILES = 250;
+const KV_FREE_SENDS = 500;
+const KV_ANCHOR_10K = 150;
+export const KV_PROMO_NOTE =
+  "Klaviyo is advertising a limited-time $1 first month on an eligible plan (checked 3 December 2026) — a promotion, not the regular price. The figures here are regular prices.";
+const KV_SMS_NOTE =
+  "SMS is usage-based on Klaviyo: US from $0.011 per SMS and $0.02 per MMS (toll-free), beyond the $5 of mobile messages every plan includes.";
+
+export function klaviyoQuote(contacts: number, sends: number, sms: boolean): QuoteLine {
+  const notes: string[] = sms ? [KV_SMS_NOTE] : [];
+  if (contacts <= KV_FREE_PROFILES && sends <= KV_FREE_SENDS) {
+    const headroom = KV_FREE_PROFILES - contacts;
+    return {
+      vendor: KLAVIYO,
+      plan: "Free",
+      monthly: 0,
+      yearly: 0,
+      annualCaptured: true,
+      approximate: false,
+      beyondCapture: false,
+      stamps: ["free tier", CHECKED_STAMP],
+      warning:
+        headroom > 0 && headroom <= 50
+          ? `Only ${headroom} active profile${headroom === 1 ? "" : "s"} of headroom before Klaviyo's first paid step.`
+          : undefined,
+      notes: [
+        ...notes,
+        "Klaviyo Free holds 250 active profiles and sends up to 500 emails a month; every plan includes $5 of mobile messages a month.",
+      ],
+      capturedOn: CAPTURED_ON_LABEL,
+      basis: "active profiles",
+    };
   }
-  if (contacts < 1 || contacts > CONTACTS_MAX) {
-    return { error: `Enter a contact count between 1 and 2,000,000.` };
+  if (contacts <= 500) {
+    const entry = sms ? 25 : 20;
+    return {
+      vendor: KLAVIYO,
+      plan: sms ? "Marketing (SMS-capable)" : "Email — first paid step",
+      monthly: entry,
+      yearly: entry * 12,
+      annualCaptured: false,
+      approximate: false,
+      beyondCapture: false,
+      stamps: ["estimate", CHECKED_STAMP],
+      notes: [
+        ...notes,
+        sms
+          ? "With SMS in the estimate, the Marketing plan is the entry that carries it: $25 a month at 500 active profiles ($25 struck to $1 first month on the vendor's page — limited time)."
+          : "Klaviyo's Email plan starts at $20 a month at 500 active profiles (5,000 emails).",
+      ],
+      capturedOn: CAPTURED_ON_LABEL,
+      basis: "active profiles",
+    };
   }
-  let sends: number | null = null;
-  if (String(sendsRaw).trim()) {
-    const parsed = Number(String(sendsRaw).replace(/[, ]+/g, ""));
-    if (Number.isNaN(parsed) || !Number.isFinite(parsed) || parsed < 0 || parsed > SENDS_MAX) {
-      return { error: "Monthly sends must be between 0 and 500,000." };
-    }
-    sends = Math.round(parsed);
-  }
-  return { contacts: Math.round(contacts), sends };
+  const entry = sms ? 25 : 20;
+  const slope = (KV_ANCHOR_10K - 20) / (10_000 - 500);
+  const monthly = Math.round(entry + (contacts - 500) * slope);
+  const beyond = contacts > 10_000;
+  return {
+    vendor: KLAVIYO,
+    plan: sms ? "Marketing (SMS-capable)" : "Email — next steps",
+    monthly,
+    yearly: monthly * 12,
+    annualCaptured: false,
+    approximate: true,
+    beyondCapture: beyond,
+    stamps: beyond ? ["confirm at checkout", CHECKED_STAMP] : ["estimate", CHECKED_STAMP],
+    warning: beyond
+      ? "Past the captured 10,000-profile anchor; Klaviyo's steps rise above it, so this straight-line figure is a floor."
+      : undefined,
+    notes: [
+      ...notes,
+      `Klaviyo publishes step prices, not a formula; this is a straight line between the captured points — $${entry} at 500 profiles, about $${KV_ANCHOR_10K} at 10,000.`,
+    ],
+    capturedOn: CAPTURED_ON_LABEL,
+    basis: "active profiles",
+  };
 }
 
-// The published capture table: the same captured anchors the calculator
-// prints, shown as one dated table. Approximate rows are marked as such.
-export const CAPTURE_TABLE: {
-  vendor: string;
-  item: string;
-  monthly: string;
-  yearly: string;
-}[] = [
-  { vendor: "Mailchimp", item: "Free — up to 500 contacts", monthly: "$0", yearly: "$0" },
-  { vendor: "Mailchimp", item: "Standard — entry step, first 12 months", monthly: "$20", yearly: "$240 (monthly × 12)" },
-  { vendor: "Brevo", item: "Free — 300 emails a day", monthly: "$0", yearly: "$0" },
-  { vendor: "Brevo", item: "Starter — first paid step", monthly: "$9", yearly: "$97 (Brevo's annual price)" },
-  { vendor: "Brevo", item: "Standard", monthly: "$18", yearly: "$194 (Brevo's annual price)" },
-  { vendor: "Brevo", item: "Professional", monthly: "$499", yearly: "$5,389 (Brevo's annual price)" },
-  { vendor: "Klaviyo", item: "Free — up to 250 profiles", monthly: "$0", yearly: "$0" },
-  { vendor: "Klaviyo", item: "Email — 251–500 profiles", monthly: "$20", yearly: "$240 (monthly × 12)" },
-  { vendor: "Klaviyo", item: "Email — 10,000 profiles", monthly: "≈ $150", yearly: "≈ $1,800 (monthly × 12)" },
+/* ---------- the receipt ---------- */
+
+export function buildQuotes(contacts: number | null, sends: number | null, options?: { sms?: boolean }): Receipt {
+  const sms = options?.sms ?? false;
+  const c = Math.max(0, Math.floor(contacts ?? 0));
+  const s = Math.max(0, Math.floor(sends ?? 0));
+  const lines: QuoteLine[] = [
+    mailchimpQuote(c, s, sms),
+    brevoLine(brevoPick(c, s), sms, s),
+    klaviyoQuote(c, s, sms),
+  ];
+  const totalMonthly = lines.reduce((sum, line) => sum + line.monthly, 0);
+  const totalYearly = lines.reduce((sum, line) => sum + line.yearly, 0);
+  const notices: string[] = [];
+  const headroom = 250 - c;
+  if (headroom > 0 && headroom <= 50) {
+    notices.push(
+      `You are within ${headroom} contact${headroom === 1 ? "" : "s"} of the free cutoffs: Mailchimp's and Klaviyo's free tiers both stop at 250 contacts.`,
+    );
+  }
+  if (lines[2].monthly > 0) {
+    notices.push(KV_PROMO_NOTE);
+  }
+  const footnotes = [
+    "Estimates cover platform fees only — sending rules such as CAN-SPAM compliance are the sender's own obligation, not a line item.",
+    'Yearly figures stamped "estimate" are monthly × 12 where the vendor publishes no annual price.',
+  ];
+  const method = `Each vendor is placed in its own captured tier for ${c.toLocaleString("en-US")} contacts and ${s.toLocaleString("en-US")} emails a month${sms ? ", with each vendor's published SMS terms applied or noted" : ""}. Mailchimp: free under 250 contacts and 500 emails, then the Essentials/Standard entry steps. Brevo: contact caps per email-volume tier from the vendor's catalog (base price + credit band). Klaviyo: profile steps, straight line between captured points. Totals are the sum of the three plans; sources checked 3 December 2026.`;
+  return { lines, totalMonthly, totalYearly, footnotes, method, notices };
+}
+
+/* ---------- the dated capture table ---------- */
+
+export const CAPTURE_TABLE = [
+  { vendor: MAILCHIMP, item: "Free — 250 contacts, 500 emails a month", monthly: "$0", yearly: "$0" },
+  { vendor: MAILCHIMP, item: "Essentials — entry, first 12 months", monthly: "$13.00", yearly: "$156 (monthly × 12)" },
+  { vendor: MAILCHIMP, item: "Standard — entry, first 12 months", monthly: "$20.00", yearly: "$240 (monthly × 12)" },
+  { vendor: MAILCHIMP, item: "Standard — 10,000+ contacts, 15% off", monthly: "$17.00", yearly: "$204 (monthly × 12)" },
+  { vendor: BREVO, item: "Free — 300 emails a day (about 9,000 a month)", monthly: "$0", yearly: "$0" },
+  { vendor: BREVO, item: "Starter — 5,000-email tier (500 contacts)", monthly: "$9.00", yearly: "$97" },
+  { vendor: BREVO, item: "Starter — 20,000-email tier (500,000 contacts)", monthly: "$32.00", yearly: "$345" },
+  { vendor: BREVO, item: "Standard — entry (5,000 emails)", monthly: "$18.00", yearly: "$194" },
+  { vendor: BREVO, item: "Professional — 1–150,000 emails included", monthly: "$499.00", yearly: "$5,389" },
+  { vendor: KLAVIYO, item: "Free — 250 profiles, 500 emails a month", monthly: "$0", yearly: "$0" },
+  { vendor: KLAVIYO, item: "Email — 500 profiles", monthly: "$20.00", yearly: "$240 (monthly × 12)" },
+  { vendor: KLAVIYO, item: "Marketing — 500 profiles ($1 first month, limited time)", monthly: "$25.00", yearly: "$300 (monthly × 12)" },
+];
+
+export const rateCaptures = [
+  {
+    vendor: MAILCHIMP,
+    sourceUrl: "https://mailchimp.com/pricing/",
+    checkedOn: CAPTURED_AT,
+    blurb:
+      "Baseline capture 2 December 2026; the free limit was corrected to 250 contacts against the live page on 3 December 2026.",
+  },
+  {
+    vendor: BREVO,
+    sourceUrl: "https://www.brevo.com/pricing/",
+    checkedOn: CAPTURED_AT,
+    blurb:
+      "Modeled from Brevo's own pricing catalog (brevo.com/pricing.md, generated 29 September 2026): contact caps per email-volume tier.",
+  },
+  {
+    vendor: KLAVIYO,
+    sourceUrl: "https://www.klaviyo.com/pricing",
+    checkedOn: CAPTURED_AT,
+    blurb:
+      "Profile steps read from Klaviyo's pricing page; the $1 first month is a limited-time promotion and is labeled as one.",
+  },
 ];

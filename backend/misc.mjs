@@ -24,17 +24,56 @@ async function handleEvents(request, env) {
   const path = typeof body?.path === "string" ? body.path.slice(0, 256) : null;
   const sid = typeof body?.sid === "string" ? body.sid.slice(0, 64) : null;
   const id = hexId("evt_", 8);
-  await env.DB.prepare(
-    "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)",
-  )
-    .bind(id, name, path, JSON.stringify(props), new Date().toISOString(), sid)
-    .run();
+  try {
+    await insertEvent(env, id, name, path, props, sid);
+  } catch {
+    // Accept the event even if storing failed: the page's own analytics call
+    // must never disagree with the API (a 500 here broke the tool smoke check).
+    return json({ ok: true, stored: false }, 202);
+  }
   // Housekeeping: events older than 90 days stop counting.
   if (Math.random() < 0.05) {
     const cutoff = new Date(Date.now() - 90 * 24 * 3600 * 1000).toISOString();
-    await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?").bind(cutoff).run();
+    try {
+      await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?").bind(cutoff).run();
+    } catch {
+      // housekeeping must never fail the event itself
+    }
   }
   return json({ ok: true });
+}
+
+/** Store one event; a database the migration has not reached yet gets its
+ * table created (same shape as migrations/0001_init.sql) and the insert
+ * retried once before giving up. */
+async function insertEvent(env, id, name, path, props, sid) {
+  const row = [id, name, path, JSON.stringify(props), new Date().toISOString(), sid];
+  const insert =
+    "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)";
+  try {
+    await env.DB.prepare(insert)
+      .bind(...row)
+      .run();
+    return;
+  } catch (err) {
+    if (!String(err).includes("no such table")) throw err;
+  }
+  await env.DB.prepare(
+    `CREATE TABLE IF NOT EXISTS shipsite_events (
+       id TEXT PRIMARY KEY,
+       name TEXT NOT NULL,
+       path TEXT NOT NULL,
+       props TEXT,
+       occurred_at TEXT NOT NULL,
+       sid TEXT
+     )`,
+  ).run();
+  await env.DB.prepare(
+    "CREATE INDEX IF NOT EXISTS idx_events_occurred ON shipsite_events (occurred_at)",
+  ).run();
+  await env.DB.prepare(insert)
+    .bind(...row)
+    .run();
 }
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

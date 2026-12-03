@@ -38,7 +38,7 @@
       "items": [
         {
           "title": "Your contact count",
-          "body": "Platforms price by how many contacts you store, in steps. Enter your list size and the calculator places you in each platform's price step, including the free tiers and their cutoffs: 500 contacts on Mailchimp, no contact cap on Brevo's free tier (300 emails a day) and 250 active profiles on Klaviyo."
+          "body": "Platforms price by how many contacts you store, in steps. Enter your list size and the calculator places you in each platform's price step, including the free tiers and their cutoffs: 250 contacts and 500 emails a month on Mailchimp, no contact cap on Brevo's free tier (300 emails a day) and 250 active profiles on Klaviyo."
         },
         {
           "title": "Your monthly sends",
@@ -57,19 +57,19 @@
     {
       "id": "where-numbers-come-from",
       "title": "Where the numbers come from",
-      "body": "Each figure is computed from the vendor's own pricing page, captured on 2 December 2026 and re-checked monthly. When a capture goes stale it is flagged, never silently reused.",
+      "body": "Each figure is computed from the vendor's own pricing page, captured on 2 December 2026 and re-checked on 3 December 2026. The re-check caught Mailchimp's free cutoff moving from 500 contacts to 250; the correction is applied everywhere and logged in the [price-change log](/updates/). When a capture goes stale it is flagged, never silently reused.",
       "items": [
         {
           "title": "Mailchimp",
-          "body": "Free plan up to 500 contacts (1,000 email sends per month); Standard from $20.00/month for the first 12 months, with a 15% discount from 10,000 contacts, per [Mailchimp's pricing page](https://mailchimp.com/pricing/) (checked 2 December 2026)."
+          "body": "Free plan up to 250 contacts and 500 emails a month — corrected on 3 December 2026 after the 2 December capture claimed 500; Essentials at $13.00/month for 12 months is the first paid step; Standard from $20.00/month for the first 12 months, with a 15% discount from 10,000 contacts, and overage fees once a limit is exceeded, per [Mailchimp's pricing page](https://mailchimp.com/pricing/) (checked 3 December 2026)."
         },
         {
           "title": "Brevo",
-          "body": "Free plan, Starter $9/month or $97/year, Standard $18/month or $194/year, Professional $499/month or $5,389/year, per [Brevo's pricing page](https://www.brevo.com/pricing/) (checked 2 December 2026)."
+          "body": "Free plan (300 emails a day, about 9,000 a month), Starter $9/month or $97/year, Standard $18/month or $194/year, Professional $499/month or $5,389/year — each list placed by the catalog's contact caps per email-volume tier, per [Brevo's pricing page](https://www.brevo.com/pricing/) (checked 3 December 2026)."
         },
         {
           "title": "Klaviyo",
-          "body": "Free plan up to 250 active profiles and 500 emails per month, with the first paid email step at $20/month for 251–500 active profiles; a 10,000-profile list runs roughly $150/month for email, per [Klaviyo's pricing page](https://www.klaviyo.com/pricing) (checked 2 December 2026)."
+          "body": "Free plan up to 250 active profiles and 500 emails per month, with the first paid email step at $20/month for 251–500 active profiles; a 10,000-profile list runs roughly $150/month for email, per [Klaviyo's pricing page](https://www.klaviyo.com/pricing) (checked 3 December 2026). Klaviyo is running a limited-time $1 first month on an eligible plan — a promotion; the figures here are regular prices."
         }
       ]
     },
@@ -101,7 +101,7 @@
     },
     {
       "question": "How current are the prices it uses?",
-      "answer": "Prices can move between monthly checks, so every result carries the date each figure was captured, and you judge freshness yourself. Anything older than a month is worth confirming at the vendor's checkout before you commit to a yearly plan."
+      "answer": "Email marketing pricing can move between monthly checks, so every result carries the date each figure was captured, and you judge freshness yourself. Anything older than a month is worth confirming at the vendor's checkout before you commit to a yearly plan. Moves we catch are recorded in the [price-change log](/updates/)."
     },
     {
       "question": "Why Mailchimp, Brevo and Klaviyo only?",
@@ -109,15 +109,15 @@
     },
     {
       "question": "Does the result include taxes or add-ons like SMS?",
-      "answer": "Sales tax depends on your billing address and what each vendor charges it on, so the estimates exclude it. Your vendor's checkout shows the final taxed total before you pay."
+      "answer": "Sales tax depends on your billing address and what each vendor charges it on, so the estimates exclude it. Your vendor's checkout shows the final taxed total before you pay. The SMS add-on checkbox works with what each vendor publishes: Klaviyo's per-message SMS rates are noted, Mailchimp sells SMS as in-app credit blocks with no published price, and Brevo's SMS add-on has no captured rate — the receipt says which."
     },
     {
       "question": "What is the difference between yearly and monthly billing?",
       "answer": "Where a platform discounts annual billing, the calculator applies it, so a yearly figure is what you would actually pay over twelve months on that plan. Comparing both periods on one screen shows when prepaying a year is worth it and when it is not."
     },
     {
-      "question": "Can I use this if my list is small, say under 500 contacts?",
-      "answer": "Yes. The calculator covers the free tiers too, including their cutoffs: Mailchimp's free plan stops at 500 contacts, Brevo doesn't cap contacts on its free plan but caps sending at 300 emails a day, and Klaviyo's free plan stops at 250 active profiles. The result tells you the first paid step above your list size so you know what growth costs before it happens."
+      "question": "Can I use this if my list is small, say under 300 contacts?",
+      "answer": "Yes. The calculator covers the free tiers too, including their cutoffs: Mailchimp's free plan stops at 250 contacts and 500 emails a month, Brevo doesn't cap contacts on its free plan but caps sending at 300 emails a day, and Klaviyo's free plan stops at 250 active profiles. The result tells you the first paid step above your list size, so you know the cost per contact of growth before it happens."
     }
   ],
   "schema": {
@@ -169,7 +169,7 @@
             "name": "How current are the prices it uses?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Every figure is captured from the platform's own pricing page and carries its capture date, currently 2 December 2026. Captures are re-checked monthly, and anything stale is flagged instead of reused."
+              "text": "Every figure is captured from the platform's own pricing page and carries its capture date, currently 3 December 2026 — the re-check that day corrected Mailchimp's free cutoff from 500 to 250 contacts. Captures are re-checked monthly, and anything stale is flagged instead of reused."
             }
           }
         ]
