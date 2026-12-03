@@ -1,0 +1,52 @@
+{
+  "title": "Contact Us – Email Marketing Cost Calculator",
+  "description": "Write to the Email Marketing Cost Calculator about a result that looks wrong, a missing platform, your plan or billing, or a privacy request.",
+  "h1": "Contact Us",
+  "heroText": "The fastest way to reach us is the message form on this page. Tell us which kind of message it is and include what is listed for it below, and you will hear back within two business days.",
+  "ctas": [
+    {
+      "label": "Send a message",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What visitors write about",
+      "body": "One kind of message per line, with what helps us act on it fastest.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Include the inputs you entered (contacts, sends, billing period, add-ons), the platform, and the figure you expected. We re-check the vendor's own pricing page and reply with what we find."
+        },
+        {
+          "title": "A missing platform or feature",
+          "body": "Tell us which platform or cost driver you need next and what list size you run. We prioritise platforms whose pricing pages we can source as reliably as the current three."
+        },
+        {
+          "title": "A plan or billing question",
+          "body": "Include the email address on the account, the date and amount of the charge, and what you expected. Anything about refunds is answered under the [refund and cancellation policy](/refund-policy/) first."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say what you want deleted or corrected and use the email address on your account so we can verify you."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cant-help",
+      "title": "What we can't help with",
+      "body": "We are an independent calculator and have no account with any email platform, so we cannot see or change your Mailchimp, Brevo or Klaviyo bill, log into your account there, or intervene in a dispute with them. For those, contact the platform directly from their own support pages."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact Us",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Email Marketing Cost Calculator"
+    }
+  }
+}
