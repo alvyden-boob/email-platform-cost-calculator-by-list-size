@@ -195,7 +195,7 @@ export function SavedScenariosSection({
 }) {
   const paid = isPaid(entitlements.plan);
   return (
-    <div className="panel paper saved-scenarios" aria-label={t.scenariosListLabel}>
+    <div className="panel paper saved-scenarios" role="region" aria-label={t.scenariosListLabel}>
       <div className="saved-scenarios__head">
         <h3 className="entitlements__title">{t.scenariosTitle}</h3>
         {paid ? (

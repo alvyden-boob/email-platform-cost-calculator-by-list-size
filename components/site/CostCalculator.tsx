@@ -23,7 +23,7 @@ import {
   SavedScenariosSection,
   type Entitlements,
   type ScenarioRow,
-} from "./PaidOutputs";
+} from "./PaidOutputs.tsx";
 
 const CONTRACT = capabilityContracts.find((contract) => contract.id === "cost-calculator");
 const EXPRESSION: string =
