@@ -90,8 +90,7 @@ const primary = {
   mostPopularBadge: "Most popular",
   buyPlan: "Start {plan}",
   freePlanCta: "Use the calculator — free",
-  checkoutClosed:
-    "Online checkout isn't open yet — no plan can be bought right now. The calculator itself stays free, no account needed.",
+  planNotOpenYet: "Checkout isn't open yet — paid plans can't be bought today. The calculator stays free, no account needed.",
   // saved scenarios (Planner keeps 20, Pro keeps 100 — pricing contract)
   saveScenario: "Save this scenario",
   saveAction: "Save",
