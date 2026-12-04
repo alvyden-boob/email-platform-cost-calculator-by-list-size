@@ -40,6 +40,7 @@ import { handleAuth } from "./backend/auth.mjs";
 import { handleScenarios } from "./backend/scenarios.mjs";
 import { handlePay } from "./backend/pay.mjs";
 import { handleMisc } from "./backend/misc.mjs";
+import { handleExports } from "./backend/export.mjs";
 import { errorJson } from "./backend/util.mjs";
 
 const cspManifestCache = new WeakMap();
@@ -136,6 +137,7 @@ export function cacheControlFor(pathname, status) {
 async function handleApi(request, env, pathname, method) {
   if (pathname.startsWith("/api/auth/")) return handleAuth(request, env, pathname);
   if (pathname.startsWith("/api/scenarios")) return handleScenarios(request, env, pathname, method);
+  if (pathname.startsWith("/api/exports/")) return handleExports(request, env, pathname, method);
   if (pathname.startsWith("/api/pay/")) return handlePay(request, env, pathname, method);
   if (pathname.startsWith("/api/_site/")) return handleMisc(request, env, pathname, method);
   return errorJson(404, "not_found");

@@ -83,7 +83,7 @@ export function CaptureTable({
       } else {
         setTable(null);
         setStatus(t.capturesEmpty);
-        setDataState("empty");
+        setDataState("error");
       }
     })();
     return () => {

@@ -6,13 +6,15 @@
 // struck beside it and the "then" line under it; annual plans show their
 // monthly equivalent with the saving and the billed line beside it.
 //
-// The site launches free first: while the payment platform is not connected
-// the paid cards carry no checkout control and no link into /api/pay — only a
-// "Coming soon" marker. The ?checkout=closed notice below stays for a visitor
-// who opens a checkout address directly and is redirected back here.
+// Each paid card carries a real buy button into /api/pay/checkout for its own
+// tier (planner, planner-annual, pro, pro-annual): signed out it goes to
+// sign-in first, and while the payment platform is not connected the checkout
+// answers with a redirect back to ?checkout=closed, whose notice below keeps
+// the visitor informed instead of a dead end.
 
 import { useEffect, useState } from "react";
-import { type UiStrings } from "../../lib/ui-strings";
+import { formatMessage, type UiStrings } from "../../lib/ui-strings";
+import { trackEvent } from "../../lib/analytics";
 
 export type PlanCard = {
   id: string;
@@ -54,8 +56,15 @@ function PlanCardView({ card, hidden, strings: t }: { card: PlanCard; hidden: bo
       <p className="plan-specs">{card.specs}</p>
       {card.tail ? <p className="plan-tail">{card.tail}</p> : null}
       {card.id !== "free" ? (
-        <p className="price-chip">
-          <span className="stamp stamp--soon">{t.planComingSoon}</span>
+        <p className="plan-cta-row">
+          <a
+            className="btn btn--primary plan-cta"
+            href={`/api/pay/checkout?plan=${encodeURIComponent(card.id)}`}
+            data-jtbd-action="checkout"
+            onClick={() => trackEvent("cta_click", { plan: card.id, surface: "pricing-card" })}
+          >
+            {formatMessage(t.checkoutButton, { plan: card.title })}
+          </a>
         </p>
       ) : null}
     </article>
