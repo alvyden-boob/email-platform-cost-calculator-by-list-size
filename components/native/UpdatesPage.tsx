@@ -1,0 +1,116 @@
+// The price-change log: every dated capture and correction, typeset as the
+// dated receipt cards the calculator prints. Content lives in
+// content/updates.json; this page only renders it in the dated-receipt
+// identity (a date stamp, a kind stamp, one vendor per entry, sources cited).
+
+import updatesRaw from "../../content/updates.json";
+import { siteConfig as config } from "../../lib/site-config";
+import { SiteHeader, SiteFooter } from "../site/SiteChrome.tsx";
+
+type UpdatesSource = { label: string; url: string };
+type UpdatesEntry = {
+  date: string;
+  kind: string;
+  vendor: string;
+  heading: string;
+  body: string;
+  sources?: UpdatesSource[];
+};
+type UpdatesContent = {
+  h1: string;
+  lede?: string;
+  intro?: string[];
+  kindLabels?: Record<string, string>;
+  entries?: UpdatesEntry[];
+  howWeTrack?: { heading: string; body: string };
+};
+
+const content = updatesRaw as unknown as UpdatesContent;
+
+function humanDate(iso: string): string {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+export default function UpdatesPage() {
+  const entries = content.entries ?? [];
+  return (
+    <>
+      <SiteHeader config={config} />
+      <main id="main">
+        <div className="container">
+          <header className="pricing-hero">
+            <h1>{content.h1}</h1>
+            {content.lede ? <p className="lead updates-measure">{content.lede}</p> : null}
+            {(content.intro ?? []).map((paragraph) => (
+              <p className="muted updates-measure" key={paragraph.slice(0, 24)}>
+                {paragraph}
+              </p>
+            ))}
+          </header>
+          <ol className="updates-log">
+            {entries.map((entry) => (
+              <li
+                key={`${entry.date}-${entry.vendor}-${entry.heading.slice(0, 16)}`}
+                className="updates-entry"
+              >
+                <div className="updates-entry__head">
+                  <span className="updates-entry__date">{humanDate(entry.date)}</span>
+                  <span className="stamp">{(content.kindLabels ?? {})[entry.kind] ?? entry.kind}</span>
+                  <span className="updates-entry__vendor">{entry.vendor}</span>
+                </div>
+                <h2 className="updates-entry__heading">{entry.heading}</h2>
+                <p className="updates-measure">{renderCopy(entry.body)}</p>
+                {entry.sources?.length ? (
+                  <p className="updates-entry__sources">
+                    {entry.sources.map((source, index) => (
+                      <span key={source.url}>
+                        {index > 0 ? " · " : ""}
+                        <a href={source.url} rel="noopener">
+                          {source.label}
+                        </a>
+                      </span>
+                    ))}
+                  </p>
+                ) : null}
+              </li>
+            ))}
+          </ol>
+          {content.howWeTrack?.body ? (
+            <section className="updates-how">
+              <h2 className="panel-title">{content.howWeTrack.heading}</h2>
+              <p className="updates-measure">{content.howWeTrack.body}</p>
+              <p className="updates-measure muted">
+                The calculator prints these figures on every receipt:{" "}
+                <a href="/">open the cost calculator</a>.
+              </p>
+            </section>
+          ) : null}
+        </div>
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}
+
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
+}

@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-03T02:05:42.063Z",
+  "assets": {
+    "/images/budget-review-meeting.png": {
+      "path": "/images/budget-review-meeting.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Overhead view of two people at a white table reviewing financial documents, including a printed report with charts titled 'The Big Numbers' and a tablet showing a Q4 budget breakdown.",
+      "subjectTags": [
+        "budget",
+        "meeting",
+        "finance",
+        "charts",
+        "collaboration",
+        "office"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T21:39:05.518Z",
+      "sourceEtag": "92680ea19c131393ff9cac62944f4d39"
+    },
+    "/images/coffee-desk-planning.png": {
+      "path": "/images/coffee-desk-planning.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#050d12",
+        "#0b161a",
+        "#141718",
+        "#182328",
+        "#453726"
+      ],
+      "contentDescription": "A man in a tan jacket writes in a notebook at a metal café table with an open laptop, a disposable coffee cup, and an orange notebook.",
+      "subjectTags": [
+        "laptop",
+        "coffee",
+        "notebook",
+        "cafe",
+        "writing",
+        "planning"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T02:05:42.063Z",
+      "sourceEtag": "b5319237efab1b25172cc645c1e03139"
+    },
+    "/images/owner-at-desk.png": {
+      "path": "/images/owner-at-desk.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#1a1309",
+        "#6d6458",
+        "#473f33",
+        "#5b5748",
+        "#6a6765"
+      ],
+      "contentDescription": "An older woman with glasses reviews technical drawings on a laptop screen and on paper at a desk lamp-lit desk with plants and a brick wall.",
+      "subjectTags": [
+        "laptop",
+        "desk",
+        "lamp",
+        "woman",
+        "drawings",
+        "office"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T02:05:42.063Z",
+      "sourceEtag": "6392ff53b4ccac3f8f27a651e7a344bb"
+    },
+    "/images/planning-notebook.png": {
+      "path": "/images/planning-notebook.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#d9d4d5",
+        "#cbc4c4",
+        "#d4cbc9",
+        "#bab4b6",
+        "#e1dad9"
+      ],
+      "contentDescription": "Overhead view of hands writing in a notebook and typing on a laptop at a white desk with a cup of coffee and papers.",
+      "subjectTags": [
+        "notebook",
+        "laptop",
+        "hands",
+        "coffee",
+        "desk",
+        "planning"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 83,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T02:05:42.063Z",
+      "sourceEtag": "b276680002e2817d82c2cd7b5774d62a"
+    },
+    "/images/storefront-owner.png": {
+      "path": "/images/storefront-owner.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#cbcdc5",
+        "#a78866",
+        "#bac1b6",
+        "#e2d6ca",
+        "#c4c4b8"
+      ],
+      "contentDescription": "A young woman in an apron stands at a flower shop counter holding a phone to her ear, surrounded by flowers, vases, and shelves.",
+      "subjectTags": [
+        "florist",
+        "phone",
+        "apron",
+        "counter",
+        "flowers",
+        "small-business"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 84,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T02:05:42.063Z",
+      "sourceEtag": "f3c323de4dc21348f5954801619cfc8d"
+    },
+    "/images/writing-message-notebook.png": {
+      "path": "/images/writing-message-notebook.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A person's hands writing on a pink sticky note with a pen at an outdoor perforated metal table, next to an open laptop and a takeaway coffee cup.",
+      "subjectTags": [
+        "writing",
+        "note",
+        "laptop",
+        "coffee",
+        "hands",
+        "desk"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 87,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "hero-subject"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T21:39:05.518Z",
+      "sourceEtag": "885a2c8abb5c017e2be697172c97ab0e"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-03T02:05:42.063Z"
+  }
+}

@@ -1,0 +1,1140 @@
+{
+  "title": "Email Marketing Cost Calculator",
+  "description": "Enter your contacts and monthly sends to see what Mailchimp, Brevo and Klaviyo really cost you, computed from each vendor's own dated pricing page.",
+  "brandName": "Email Marketing Cost Calculator",
+  "domain": "email-platform-cost-calculator-by-list-size.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Email Marketing Cost Calculator – Mailchimp, Brevo, Klaviyo",
+      "description": "Free email marketing cost calculator. Enter your contacts and sends to see what Mailchimp, Brevo and Klaviyo charge, each figure dated and sourced.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Calculator",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "29b21289fd6af64c1f7c8ad42da92cad286eaaeb5c50a463b7ee00679ee2a75f",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:25261756d38c44330186f6401b6fdfe681801bdfe051ff0f21cae8636cc97cfe",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Email Marketing Cost Calculator Pricing",
+      "description": "Plans for saving scenarios, side-by-side annual projections, exports and price-change alerts. The calculator itself stays free, no sign-up, ten calculations a month.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "d14cab55fdee78a6fdde5bee216c9bcb049deb84245fa27de1f633b628b5b044",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:d0770d19ebe32037e2e6a3d484428306f6bc7d1c3aea56fa37db30df1dec4908",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/updates/",
+      "contentKey": "updates",
+      "title": "Email Platform Price Changes — Dated Capture Log",
+      "description": "A dated log of every pricing change and correction recorded for Mailchimp, Brevo and Klaviyo — the same dated captures the email cost calculator quotes on every receipt.",
+      "index": true,
+      "canonical": "/updates/",
+      "navLabel": "Price-change log",
+      "routeArchetype": "article_guide",
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy – Email Marketing Cost Calculator",
+      "description": "What the Email Marketing Cost Calculator stores, who processes it, and how to ask for your data to be deleted.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "58f7cde5c21db693cf5a40a5e5a022cf5a320d6c7604f54e4ee28e3e6fb8ddb2",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:084aff0bc6537c679b5253fafe6320e615496136310c8c6c62eafe72802fbd24",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Use – Email Marketing Cost Calculator",
+      "description": "The terms that govern use of the Email Marketing Cost Calculator: acceptable use, what the estimates are, and limits of liability.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d7f5266082ce13f87239766c83f6a9f7076a3eda1b08c48fd7a19af64fe0b89b",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:3ee7f2e21c62db6b4d64508e0e9989eaf2e0befe2e7c9ad6b6d99d979eb369cc",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/refund-policy/",
+      "contentKey": "refund-policy",
+      "title": "Refund and Cancellation Policy – Email Marketing Cost Calculator",
+      "description": "How to cancel a plan on the Email Marketing Cost Calculator, what happens to your billing, and how refunds are handled.",
+      "index": false,
+      "canonical": "/refund-policy/",
+      "navLabel": "Refunds",
+      "role": "legal",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund-policy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "ff0f5a11e63b132689919df5ae4315dd14424cb63327fc602df10c5f82f69e4e",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:dc23ed8b1fb419025a7427de047709a177fd9eca1b334a3fdfcaa86d16f51e4d",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Us – Email Marketing Cost Calculator",
+      "description": "Write to the Email Marketing Cost Calculator about a result that looks wrong, a missing platform, your plan or billing, or a privacy request.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "71e5fdda95c9b99b8b3670fd8c2b4a5f428725c609ac80714a297a449c27b51b",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:849345819a1a94ccad7bf7d1b32a4be9589479fe46cf2696e7bca020fcb380b0",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-03"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Calculator",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#0e2229",
+    "surface": "#17343d",
+    "text": "#eef5f3",
+    "accent": "#f5b31c",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "A ledger bench: every page is one petrol-ink ground on which",
+    "navigationModel": "Header with the brand mark left, three grouped links (Calcul",
+    "heroComposition": "Two-line amber headline on the dark ground, one lede sentenc",
+    "radiusFamily": "Receipt corners: 14px on cards, 8px on controls, nested corn",
+    "buttonGeometry": "Rectangular with 8px corners, 44px minimum height, one amber",
+    "surfaceTreatment": "Receipt cards are warm-paper white (#f4f1e8) sitting flat on",
+    "backgroundTexture": "None: the flat petrol ground is the desk; the white receipt",
+    "dataDisplay": "Costs print as line-item receipts: vendor, plan, monthly fig",
+    "iconLanguage": "No icon set: the amber date stamp and the receipt card are t",
+    "sectionSequence": [
+      "tool-first",
+      "how-it-works",
+      "where-numbers-come-from",
+      "free-vs-paid",
+      "fees-note",
+      "back-to-the-tool"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "receipt rows settle in with a short fade-and-rise as figures",
+      "the capture stamp presses in like an ink stamp when a figure",
+      "all motion rests instantly under prefers-reduced-motion"
+    ],
+    "typeScale": 1.4,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#0e2229",
+      "surface": "#17343d",
+      "text": "#eef5f3",
+      "accent": "#f5b31c",
+      "secondary": "#7fc9bb",
+      "gradient": {
+        "angle": 165,
+        "from": "#2a3327",
+        "to": "#534e25"
+      },
+      "font": "'Public Sans',system-ui,sans-serif",
+      "headingFont": "'Bricolage Grotesque','Public Sans',system-ui,sans-serif"
+    },
+    "variantDefaults": {
+      "tool": "One white receipt card bounding the whole tool: inputs on th"
+    },
+    "aestheticDirection": "dated receipt ledger",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1,
+        "section": 1
+      },
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1.1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 1,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Real bills, not marketing pages.",
+      "lede": "Enter your contacts and sends and see what Mailchimp, Brevo and Klaviyo really cost, every figure dated and sourced."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "two-line amber headline over the petrol ground, one lede sen",
+              "emphasis": "lead",
+              "span": 12
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "tool",
+              "variant": "ledger bench: one white receipt card, inputs stacked on the",
+              "span": 12,
+              "capability": "cost-calculator",
+              "motion": "receipt rows settle in top to bottom with a 250ms fade-and-r"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "four plainly numbered steps in a single stack, numbers at te",
+                  "source": "how-it-works"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "one dated capture per vendor, each with its outbound pricing",
+                  "source": "where-numbers-come-from"
+                },
+                {
+                  "type": "media",
+                  "variant": "one quiet duotone desk photograph under the prose, treated w",
+                  "source": "where-numbers-come-from"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "cards",
+              "variant": "two cards: Free and Planner/Pro, the paid one carrying one l",
+              "source": "free-vs-paid",
+              "span": 8
+            },
+            {
+              "type": "aside",
+              "span": 4,
+              "children": [
+                {
+                  "type": "alert",
+                  "variant": "info",
+                  "source": "fees-note",
+                  "label": "Estimates cover platform fees only and are not a quote from any vendor."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "actions",
+              "variant": "one closing action back to the tool, labelled 'Calculate my",
+              "span": 12
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "short headline naming the buyer, no price in the hero",
+            "emphasis": "lead",
+            "span": 12
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "cards",
+                "variant": "three plan cards side by side (Free, Planner, Pro), each wit",
+                "source": "plan-cards",
+                "emphasis": "lead",
+                "span": 12
+              },
+              {
+                "type": "prose",
+                "source": "most-popular",
+                "emphasis": "quiet",
+                "span": 12
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "table",
+                "variant": "one comparison table of the separating limits only, monthly/",
+                "source": "plan-cards",
+                "span": 12,
+                "mobilePresentation": "cards"
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "variant": "billing, cancelling, refund and $1 questions only",
+            "span": 12
+          },
+          {
+            "type": "actions",
+            "variant": "one action back to the calculator: 'Back to the calculator'",
+            "span": 12
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one line naming the page and the two-business-day reply expe",
+            "span": 12
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "message kinds with what to include, as a compact list",
+                    "source": "what-to-write"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "one quiet paragraph",
+                    "source": "what-we-cant-help"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead",
+            "span": 12
+          },
+          {
+            "type": "prose",
+            "source": "data-we-collect",
+            "span": 12
+          },
+          {
+            "type": "prose",
+            "source": "processors",
+            "span": 12
+          },
+          {
+            "type": "prose",
+            "source": "retention",
+            "span": 12
+          },
+          {
+            "type": "prose",
+            "source": "cookies",
+            "span": 12
+          },
+          {
+            "type": "prose",
+            "source": "your-rights",
+            "span": 12
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead",
+            "span": 12
+          },
+          {
+            "type": "prose",
+            "source": "acceptable-use",
+            "span": 12
+          },
+          {
+            "type": "prose",
+            "source": "estimates",
+            "span": 12
+          },
+          {
+            "type": "prose",
+            "source": "can-spam",
+            "span": 12
+          },
+          {
+            "type": "prose",
+            "source": "warranty",
+            "span": 12
+          },
+          {
+            "type": "prose",
+            "source": "liability",
+            "span": 12
+          },
+          {
+            "type": "prose",
+            "source": "termination",
+            "span": 12
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund-policy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead",
+            "span": 12
+          },
+          {
+            "type": "prose",
+            "source": "cancelling",
+            "span": 12
+          },
+          {
+            "type": "prose",
+            "source": "proration",
+            "span": 12
+          },
+          {
+            "type": "prose",
+            "source": "error-charges",
+            "span": 12
+          },
+          {
+            "type": "prose",
+            "source": "price-changes",
+            "span": 12
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "two-line amber headline over the petrol ground, one lede sen",
+                "emphasis": "lead",
+                "span": 12
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "tool",
+                "variant": "ledger bench: one white receipt card, inputs stacked on the",
+                "span": 12,
+                "capability": "cost-calculator",
+                "motion": "receipt rows settle in top to bottom with a 250ms fade-and-r"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "four plainly numbered steps in a single stack, numbers at te",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "one dated capture per vendor, each with its outbound pricing",
+                    "source": "where-numbers-come-from"
+                  },
+                  {
+                    "type": "media",
+                    "variant": "one quiet duotone desk photograph under the prose, treated w",
+                    "source": "where-numbers-come-from"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "cards",
+                "variant": "two cards: Free and Planner/Pro, the paid one carrying one l",
+                "source": "free-vs-paid",
+                "span": 8
+              },
+              {
+                "type": "aside",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "alert",
+                    "variant": "info",
+                    "source": "fees-note",
+                    "label": "Estimates cover platform fees only and are not a quote from any vendor."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "actions",
+                "variant": "one closing action back to the tool, labelled 'Calculate my",
+                "span": 12
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [
+    {
+      "id": "cost-calculator",
+      "title": "Email cost calculator",
+      "summary": "Computes the estimated monthly cost of each platform's first paid step from the visitor's contact count and sends, using dated per-contact rates captured from the vendors' own pricing pages.",
+      "operation": "formula",
+      "params": {
+        "expression": "round(contacts * rate_per_contact, 2)",
+        "precision": 2,
+        "unit": "USD per month"
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Inputs are processed on the visitor's device and are never sent to the site's servers unless saved to a paid-plan scenario.",
+      "inputs": [
+        {
+          "id": "contacts",
+          "kind": "number",
+          "label": "Contacts on your list",
+          "required": true
+        },
+        {
+          "id": "rate_per_contact",
+          "kind": "select",
+          "label": "Platform plan (dated rate)",
+          "required": true,
+          "options": [
+            {
+              "value": "0.006",
+              "label": "Mailchimp Standard — $20 for 1,000 contacts (2 Dec 2026)"
+            },
+            {
+              "value": "0.009",
+              "label": "Brevo Starter — $9 flat monthly (2 Dec 2026)"
+            },
+            {
+              "value": "0.02",
+              "label": "Klaviyo email, first paid step — $20 for 251–500 profiles (2"
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "value",
+          "label": "Estimated monthly cost"
+        }
+      ],
+      "states": {
+        "idle": "Empty inputs, no result rows drawn; the button reads 'Calculate my email costs'",
+        "working": "Not applicable: arithmetic completes instantly in the browser; the receipt rows",
+        "success": "Three platform rows print as line items with monthly and yearly figures and each",
+        "error": "A non-numeric or out-of-range contact count warns inline under the field while the last valid receipt stays on screen.",
+        "empty": "The result well stays blank until the visitor's own input produces a figure; the worked example sits beside the tool, no"
+      },
+      "validation": [
+        {
+          "id": "contacts-range",
+          "rule": "contacts must be between 1 and 2000000",
+          "message": "Enter a contact count between 1 and 2,000,000."
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 1024,
+        "notes": "Runs entirely in the browser; no server call, no key spent on the free path."
+      },
+      "telemetry": [
+        "task-start",
+        "task-complete"
+      ]
+    },
+    {
+      "id": "pricing-captures",
+      "title": "Dated pricing captures",
+      "summary": "Lets the visitor search and filter the site's own table of dated per-vendor pricing captures published on the home page.",
+      "operation": "dataset-query",
+      "params": {
+        "source": "plan-cards",
+        "pageSize": 25
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Runs on the visitor's device over static published rows; nothing is sent anywhere.",
+      "inputs": [
+        {
+          "id": "capture-search",
+          "kind": "text",
+          "label": "Search a platform or plan"
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "table",
+          "label": "Dated captures"
+        }
+      ],
+      "states": {
+        "idle": "The full capture table shows with its 3 December 2026 check dates.",
+        "working": "Filtering is instant, client-side.",
+        "success": "Matching rows show with vendor, plan, figure and capture date.",
+        "error": "No match reads 'No capture matches that search.'",
+        "empty": "Same as idle: the table always shows its real rows."
+      },
+      "validation": [],
+      "limits": {
+        "maxInputBytes": 1024,
+        "notes": "Queries only the rows the home page's own capture table publishes."
+      },
+      "telemetry": [
+        "pricing-captures-run"
+      ]
+    }
+  ],
+  "toolSpecs": [],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "formula",
+      "dataset-query"
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "3216f4de2af41b046510ec3e332a5ce35095ff0cd9e1a45436adb11a36c6f0d3",
+  "assetPlan": [
+    {
+      "path": "/images/owner-at-desk.png",
+      "subject": "A small-business owner at a desk in the evening, laptop open to a pricing page, notebook and pen beside it",
+      "purpose": "",
+      "alt": "A small-business owner at a desk comparing prices on a laptop in the evening",
+      "source": "https://images.pexels.com/photos/5921652/pexels-photo-5921652.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/man-in-gray-suit-jacket-sitting-on-chair-in-front-of-macbook-pro-5921652/",
+      "license": "pexels-license",
+      "attribution": "RDNE Stock project via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set as a quiet duotone panel tinted into the petrol palette, placed below the tool in the how-it-works region — never competing with the first screen's receipt"
+    },
+    {
+      "path": "/images/planning-notebook.png",
+      "subject": "Hands writing figures in a notebook beside a laptop",
+      "purpose": "",
+      "alt": "Hands writing figures in a notebook beside a laptop",
+      "source": "https://images.pexels.com/photos/6393017/pexels-photo-6393017.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/faceless-freelancer-typing-on-laptop-and-writing-in-journal-indoors-6393017/",
+      "license": "pexels-license",
+      "attribution": "William Fortunato via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Small rounded-corner figure beside the steps column, petrol-tinted, captioned as planning arithmetic."
+    },
+    {
+      "path": "/images/storefront-owner.png",
+      "subject": "A small storefront owner standing at their counter checking a phone",
+      "purpose": "",
+      "alt": "A small storefront owner checking a phone at their counter",
+      "source": "https://images.pexels.com/photos/5414327/pexels-photo-5414327.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/pensive-florist-talking-on-mobile-phone-in-shop-5414327/",
+      "license": "pexels-license",
+      "attribution": "Amina Filkins via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "where-numbers-come-from",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Narrow vertical figure at the end of the capture-table column, petrol-tinted, giving the sources section a human anchor."
+    },
+    {
+      "path": "/images/coffee-desk-planning.png",
+      "subject": "A laptop and coffee cup on a small café table, someone planning on the laptop",
+      "purpose": "",
+      "alt": "A laptop and coffee on a café table while someone plans on the laptop",
+      "source": "https://images.pexels.com/photos/5647660/pexels-photo-5647660.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/african-american-entrepreneur-working-in-cafe-5647660/",
+      "license": "pexels-license",
+      "attribution": "Ono Kosuki via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "free-vs-paid",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Wide figure under the two cards, petrol-tinted, reading as the same ledger world at a different hour and place than the desk photo."
+    },
+    {
+      "path": "/images/budget-review-meeting.png",
+      "subject": "Two people reviewing a budget on a laptop screen at a small office table",
+      "purpose": "",
+      "alt": "Two people reviewing a budget on a laptop at a small office table",
+      "source": "https://images.pexels.com/photos/7109240/pexels-photo-7109240.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/two-people-holding-documents-7109240/",
+      "license": "pexels-license",
+      "attribution": "Tiger Lily via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/pricing/",
+      "sectionId": "plan-cards",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "A slim band figure above the plan cards, petrol-tinted, keeping the cards as the page's strongest element."
+    },
+    {
+      "path": "/images/writing-message-notebook.png",
+      "subject": "A hand writing a note on paper beside an open laptop",
+      "purpose": "",
+      "alt": "A hand writing a note beside an open laptop",
+      "source": "https://images.pexels.com/photos/5356684/pexels-photo-5356684.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/photo-of-a-person-s-hands-writing-on-a-pink-sticky-note-5356684/",
+      "license": "pexels-license",
+      "attribution": "Roberto Hund via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/contact/",
+      "sectionId": "what-to-write",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Small figure beside the message-kind list, petrol-tinted, keeping the form as the page's subject."
+    },
+    {
+      "path": "/images/entities/calc-limit.svg",
+      "subject": "Calculations",
+      "purpose": "",
+      "alt": "Calculations",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "calc-limit",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/scenarios.svg",
+      "subject": "Saved scenarios",
+      "purpose": "",
+      "alt": "Saved scenarios",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "scenarios",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/exports.svg",
+      "subject": "Exports per month",
+      "purpose": "",
+      "alt": "Exports per month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "exports",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/alerts.svg",
+      "subject": "Price-change alerts",
+      "purpose": "",
+      "alt": "Price-change alerts",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "alerts",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/projections.svg",
+      "subject": "Side-by-side annual projections",
+      "purpose": "",
+      "alt": "Side-by-side annual projections",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "projections",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pdf.svg",
+      "subject": "Branded PDF reports",
+      "purpose": "",
+      "alt": "Branded PDF reports",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pdf",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#0e2229;--surface:#17343d;--surface-raised:#f4f1e8;--text:#eef5f3;--text-ink:#122a31;--accent:#f5b31c;--accent-ink:#231802;--secondary:#7fc9bb;--space-related:12px;--space-group:32px;--space-section:88px;--radius-card:14px;--radius-control:8px;} body{background:var(--background);color:var(--text);font-family:'Public Sans',system-ui,sans-serif;font-size:17px;line-height:1.6;} h1,h2,h3{font-family:'Bricolage Grotesque','Public Sans',sans-serif;font-weight:700;color:var(--text);text-wrap:balance;} a{color:var(--secondary);} .receipt{background:var(--surface-raised);color:var(--text-ink);border-radius:var(--radius-card);} .stamp{font-size:13px;color:var(--accent-ink);background:var(--accent);border-radius:4px;padding:2px 8px;} button{border-radius:var(--radius-control);} @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "cost-calculator",
+      "pricing-captures"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap"
+  ],
+  "ogImage": "/images/owner-at-desk.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Calculator",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Price-change log",
+          "href": "/updates/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refund-policy/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "An independent calculator, not affiliated with Mailchimp, Brevo or Klaviyo. Figures are planning estimates computed from each platform's published pricing page on the date shown, not a quote from any vendor.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "title": "Email Platform Price Changes — Dated Capture Log",
+  "metaDescription": "A dated log of every pricing change and correction recorded for Mailchimp, Brevo and Klaviyo — the same dated captures the email cost calculator quotes on every receipt.",
+  "h1": "Email platform price changes",
+  "lede": "The calculator only prints numbers it captured from each vendor's own pricing page. When a vendor moves a price — or when one of our captures goes stale — the change is logged here with its date.",
+  "intro": [
+    "Every entry below is a dated capture or a dated correction, linked to the vendor page it was read from.",
+    "Captures are re-checked monthly, and the calculator's receipt stamps the date each figure was checked."
+  ],
+  "kindLabels": {
+    "capture": "Capture",
+    "correction": "Correction",
+    "model": "Model change",
+    "promo": "Promotion recorded"
+  },
+  "entries": [
+    {
+      "date": "2026-12-03",
+      "kind": "correction",
+      "vendor": "Mailchimp",
+      "heading": "Free contact cutoff corrected: 500 → 250 contacts",
+      "body": "Our 2 December capture recorded Mailchimp's Free limit as 500 contacts. Mailchimp's live pricing page on 3 December says “Limit of 250 contacts”, so the Free tier fits 250 contacts, not 500. Every Mailchimp figure, warning and help text on the calculator was corrected the same day, and the receipt now stamps the corrected capture date.",
+      "sources": [
+        {
+          "label": "Mailchimp pricing page",
+          "url": "https://mailchimp.com/pricing/"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "kind": "model",
+      "vendor": "Brevo",
+      "heading": "Brevo quotes now follow the vendor's own contact caps",
+      "body": "Brevo's machine-readable pricing catalog (generated 29 September 2026, checked 3 December) publishes a contact limit for every email-volume tier: Starter at 5,000 emails a month holds 500 contacts, 10,000 emails holds 1,500 contacts, and the 20,000–100,000-email tiers hold up to 500,000 contacts. The calculator now picks the cheapest tier that covers both your list size and your send volume — a 12,500-contact, 10,000-send list lands on Starter's 20,000-email tier — $32 a month on monthly billing ($9 base + $23 credit) or $345 a year on annual billing — not the $9 entry price.",
+      "sources": [
+        {
+          "label": "Brevo pricing catalog (pricing.md)",
+          "url": "https://www.brevo.com/pricing.md"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "kind": "promo",
+      "vendor": "Klaviyo",
+      "heading": "$1 first-month promotion recorded (limited time)",
+      "body": "Klaviyo's pricing page is running a limited-time offer: the first month of an eligible Marketing plan for $1, for up to 5,000 active profiles. The calculator's figures stay at regular prices; when the promotion applies to your quote, the receipt flags it as a limited-time notice with the date it was checked.",
+      "sources": [
+        {
+          "label": "Klaviyo pricing page",
+          "url": "https://www.klaviyo.com/pricing"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "kind": "capture",
+      "vendor": "Mailchimp, Brevo, Klaviyo",
+      "heading": "First capture sweep of all three pricing pages",
+      "body": "Baseline captures of all three vendors' pricing pages: Mailchimp's Free and Standard entry steps, Brevo's Starter, Standard and Professional prices, and Klaviyo's free cap and first paid steps. The calculator's first build quoted from these figures.",
+      "sources": [
+        {
+          "label": "Mailchimp pricing page",
+          "url": "https://mailchimp.com/pricing/"
+        },
+        {
+          "label": "Brevo pricing page",
+          "url": "https://www.brevo.com/pricing/"
+        },
+        {
+          "label": "Klaviyo pricing page",
+          "url": "https://www.klaviyo.com/pricing"
+        }
+      ]
+    }
+  ],
+  "howWeTrack": {
+    "heading": "How we track prices",
+    "body": "Each vendor's published pricing page is captured and dated, and the calculator quotes only from those dated figures. Where a vendor prices in steps we did not capture — or publishes no figure at all — the receipt says so instead of guessing, and points to checkout for the exact step. When a re-check finds a vendor has moved a price, or one of our own captures was wrong, the correction is logged here on the day it is found."
+  }
+}

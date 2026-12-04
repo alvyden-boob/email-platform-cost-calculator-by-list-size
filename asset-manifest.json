@@ -1,0 +1,18 @@
+{
+  "available": [
+    "/images/budget-review-meeting.png",
+    "/images/coffee-desk-planning.png",
+    "/images/owner-at-desk.png",
+    "/images/planning-notebook.png",
+    "/images/storefront-owner.png",
+    "/images/vision-manifest.json",
+    "/images/writing-message-notebook.png",
+    "/images/entities/calc-limit.svg",
+    "/images/entities/scenarios.svg",
+    "/images/entities/exports.svg",
+    "/images/entities/alerts.svg",
+    "/images/entities/projections.svg",
+    "/images/entities/pdf.svg"
+  ],
+  "missing": []
+}

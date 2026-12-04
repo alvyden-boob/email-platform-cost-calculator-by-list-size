@@ -1,0 +1,49 @@
+{
+ "collection": "esp-platforms",
+ "observedAt": "2026-12-02T21:49:22.748Z",
+ "recordCount": 3,
+ "records": [
+  {
+   "name": "Omnisend",
+   "fields": {
+    "free-tier-1-250-contacts": "$0",
+    "under-500-contacts-price": "$16/month",
+    "under-1000-contacts-price": "$20/month",
+    "under-55000-contacts-price": "$330/month",
+    "under-150000-contacts-price": "$1120/month",
+    "under-500-emails-price": "$0",
+    "under-12000-emails-price": "$20/month",
+    "under-60000-emails-price": "$65/month",
+    "under-1200000-emails-price": "$720/month",
+    "migration": "Free migrations from certain platforms, with dedicated migration tools for switching from Klaviyo or Mailchimp, along with migration support",
+    "starter-pack-features": "Pre-built automations, inbuilt email templates, popups and signup forms, email list segmentation, performance reports, and A/B testing included for free",
+    "additional-plan-features": "SMS/MMS marketing, web push notifications, and advanced reporting on Standard or Pro plans",
+    "account-expert": "Dedicated Account Expert for plans over $400",
+    "support": "24/7/365 live chat and email support on all plans; 24/7 priority support on Pro plan"
+   },
+   "sourceUrl": "https://www.omnisend.com/blog/email-marketing-cost/"
+  },
+  {
+   "name": "Klaviyo",
+   "fields": {
+    "free-tier-1-250-contacts": "$0",
+    "under-500-contacts-price": "$20/month",
+    "under-1000-contacts-price": "$30/month",
+    "under-55000-contacts-price": "$720/month",
+    "under-150000-contacts-price": "$1955/month",
+    "pricing-model": "Tiered pricing plans",
+    "plan-features": "Built-in CDP, email and chat support, pre-built integrations, automated A/B testing, multi-channel attribution, and more"
+   },
+   "sourceUrl": "https://www.omnisend.com/blog/email-marketing-cost/"
+  },
+  {
+   "name": "Constant Contact",
+   "fields": {
+    "under-12000-emails-price": "$9.99/month",
+    "under-60000-emails-price": "$80/month",
+    "under-1200000-emails-price": "$300/month"
+   },
+   "sourceUrl": "https://www.omnisend.com/blog/email-marketing-cost/"
+  }
+ ]
+}

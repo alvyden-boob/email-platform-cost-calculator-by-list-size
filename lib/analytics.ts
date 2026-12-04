@@ -1,0 +1,22 @@
+// The site's own event helper. Everything the tool does that the owner would
+// want to count (a calculation started, a receipt printed, an export gate
+// reached) is posted to the site's Worker, which stores it in D1. No
+// third-party script, no cookies, no identifiers: the aggregate mode the site
+// publishes in its privacy note.
+
+export type EventProps = Record<string, string | number>;
+
+export function trackEvent(name: string, props: EventProps = {}): void {
+  if (typeof window === "undefined") return;
+  try {
+    const payload = JSON.stringify({ name, path: window.location.pathname, props });
+    const body = new Blob([payload], { type: "text/plain" });
+    if (typeof navigator !== "undefined" && navigator.sendBeacon) {
+      navigator.sendBeacon("/api/_site/events", body);
+    } else {
+      void fetch("/api/_site/events", { method: "POST", body: payload, keepalive: true });
+    }
+  } catch {
+    // analytics must never block the tool
+  }
+}

@@ -1,0 +1,84 @@
+name = "shipsite-site-prj-6f894022-5f4-email-platform"
+main = "worker.mjs"
+compatibility_date = "2026-07-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+# An address the site does not have gets the built 404.html with status 404,
+# not an empty body (Mashup Maker's blank 404, 2026-11-24).
+not_found_handling = "404-page"
+
+[observability]
+enabled = true
+
+[version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-6f894022-5f4-email-platform.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_6f894022-5f4"
+
+# The site's own D1 database: sign-in sessions, the payment references,
+# contact messages, first-party events and saved scenarios. A separate
+# database per environment, so QA's test rows never reach visitors' data.
+[[d1_databases]]
+binding = "DB"
+database_name = "email-platform-calc-db-production"
+database_id = "c5097fe0-1310-43e6-b1df-7fc9dede0652"
+
+[env.preview]
+name = "shipsite-site-prj-6f894022-5f4-email-platform-preview"
+workers_dev = true
+
+[env.preview.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.preview.observability]
+enabled = true
+
+[env.preview.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.preview.vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-6f894022-5f4-email-platform.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_6f894022-5f4"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "email-platform-calc-db-preview"
+database_id = "9a076e09-34b0-474a-9e05-17e84fda2354"
+
+[env.production]
+name = "shipsite-site-prj-6f894022-5f4-email-platform"
+workers_dev = true
+
+[env.production.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.production.observability]
+enabled = true
+
+[env.production.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.production.vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-6f894022-5f4-email-platform.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_6f894022-5f4"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "email-platform-calc-db-production"
+database_id = "c5097fe0-1310-43e6-b1df-7fc9dede0652"

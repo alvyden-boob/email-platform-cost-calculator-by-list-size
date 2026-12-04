@@ -1,0 +1,44 @@
+{
+  "title": "Refund and Cancellation Policy – Email Marketing Cost Calculator",
+  "description": "How to cancel a plan on the Email Marketing Cost Calculator, what happens to your billing, and how refunds are handled.",
+  "h1": "Refund and Cancellation Policy",
+  "heroText": "You can cancel at any time from your account. Here is exactly what that does to your billing and your saved work.",
+  "ctas": [
+    {
+      "label": "Contact us about a charge",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling",
+      "body": "Cancel from your account settings, or [write to us](/contact/) if you can't find it and we will cancel for you. Cancellation stops all future charges. Your plan stays active until the last day of the period you already paid for, and then moves to the free calculator."
+    },
+    {
+      "id": "proration",
+      "title": "No partial-month refunds",
+      "body": "We don't prorate partial months or partial years: cancelling in the middle of a period you paid for lets you use the plan until that period ends rather than refunding the unused part. The $1 first-month price is an introductory price for the first month only and is not refunded separately."
+    },
+    {
+      "id": "error-charges",
+      "title": "Charges made in error",
+      "body": "If you are charged after cancelling, charged twice, or charged an amount you did not agree to, [write to us](/contact/) with the date and the amount, and we will refund it. Refunds go back to the original payment method through Stripe and usually appear within five to ten business days, depending on your bank."
+    },
+    {
+      "id": "price-changes",
+      "title": "Price changes",
+      "body": "If a plan's price changes, the new price applies from your next billing date, and we will show it in your account before it is charged so you can cancel first if you prefer."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund and Cancellation Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Email Marketing Cost Calculator"
+    }
+  }
+}
