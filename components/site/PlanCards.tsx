@@ -6,11 +6,14 @@
 // struck beside it and the "then" line under it; annual plans show their
 // monthly equivalent with the saving and the billed line beside it.
 //
-// The site launches free first: no paid card carries a checkout control or a
-// link into /api/pay or /api/auth. Paid cards say their checkout is not open
-// yet in plain text; a later change wires the existing flow back in.
+// Paid cards carry a real checkout control: a plain anchor into the site's
+// existing /api/pay/checkout route. While the owner's payment keys are not
+// connected the route redirects the visitor back here with
+// ?checkout=closed and the page emphasizes its honest notice; once the keys
+// are connected the same click runs the sign-in and Stripe flow. Nothing is
+// mocked or pre-checked client-side.
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 
 export type PlanCard = {
@@ -29,18 +32,44 @@ export type PlanCard = {
   specs?: string;
 };
 
-function planCta(card: PlanCard, strings: UiStrings) {
-  // The site launches free first: only the free card gets an action. Paid
-  // cards carry no CTA; the "checkout not open" note is stated once below
-  // the grid, not once per card, so the page says the fact a single time.
-  if (card.id === "free") {
-    return (
-      <a className="btn card__cta" href="/#calculator" data-plan-cta="free">
-        {strings.freePlanCta}
-      </a>
-    );
+function planCtaHref(card: PlanCard) {
+  return card.id === "free" ? "/#calculator" : `/api/pay/checkout?plan=${card.id}`;
+}
+
+function planCtaLabel(card: PlanCard, strings: UiStrings) {
+  switch (card.id) {
+    case "free":
+      return strings.freePlanCta;
+    case "planner":
+      return strings.buyPlanner;
+    case "planner-annual":
+      return strings.buyPlannerAnnual;
+    case "pro":
+      return strings.buyPro;
+    case "pro-annual":
+      return strings.buyProAnnual;
+    default:
+      return strings.buyPlan.replace("{plan}", card.title);
   }
-  return null;
+}
+
+function planCta(card: PlanCard, strings: UiStrings) {
+  // Every card gets its own action. A paid card's CTA is a plain anchor to
+  // /api/pay/checkout?plan=<tier>, matching PAID_TIERS in backend/pay.mjs;
+  // the route itself handles the sign-in and Stripe flow. No data-jtbd-action
+  // here: that attribute belongs to other controls.
+  // .btn--primary: amber fill with the dark ink, the site's main action
+  // style — it keeps 4.5:1 on the light paper card ground (the bare .btn
+  // accent-teal text fails contrast there).
+  return (
+    <a
+      className={card.id === "free" ? "btn card__cta" : "btn btn--primary card__cta"}
+      href={planCtaHref(card)}
+      data-plan-cta={card.id}
+    >
+      {planCtaLabel(card, strings)}
+    </a>
+  );
 }
 
 function PlanCardView({ card, hidden, strings: t }: { card: PlanCard; hidden: boolean; strings: UiStrings }) {
@@ -73,6 +102,18 @@ function PlanCardView({ card, hidden, strings: t }: { card: PlanCard; hidden: bo
 
 export function PlanCards({ monthly, annual, strings: t }: { monthly: PlanCard[]; annual: PlanCard[]; strings: UiStrings }) {
   const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
+  const noticeRef = useRef<HTMLParagraphElement>(null);
+  const [checkoutClosed, setCheckoutClosed] = useState(false);
+  // /api/pay/checkout redirects back here with ?checkout=closed while the
+  // owner's payment keys are not connected. Emphasize the honest notice and
+  // bring it into view, so the click never reads as if nothing happened.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("checkout") === "closed") {
+      setCheckoutClosed(true);
+      noticeRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }, []);
   const free = monthly.find((card) => card.id === "free") ?? annual.find((card) => card.id === "free");
   return (
     <section className="plans" data-billing={billing}>
@@ -102,7 +143,7 @@ export function PlanCards({ monthly, annual, strings: t }: { monthly: PlanCard[]
             <PlanCardView key={card.id} card={card} hidden={billing !== "yearly"} strings={t} />
           ))}
       </div>
-      <p className="plan-soon" data-plan-soon="paid-plans">
+      <p ref={noticeRef} className={`plan-soon${checkoutClosed ? " plan-soon--emph" : ""}`} data-plan-soon="paid-plans">
         {t.planNotOpenYet}
       </p>
     </section>
