@@ -538,7 +538,7 @@ export function CostCalculator({
             {working ? t.calculating : t.calculate}
           </button>
           <p className="tool__example">
-            <button type="button" className="quiet-link" onClick={() => void runExample()}>
+            <button type="button" id="example-run" data-jtbd-action="try-example" className="quiet-link" onClick={() => void runExample()}>
               {formatMessage(t.tryExample, { example: t.exampleInputs })}
             </button>
           </p>
