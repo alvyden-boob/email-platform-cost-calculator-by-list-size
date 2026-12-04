@@ -30,6 +30,9 @@ export type PlanCard = {
 };
 
 function planCta(card: PlanCard, strings: UiStrings) {
+  // The site launches free first: only the free card gets an action. Paid
+  // cards carry no CTA; the "checkout not open" note is stated once below
+  // the grid, not once per card, so the page says the fact a single time.
   if (card.id === "free") {
     return (
       <a className="btn card__cta" href="/#calculator" data-plan-cta="free">
@@ -37,11 +40,7 @@ function planCta(card: PlanCard, strings: UiStrings) {
       </a>
     );
   }
-  return (
-    <p className="plan-soon" data-plan-soon={card.id}>
-      {strings.planNotOpenYet}
-    </p>
-  );
+  return null;
 }
 
 function PlanCardView({ card, hidden, strings: t }: { card: PlanCard; hidden: boolean; strings: UiStrings }) {
@@ -103,6 +102,9 @@ export function PlanCards({ monthly, annual, strings: t }: { monthly: PlanCard[]
             <PlanCardView key={card.id} card={card} hidden={billing !== "yearly"} strings={t} />
           ))}
       </div>
+      <p className="plan-soon" data-plan-soon="paid-plans">
+        {t.planNotOpenYet}
+      </p>
     </section>
   );
 }
