@@ -224,8 +224,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .notice--bad { background: var(--bad-bg); color: var(--bad-text); }
 .card { background: var(--surface); border-radius: var(--radius-card); padding: clamp(20px, 3vw, 28px); }
 .paper { background: var(--paper); color: var(--ink); border-radius: var(--radius-card); }
-.paper a { color: #0b5a4e; }
-.paper a:hover { color: #07443b; }
+.paper a:not(.btn) { color: #0b5a4e; }
+.paper a:not(.btn):hover { color: #07443b; }
 
 /* ---------- the receipt (signature object) ---------- */
 .receipt { position: relative; padding: 26px 24px 24px; }
