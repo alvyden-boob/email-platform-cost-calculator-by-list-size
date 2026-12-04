@@ -6,12 +6,13 @@
 // struck beside it and the "then" line under it; annual plans show their
 // monthly equivalent with the saving and the billed line beside it.
 //
-// The site launches free first: while the owner's payment keys are not
-// connected the paid cards carry no checkout control and no link into
-// /api/pay — the plans__note under the grid says so in plain words. The
-// Worker's /api/pay/checkout stays ready behind it for when payments open.
+// Every paid card carries a real buy control: a link into the Worker's
+// /api/pay/checkout for its own tier id, in both billing views. While the
+// owner's payment keys are not connected the Worker honestly redirects the
+// browser back here as /pricing/?checkout=closed, and the notice below says
+// so in plain words — no fake checkout, no decorative placeholder.
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 
 export type PlanCard = {
@@ -29,6 +30,14 @@ export type PlanCard = {
   benefit: string;
   specs?: string;
 };
+
+function checkoutHref(card: PlanCard): string {
+  return card.id === "free" ? "/#calculator" : `/api/pay/checkout?plan=${card.id}&moment=pricing`;
+}
+
+function checkoutLabel(card: PlanCard, strings: UiStrings): string {
+  return card.id === "free" ? strings.freePlanCta : formatMessage(strings.buyPlan, { plan: card.title.replace(" Annual", "") });
+}
 
 function PlanCardView({ card, hidden, strings: t }: { card: PlanCard; hidden: boolean; strings: UiStrings }) {
   return (
@@ -53,15 +62,28 @@ function PlanCardView({ card, hidden, strings: t }: { card: PlanCard; hidden: bo
       <p className="plan-benefit">{card.benefit}</p>
       <p className="plan-specs">{card.specs}</p>
       {card.tail ? <p className="plan-tail">{card.tail}</p> : null}
+      <a className={card.id === "free" ? "btn card__cta" : "btn btn--primary card__cta"} href={checkoutHref(card)} data-checkout-plan={card.id}>
+        {checkoutLabel(card, t)}
+      </a>
     </article>
   );
 }
 
 export function PlanCards({ monthly, annual, strings: t }: { monthly: PlanCard[]; annual: PlanCard[]; strings: UiStrings }) {
   const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
+  const [checkoutClosed, setCheckoutClosed] = useState(false);
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("checkout") === "closed") setCheckoutClosed(true);
+  }, []);
   const free = monthly.find((card) => card.id === "free") ?? annual.find((card) => card.id === "free");
   return (
     <section className="plans" data-billing={billing}>
+      {checkoutClosed ? (
+        <p className="notice plans__closed" role="status">
+          {t.checkoutClosed}
+        </p>
+      ) : null}
       <fieldset className="field seg plans__toggle">
         <legend className="field-label">{t.billingLabel}</legend>
         <div className="seg__options">
@@ -88,9 +110,6 @@ export function PlanCards({ monthly, annual, strings: t }: { monthly: PlanCard[]
             <PlanCardView key={card.id} card={card} hidden={billing !== "yearly"} strings={t} />
           ))}
       </div>
-      <p className="notice plans__note" aria-live="polite">
-        {t.plansNotSelling}
-      </p>
     </section>
   );
 }

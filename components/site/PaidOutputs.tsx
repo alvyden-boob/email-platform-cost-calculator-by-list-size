@@ -121,13 +121,12 @@ export function ReceiptActions({
   );
 }
 
-/** The side-by-side 12-month projection (Planner and Pro; gated otherwise). */
-export function ProjectionSection({ t, receipt, plan }: { t: UiStrings; receipt: { lines: { vendor: string; monthly: number }[] } | null; plan: string | null }) {
-  const paid = isPaid(plan);
+/** The side-by-side 12-month projection, from the same captured rates as the receipt. */
+export function ProjectionSection({ t, receipt }: { t: UiStrings; receipt: { lines: { vendor: string; monthly: number; yearly?: number; annualCaptured?: boolean }[] } | null }) {
   return (
-    <div className="panel paper projection" data-gated={paid ? "false" : "true"}>
+    <div className={receipt && receipt.lines.length ? "panel paper projection" : "projection projection--idle"}>
       <h3 className="entitlements__title">{t.projectionTitle}</h3>
-      {paid && receipt && receipt.lines.length ? (
+      {receipt && receipt.lines.length ? (
         <>
           <p className="price-chip">
             <span className="stamp stamp--outline">{t.projectionIncluded}</span>
@@ -145,7 +144,14 @@ export function ProjectionSection({ t, receipt, plan }: { t: UiStrings; receipt:
                 </tr>
               </thead>
               <tbody>
-                {buildProjection(receipt.lines.map((line) => ({ vendor: line.vendor, monthly: line.monthly }))).map(
+                {buildProjection(
+                  receipt.lines.map((line) => ({
+                    vendor: line.vendor,
+                    monthly: line.monthly,
+                    yearly: line.yearly ?? undefined,
+                    annualCaptured: line.annualCaptured ?? false,
+                  })),
+                ).map(
                   (row) => (
                     <tr key={row.month}>
                       <th scope="row">{row.month}</th>
@@ -164,12 +170,7 @@ export function ProjectionSection({ t, receipt, plan }: { t: UiStrings; receipt:
           <p className="field-hint">{t.projectionNote}</p>
         </>
       ) : (
-        <>
-          <p className="entitlements__gate">{t.projectionGate}</p>
-          <a className="quiet-link gate-cta" href="/pricing/">
-            {t.projectionGateCta}
-          </a>
-        </>
+        <p className="entitlements__gate">{t.projectionGate}</p>
       )}
     </div>
   );

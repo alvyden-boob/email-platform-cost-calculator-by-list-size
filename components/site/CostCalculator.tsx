@@ -264,7 +264,7 @@ export function CostCalculator({
         const data = (await res.json().catch(() => null)) as { message?: string } | null;
         setPaidMessage(
           data?.message ??
-          (res.status === 401 ? t.authRequiredNote : res.status === 403 ? t.exportProOnly : res.status === 429 ? t.exportQuotaReached : t.exportError),
+          (res.status === 401 ? t.exportAuthNote : res.status === 403 ? t.exportProOnly : res.status === 429 ? t.exportQuotaReached : t.exportError),
         );
       }
     } catch {
@@ -331,23 +331,27 @@ export function CostCalculator({
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  async function calculate(): Promise<void> {
+  async function calculate(override?: { contacts?: string; sends?: string }): Promise<void> {
+    const rawContacts = override?.contacts ?? contacts;
+    const rawSends = override?.sends ?? sends;
+    const contactCount = parseCount(rawContacts);
+    const sendCount = rawSends.trim() ? parseCount(rawSends) : null;
+    const contactsOk = contactCount !== null && contactCount >= 1 && contactCount <= CONTACTS_MAX;
+    const sendsOk = sendCount === null || (sendCount >= 0 && sendCount <= SENDS_MAX);
     setError("");
-    if (!contactsValid) {
+    if (!contactsOk) {
       setDataState("validation_error");
       setError(t.validationContacts);
       trackEvent("task_error", { tool: "cost-calculator", stage: "validation" });
       contactsRef.current?.focus();
       return;
     }
-    if (!sendsValid) {
+    if (!sendsOk) {
       setDataState("validation_error");
       setError(t.validationSends);
       trackEvent("task_error", { tool: "cost-calculator", stage: "validation" });
       return;
     }
-    const contactCount = contactsNumber as number;
-    const sendCount = sendsNumber;
     setWorking(true);
     setDataState("processing");
     trackEvent("task_start", { tool: "cost-calculator", contacts: contactCount });
@@ -423,9 +427,15 @@ export function CostCalculator({
   }
 
   async function runExample(): Promise<void> {
-    setContacts("12,500");
-    setSends("10,000");
-    await calculate();
+    // Pass the example values straight through: the receipt must be computed
+    // from what the form is about to show, not from the state it replaces.
+    const match = /([\d,]+)\s*contacts,\s*([\d,]+)\s*emails/.exec(t.exampleInputs);
+    const example = match
+      ? { contacts: match[1], sends: match[2] }
+      : { contacts: "12,500", sends: "10,000" };
+    setContacts(example.contacts);
+    setSends(example.sends);
+    await calculate(example);
   }
 
   return (
@@ -661,7 +671,7 @@ export function CostCalculator({
         )}
       </div>
       <div className="tool__paid">
-        <ProjectionSection t={t} receipt={receipt} plan={entitlements.plan} />
+        <ProjectionSection t={t} receipt={receipt} />
         <SavedScenariosSection
           t={t}
           entitlements={entitlements}

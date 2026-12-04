@@ -545,6 +545,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .save-form__row .input { flex: 1; min-width: 0; }
 .tool__paid { display: grid; gap: 18px; grid-template-columns: 1fr; margin-top: 18px; }
 .projection__scroll { max-height: 300px; overflow: auto; border: 1px solid var(--paper-line-strong); border-radius: 8px; }
+.projection--idle { background: none; color: #c3d3d4; }
+.projection--idle .entitlements__gate { color: #c3d3d4; }
 .projection__table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
 .projection__table th, .projection__table td { padding: 5px 10px; text-align: right; border-bottom: 1px solid var(--paper-line-strong); white-space: nowrap; }
 .projection__table th:first-child, .projection__table td:first-child { text-align: left; }
