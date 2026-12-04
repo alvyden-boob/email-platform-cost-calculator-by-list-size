@@ -88,7 +88,8 @@ const primary = {
   closingTitle: "Run the numbers on your own list",
   contactFormTitle: "Send us a message",
   mostPopularBadge: "Most popular",
-  plansNotSelling: "Online checkout isn't open yet. While it's closed, the calculator itself stays free: no account, ten calculations a month.",
+  buyPlan: "Start {plan}",
+  plansNotSelling: "Online checkout isn't open yet: the paid cards below describe what each plan will include once the owner connects payments. The calculator itself stays free, no account needed.",
   // saved scenarios (Planner keeps 20, Pro keeps 100 — pricing contract)
   saveScenario: "Save this scenario",
   saveAction: "Save",

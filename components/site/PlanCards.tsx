@@ -6,13 +6,13 @@
 // struck beside it and the "then" line under it; annual plans show their
 // monthly equivalent with the saving and the billed line beside it.
 //
-// The site launches free first: while sign-in and payments are not connected
-// the paid cards carry no buy control and no link into /api/pay or /api/auth —
-// only the notice below the grid says checkout is not open. The platform's own
-// change turns payments on later.
+// The site launches free first: while the owner's payment keys are not
+// connected the paid cards carry no checkout control and no link into
+// /api/pay — the plans__note under the grid says so in plain words. The
+// Worker's /api/pay/checkout stays ready behind it for when payments open.
 
 import { useState } from "react";
-import { type UiStrings } from "../../lib/ui-strings";
+import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 
 export type PlanCard = {
   id: string;
@@ -88,7 +88,7 @@ export function PlanCards({ monthly, annual, strings: t }: { monthly: PlanCard[]
             <PlanCardView key={card.id} card={card} hidden={billing !== "yearly"} strings={t} />
           ))}
       </div>
-      <p className="notice plans__note" data-checkout-closed="true" aria-live="polite">
+      <p className="notice plans__note" aria-live="polite">
         {t.plansNotSelling}
       </p>
     </section>

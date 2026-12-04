@@ -3,7 +3,7 @@
 // one table, the most-popular note, the FAQ, and one action back to the
 // calculator. The site launches free first: until the payment platform is
 // connected the paid cards carry no checkout control and no link into
-// /api/pay — only a "Coming soon" marker.
+// /api/pay — the plans__note under the grid says it in plain words.
 
 import pricingContent from "../../content/pricing.json";
 import Link from "next/link";

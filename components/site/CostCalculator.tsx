@@ -264,7 +264,7 @@ export function CostCalculator({
         const data = (await res.json().catch(() => null)) as { message?: string } | null;
         setPaidMessage(
           data?.message ??
-            (res.status === 403 ? t.exportProOnly : res.status === 429 ? t.exportQuotaReached : t.exportError),
+          (res.status === 401 ? t.authRequiredNote : res.status === 403 ? t.exportProOnly : res.status === 429 ? t.exportQuotaReached : t.exportError),
         );
       }
     } catch {
@@ -453,6 +453,7 @@ export function CostCalculator({
             <input
               ref={contactsRef}
               id="contacts"
+              name="contacts"
               className="input"
               type="text"
               inputMode="numeric"
@@ -473,6 +474,7 @@ export function CostCalculator({
             </label>
             <input
               id="sends"
+              name="sends"
               className="input"
               type="text"
               inputMode="numeric"
@@ -522,7 +524,7 @@ export function CostCalculator({
             </label>
             {t.smsAddOnHint ? <p className="field-hint">{t.smsAddOnHint}</p> : null}
           </div>
-          <button type="submit" className="btn btn--primary btn--big" data-jtbd-action="calculate">
+          <button type="submit" id="calculate-run" className="btn btn--primary btn--big" data-jtbd-action="calculate">
             {working ? t.calculating : t.calculate}
           </button>
           <p className="tool__example">

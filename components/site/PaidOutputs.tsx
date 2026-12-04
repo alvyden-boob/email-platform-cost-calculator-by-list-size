@@ -75,13 +75,13 @@ export function ReceiptActions({
   return (
     <div className="receipt__paid">
       <div className="receipt__actions receipt__actions--paid">
-        <button type="button" className="quiet-link" aria-busy={busy === "save"} onClick={onToggleSaveForm}>
+        <button type="button" id="toggle-save" className="quiet-link" aria-busy={busy === "save"} onClick={onToggleSaveForm}>
           {t.saveScenario}
         </button>
-        <button type="button" className="quiet-link" aria-busy={busy === "csv"} onClick={onExportCsv}>
+        <button type="button" id="export-csv" className="quiet-link" aria-busy={busy === "csv"} onClick={onExportCsv}>
           {t.exportCsv}
         </button>
-        <button type="button" className="quiet-link" aria-busy={busy === "pdf"} onClick={onExportPdf}>
+        <button type="button" id="export-pdf" className="quiet-link" aria-busy={busy === "pdf"} onClick={onExportPdf}>
           {t.exportPdf}
         </button>
       </div>
@@ -106,7 +106,7 @@ export function ReceiptActions({
               maxLength={120}
               onChange={(event) => onSaveName(event.target.value)}
             />
-            <button type="submit" className="btn btn--primary btn--small" disabled={busy === "save"}>
+            <button type="submit" id="save-scenario" className="btn btn--primary btn--small" disabled={busy === "save"}>
               {t.saveAction}
             </button>
           </div>
@@ -166,7 +166,7 @@ export function ProjectionSection({ t, receipt, plan }: { t: UiStrings; receipt:
       ) : (
         <>
           <p className="entitlements__gate">{t.projectionGate}</p>
-          <a className="btn btn--secondary btn--small" href="/pricing/">
+          <a className="quiet-link gate-cta" href="/pricing/">
             {t.projectionGateCta}
           </a>
         </>
@@ -207,7 +207,7 @@ export function SavedScenariosSection({
       {!paid ? (
         <div className="entitlements__gatebox">
           <p className="entitlements__gate">{t.scenariosGateBody}</p>
-          <a className="btn btn--secondary btn--small" href="/pricing/">
+          <a className="quiet-link gate-cta" href="/pricing/">
             {t.projectionGateCta}
           </a>
         </div>
