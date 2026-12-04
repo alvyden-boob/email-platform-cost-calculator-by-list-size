@@ -19,7 +19,9 @@ import {
 //   - a multi-word query first requires every word in one row (headers
 //     included); when nothing matches, it falls back to rows ranked by how
 //     many words their own cells and check date hold, and the diagnostics say
-//     so. Garbage matches nothing and lands the contract's error state.
+//     so. A query nothing matches never fails the view: it shows every
+//     published row with a diagnostic saying so, because the table's own
+//     contract keeps its real rows on screen in every state.
 
 const MONTHS = [
   "january", "february", "march", "april", "may", "june",
@@ -91,12 +93,23 @@ export async function run(
   }
 
   if (!matched.length) {
+    // No word of the query appears anywhere in the published rows. The view
+    // still succeeds with every row shown, so a visitor's search never wipes
+    // the table or lands the contract's error state; the diagnostic says the
+    // search matched nothing instead of a silent fallback.
     return {
-      status: "empty",
-      message: query || statusFilter
-        ? "No record matches that search."
-        : "No records are published for this view yet.",
-      detail: `${dataset.rows.length} record${dataset.rows.length === 1 ? "" : "s"} published${dataset.lastCheckedAt ? `, last checked ${dataset.lastCheckedAt}` : ""}.`,
+      status: "success",
+      table: {
+        columns: dataset.columns,
+        rows: base.slice(0, pageSize),
+        lastCheckedAt: dataset.lastCheckedAt,
+        total: base.length,
+      },
+      message: query ? "No record matches that search — every published capture is shown." : undefined,
+      diagnostics: [
+        { label: "Matches", value: `0 of ${dataset.rows.length} — nothing matches the search, so all published rows show` },
+        ...(dataset.lastCheckedAt ? [{ label: "Last checked", value: dataset.lastCheckedAt }] : []),
+      ],
     };
   }
 

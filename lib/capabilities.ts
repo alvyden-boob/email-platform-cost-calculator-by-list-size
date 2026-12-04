@@ -103,7 +103,7 @@ export const capabilityContracts: CapabilityContract[] = [
       "idle": "The full capture table shows with its 3 December 2026 check dates.",
       "working": "Filtering is instant, client-side.",
       "success": "Matching rows show with vendor, plan, figure and capture date.",
-      "error": "No match reads 'No capture matches that search.'",
+      "error": "A search nothing matches never errors the view: every published capture stays on screen and the status says no record matched.",
       "empty": "Same as idle: the table always shows its real rows."
     },
     "validation": [],
