@@ -242,6 +242,11 @@ async function handlePortal(request, env) {
 }
 
 export async function handlePay(request, env, path, method) {
+  if (path === "/api/pay/status")
+    return Response.json({
+      keysBound: Boolean(env.PAYMENT_PROVIDER && env.PAYMENT_SECRET_KEY),
+      mode: (env.PAYMENT_SECRET_KEY ?? "").startsWith("sk_live_") || (env.PAYMENT_SECRET_KEY ?? "").startsWith("rk_live_") ? "live" : "test",
+    });
   if (path === "/api/pay/plan") return handlePlan(request, env);
   if (path === "/api/pay/checkout") return handleCheckout(request, env);
   if (path === "/api/pay/return") return handleReturn(request);

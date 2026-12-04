@@ -89,7 +89,8 @@ const primary = {
   contactFormTitle: "Send us a message",
   mostPopularBadge: "Most popular",
   buyPlan: "Start {plan}",
-  plansNotSelling: "Online checkout isn't open yet: the paid cards below describe what each plan will include once the owner connects payments. The calculator itself stays free, no account needed.",
+  freePlanCta: "Use the calculator — free",
+  planNotOpenYet: "Checkout isn't open yet — paid plans can't be bought today. The calculator stays free, no account needed.",
   // saved scenarios (Planner keeps 20, Pro keeps 100 — pricing contract)
   saveScenario: "Save this scenario",
   saveAction: "Save",
@@ -110,19 +111,20 @@ const primary = {
   scenarioDelete: "Delete",
   scenarioExportCsv: "CSV",
   authRequiredNote: "Saving needs an account, and accounts aren't open yet — your receipt stays on this device.",
+  exportAuthNote: "Exports need a paid plan, and accounts aren't open yet — your comparison stays on this device.",
   noPlanNote: "Your account has no paid plan yet — the plans page lists what saving and exporting include.",
   quotaReachedNote: "This plan keeps {limit} scenarios; upgrading raises the cap.",
   // side-by-side 12-month projection (Planner and Pro)
   projectionTitle: "Side-by-side 12-month projection",
-  projectionIncluded: "Included with your plan",
+  projectionIncluded: "From the same captured rates as your receipt",
   projectionGate:
-    "The month-by-month view is part of Planner and Pro: all three platforms side by side across the next twelve months, computed from the same dated rates as your receipt.",
+    "The month-by-month view lays all three platforms side by side across the next twelve months, computed from the same dated rates as your receipt. Saving scenarios and the CSV export are Planner and Pro entitlements.",
   projectionGateCta: "See the plans",
   projectionMonth: "Month",
   projectionCharge: "charge",
   projectionRunning: "running total",
   projectionNote:
-    "Assumes each platform keeps billing month to month at its captured monthly rate; the figures come from the rates behind your current receipt.",
+    "Month to month at each platform's captured monthly rate; where a platform sells an annual plan, its captured yearly price is charged up front in month 1 — all figures from the same dated captures as your receipt.",
   // exports (Planner: 30 a month, Pro: 200 — pricing contract)
   exportCsv: "Export CSV",
   exportPdf: "PDF report",

@@ -6,10 +6,9 @@
 // struck beside it and the "then" line under it; annual plans show their
 // monthly equivalent with the saving and the billed line beside it.
 //
-// The site launches free first: while the owner's payment keys are not
-// connected the paid cards carry no checkout control and no link into
-// /api/pay — the plans__note under the grid says so in plain words. The
-// Worker's /api/pay/checkout stays ready behind it for when payments open.
+// The site launches free first: no paid card carries a checkout control or a
+// link into /api/pay or /api/auth. Paid cards say their checkout is not open
+// yet in plain text; a later change wires the existing flow back in.
 
 import { useState } from "react";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
@@ -29,6 +28,20 @@ export type PlanCard = {
   benefit: string;
   specs?: string;
 };
+
+function planCta(card: PlanCard, strings: UiStrings) {
+  // The site launches free first: only the free card gets an action. Paid
+  // cards carry no CTA; the "checkout not open" note is stated once below
+  // the grid, not once per card, so the page says the fact a single time.
+  if (card.id === "free") {
+    return (
+      <a className="btn card__cta" href="/#calculator" data-plan-cta="free">
+        {strings.freePlanCta}
+      </a>
+    );
+  }
+  return null;
+}
 
 function PlanCardView({ card, hidden, strings: t }: { card: PlanCard; hidden: boolean; strings: UiStrings }) {
   return (
@@ -53,6 +66,7 @@ function PlanCardView({ card, hidden, strings: t }: { card: PlanCard; hidden: bo
       <p className="plan-benefit">{card.benefit}</p>
       <p className="plan-specs">{card.specs}</p>
       {card.tail ? <p className="plan-tail">{card.tail}</p> : null}
+      {planCta(card, t)}
     </article>
   );
 }
@@ -88,8 +102,8 @@ export function PlanCards({ monthly, annual, strings: t }: { monthly: PlanCard[]
             <PlanCardView key={card.id} card={card} hidden={billing !== "yearly"} strings={t} />
           ))}
       </div>
-      <p className="notice plans__note" aria-live="polite">
-        {t.plansNotSelling}
+      <p className="plan-soon" data-plan-soon="paid-plans">
+        {t.planNotOpenYet}
       </p>
     </section>
   );
