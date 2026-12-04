@@ -68,7 +68,7 @@ const primary = {
   capturesEmpty: "No capture matches that search.",
   // media
   mediaAlt: "A business owner at a desk comparing three platforms' pricing pages on paper.",
-  mediaCaption: "The desk where each vendor's pricing page was checked and dated on 2 December 2026.",
+  mediaCaption: "The desk where each vendor's pricing page was checked and dated on 3 December 2026.",
   // contact form
   contactNameLabel: "Your name",
   contactNamePlaceholder: "Alex Rivera",
@@ -89,8 +89,6 @@ const primary = {
   contactFormTitle: "Send us a message",
   mostPopularBadge: "Most popular",
   plansNotSelling: "Online checkout isn't open yet. While it's closed, the calculator itself stays free: no account, ten calculations a month.",
-  planComingSoon: "Coming soon",
-  checkoutButton: "Start checkout — {plan}",
   // saved scenarios (Planner keeps 20, Pro keeps 100 — pricing contract)
   saveScenario: "Save this scenario",
   saveAction: "Save",
@@ -110,8 +108,8 @@ const primary = {
   scenarioLoad: "Load",
   scenarioDelete: "Delete",
   scenarioExportCsv: "CSV",
-  authRequiredNote: "This needs an account: start checkout from the pricing page — it signs you in first.",
-  noPlanNote: "Your account has no paid plan yet: start checkout from the pricing page.",
+  authRequiredNote: "Saving needs an account, and accounts aren't open yet — your receipt stays on this device.",
+  noPlanNote: "Your account has no paid plan yet — the plans page lists what saving and exporting include.",
   quotaReachedNote: "This plan keeps {limit} scenarios; upgrading raises the cap.",
   // side-by-side 12-month projection (Planner and Pro)
   projectionTitle: "Side-by-side 12-month projection",
@@ -134,7 +132,7 @@ const primary = {
   exportQuotaReached: "You've used this plan's {limit} exports this month. They reset on the 1st.",
   exportError: "The export didn't download. Check your connection and try again.",
   smsAddOn: "Include SMS in the estimate",
-  smsAddOnHint: "Where a vendor publishes SMS terms the figures change; where SMS is sold in-app only, the receipt says so.",
+  smsAddOnHint: "Where a vendor publishes SMS rates the figures change; the receipt says which.",
   methodLabel: "Method",
   noticesLabel: "Notices",
 } satisfies Record<string, string>;

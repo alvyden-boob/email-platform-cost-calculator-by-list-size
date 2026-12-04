@@ -6,15 +6,13 @@
 // struck beside it and the "then" line under it; annual plans show their
 // monthly equivalent with the saving and the billed line beside it.
 //
-// Each paid card carries a real buy button into /api/pay/checkout for its own
-// tier (planner, planner-annual, pro, pro-annual): signed out it goes to
-// sign-in first, and while the payment platform is not connected the checkout
-// answers with a redirect back to ?checkout=closed, whose notice below keeps
-// the visitor informed instead of a dead end.
+// The site launches free first: while sign-in and payments are not connected
+// the paid cards carry no buy control and no link into /api/pay or /api/auth —
+// only the notice below the grid says checkout is not open. The platform's own
+// change turns payments on later.
 
-import { useEffect, useState } from "react";
-import { formatMessage, type UiStrings } from "../../lib/ui-strings";
-import { trackEvent } from "../../lib/analytics";
+import { useState } from "react";
+import { type UiStrings } from "../../lib/ui-strings";
 
 export type PlanCard = {
   id: string;
@@ -55,30 +53,12 @@ function PlanCardView({ card, hidden, strings: t }: { card: PlanCard; hidden: bo
       <p className="plan-benefit">{card.benefit}</p>
       <p className="plan-specs">{card.specs}</p>
       {card.tail ? <p className="plan-tail">{card.tail}</p> : null}
-      {card.id !== "free" ? (
-        <p className="plan-cta-row">
-          <a
-            className="btn btn--primary plan-cta"
-            href={`/api/pay/checkout?plan=${encodeURIComponent(card.id)}`}
-            data-jtbd-action="checkout"
-            onClick={() => trackEvent("cta_click", { plan: card.id, surface: "pricing-card" })}
-          >
-            {formatMessage(t.checkoutButton, { plan: card.title })}
-          </a>
-        </p>
-      ) : null}
     </article>
   );
 }
 
 export function PlanCards({ monthly, annual, strings: t }: { monthly: PlanCard[]; annual: PlanCard[]; strings: UiStrings }) {
   const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
-  const [checkoutClosed, setCheckoutClosed] = useState(false);
-  useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("checkout") === "closed") {
-      setCheckoutClosed(true);
-    }
-  }, []);
   const free = monthly.find((card) => card.id === "free") ?? annual.find((card) => card.id === "free");
   return (
     <section className="plans" data-billing={billing}>
@@ -108,11 +88,9 @@ export function PlanCards({ monthly, annual, strings: t }: { monthly: PlanCard[]
             <PlanCardView key={card.id} card={card} hidden={billing !== "yearly"} strings={t} />
           ))}
       </div>
-      {checkoutClosed ? (
-        <p className="notice plans__note" data-checkout-closed="true" aria-live="polite">
-          {t.plansNotSelling}
-        </p>
-      ) : null}
+      <p className="notice plans__note" data-checkout-closed="true" aria-live="polite">
+        {t.plansNotSelling}
+      </p>
     </section>
   );
 }

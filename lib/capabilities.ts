@@ -81,11 +81,7 @@ export const capabilityContracts: CapabilityContract[] = [
     "operation": "dataset-query",
     "params": {
       "source": "plan-cards",
-      "pageSize": 25,
-      "searchColumns": [
-        "0",
-        "1"
-      ]
+      "pageSize": 25
     },
     "execution": "client",
     "privacy": "in-browser",
@@ -104,7 +100,7 @@ export const capabilityContracts: CapabilityContract[] = [
       }
     ],
     "states": {
-      "idle": "The full three-row capture table shows with its 2 December 2026 check dates.",
+      "idle": "The full capture table shows with its 3 December 2026 check dates.",
       "working": "Filtering is instant, client-side.",
       "success": "Matching rows show with vendor, plan, figure and capture date.",
       "error": "No match reads 'No capture matches that search.'",

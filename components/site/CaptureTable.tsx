@@ -11,7 +11,7 @@ import { capabilityContracts, capabilityRunners } from "../../lib/capabilities";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 
 const CONTRACT = capabilityContracts.find((contract) => contract.id === "pricing-captures");
-const FALLBACK_PARAMS: Record<string, string | number | boolean | string[]> = { searchColumns: ["0", "1", "2"], pageSize: 50 };
+const FALLBACK_PARAMS: Record<string, string | number | boolean | string[]> = { pageSize: 50 };
 
 export type CaptureDataset = {
   columns: string[];
@@ -46,10 +46,7 @@ export function CaptureTable({
       const result = await capabilityRunners["pricing-captures"](
         { query },
         {
-          params:
-            CONTRACT && CONTRACT.params
-              ? CONTRACT.params
-              : { searchColumns: ["0", "1", "2"], pageSize: 50 },
+          params: CONTRACT && CONTRACT.params ? CONTRACT.params : { pageSize: 50 },
           dataset: {
             columns: dataset.columns,
             rows: dataset.rows.map((cells) => ({ cells })),
