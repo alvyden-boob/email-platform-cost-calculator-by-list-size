@@ -166,7 +166,7 @@ export function ProjectionSection({ t, receipt, plan }: { t: UiStrings; receipt:
       ) : (
         <>
           <p className="entitlements__gate">{t.projectionGate}</p>
-          <a className="btn btn--primary btn--small" href="/pricing/">
+          <a className="btn btn--secondary btn--small" href="/pricing/">
             {t.projectionGateCta}
           </a>
         </>
@@ -207,7 +207,7 @@ export function SavedScenariosSection({
       {!paid ? (
         <div className="entitlements__gatebox">
           <p className="entitlements__gate">{t.scenariosGateBody}</p>
-          <a className="btn btn--primary btn--small" href="/pricing/">
+          <a className="btn btn--secondary btn--small" href="/pricing/">
             {t.projectionGateCta}
           </a>
         </div>
