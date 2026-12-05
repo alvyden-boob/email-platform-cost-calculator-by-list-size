@@ -207,7 +207,7 @@ async function handleWebhook(request, env) {
       ...(env.PAYMENT_MODE === "test" ? { test: true } : {}),
     };
     await writeRevenueEvent(env, "checkout_completed", { ...props, session: object.id }, object.metadata?.shipsite_sid ?? null);
-      await writeRevenueEvent(env, "purchase", { ...props, session: object.id }, object.metadata?.shipsite_sid ?? null);
+    await writeRevenueEvent(env, "purchase", { ...props, session: object.id }, object.metadata?.shipsite_sid ?? null);
     return json({ received: true });
   }
 

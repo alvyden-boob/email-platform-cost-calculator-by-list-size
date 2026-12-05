@@ -334,8 +334,11 @@ export function CostCalculator({
         // and surface the inline upgrade notice beside the honest message.
         const gated = res.status === 401 || res.status === 403 || res.status === 429;
         if (gated) {
-          setExportGateOpen(true);
-          trackEvent("paywall_shown", { tool: "cost-calculator", where: "export" });
+          if (!exportGateOpen) {
+            // once per gate occurrence: the transition into the gated state
+            setExportGateOpen(true);
+            trackEvent("paywall_shown", { tool: "cost-calculator", where: "export" });
+          }
         } else {
           setExportGateOpen(false);
         }
