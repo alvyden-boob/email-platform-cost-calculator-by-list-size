@@ -6,11 +6,10 @@ import homeContent from "../../content/home.json";
 import Link from "next/link";
 import { siteConfig as config } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
+import { CAPTURED_AT } from "../../lib/rates";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { CostCalculator } from "../site/CostCalculator";
-import { CaptureTable } from "../site/CaptureTable";
 import { renderRich, splitSentences } from "../site/richText";
-import { CAPTURE_TABLE, CAPTURED_AT, rateCaptures } from "../../lib/rates";
 
 const t = uiStringsFor(config.language);
 
@@ -52,17 +51,6 @@ const heroLedeEnd = heroText.indexOf(". ");
 const heroLede = heroLedeEnd === -1 ? heroText : heroText.slice(0, heroLedeEnd + 1);
 const heroRest = heroLedeEnd === -1 ? "" : heroText.slice(heroLedeEnd + 2);
 
-const captureDataset = {
-  columns: ["Platform", "Captured step", "Monthly", "Yearly"],
-  rows: CAPTURE_TABLE.map((row) => [row.vendor, row.item, row.monthly, row.yearly]),
-  lastCheckedAt: CAPTURED_AT,
-};
-
-const captureSources = rateCaptures.map((capture) => ({
-  label: `${capture.vendor} pricing`,
-  href: capture.sourceUrl,
-}));
-
 export default function HomePage() {
   return (
     <>
@@ -72,6 +60,10 @@ export default function HomePage() {
           <div className="home-top">
             <h1 className="home-title">{content.h1}</h1>
             <p className="lead home-lede">{renderRich(heroLede)}</p>
+            <p className="muted home-updated">
+              Last updated <time dateTime={CAPTURED_AT}>3 December 2026</time> — rates re-checked monthly against each vendor's pricing page. Every price move is dated in the{" "}
+              <Link href="/updates/">price-change log</Link>.
+            </p>
             <section className="home-tool" id="calculator">
               <CostCalculator strings={t} language={config.language} />
             </section>
@@ -124,10 +116,6 @@ export default function HomePage() {
               </div>
             </section>
           ) : null}
-
-          <section className="section section--tight">
-            <CaptureTable dataset={captureDataset} strings={t} sources={captureSources} />
-          </section>
 
           {freeVsPaid ? (
             <section className="section section--band">

@@ -4,8 +4,22 @@
 // identity (a date stamp, a kind stamp, one vendor per entry, sources cited).
 
 import updatesRaw from "../../content/updates.json";
+import { CAPTURED_AT, CAPTURE_TABLE, rateCaptures } from "../../lib/rates";
 import { siteConfig as config } from "../../lib/site-config";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome.tsx";
+import { CaptureTable, type CaptureDataset } from "../site/CaptureTable";
+import { uiStringsFor } from "../../lib/ui-strings";
+
+const captureDataset: CaptureDataset = {
+  columns: ["Platform", "Captured step", "Monthly", "Yearly"],
+  rows: CAPTURE_TABLE.map((row) => [row.vendor, row.item, row.monthly, row.yearly]),
+  lastCheckedAt: CAPTURED_AT,
+};
+
+const captureSources = rateCaptures.map((capture) => ({
+  label: `${capture.vendor} pricing`,
+  href: capture.sourceUrl,
+}));
 
 type UpdatesSource = { label: string; url: string };
 type UpdatesEntry = {
@@ -38,6 +52,7 @@ function humanDate(iso: string): string {
 
 export default function UpdatesPage() {
   const entries = content.entries ?? [];
+  const t = uiStringsFor(config.language);
   return (
     <>
       <SiteHeader config={config} />
@@ -52,6 +67,10 @@ export default function UpdatesPage() {
               </p>
             ))}
           </header>
+          <section className="section section--tight">
+            <h2 className="panel-title">The dated captures behind every receipt</h2>
+            <CaptureTable dataset={captureDataset} strings={t} sources={captureSources} />
+          </section>
           <ol className="updates-log">
             {entries.map((entry) => (
               <li

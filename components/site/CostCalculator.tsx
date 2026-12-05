@@ -97,6 +97,7 @@ export function CostCalculator({
   const [usage, setUsage] = useState(0);
   const [working, setWorking] = useState(false);
   const contactsRef = useRef<HTMLInputElement>(null);
+  const sendsRef = useRef<HTMLInputElement>(null);
   const [entitlements, setEntitlements] = useState<Entitlements>({
     loading: true,
     signedIn: false,
@@ -109,6 +110,55 @@ export function CostCalculator({
   const [saveFormOpen, setSaveFormOpen] = useState(false);
   const [saveName, setSaveName] = useState("");
   const [paidMessage, setPaidMessage] = useState("");
+
+  // The visitor's typed inputs survive anything that remounts or re-renders
+  // the tool: they are persisted as they change and restored on mount, so no
+  // toggle, navigation or hydration recovery can silently price a list the
+  // visitor never chose.
+  // Both number inputs are uncontrolled: what the visitor types lives in the
+  // DOM, so the hydration commit — which resets a controlled input to its
+  // server-rendered value — can never wipe it. State is synced from the DOM
+  // right after mount (and on every keystroke) so the receipt and the
+  // persisted copy always match what the fields show.
+  useEffect(() => {
+    const domContacts = contactsRef.current?.value ?? "";
+    const domSends = sendsRef.current?.value ?? "";
+    try {
+      const stored = window.localStorage.getItem("emcc-inputs");
+      const parsed = stored
+        ? (JSON.parse(stored) as {
+            contacts?: string;
+            sends?: string;
+            billing?: string;
+            sms?: boolean;
+          })
+        : {};
+      const nextContacts = domContacts.trim() !== "" ? domContacts : parsed.contacts ?? "";
+      const nextSends = domSends.trim() !== "" ? domSends : parsed.sends ?? "";
+      if (contactsRef.current && nextContacts !== domContacts) contactsRef.current.value = nextContacts;
+      if (sendsRef.current && nextSends !== domSends) sendsRef.current.value = nextSends;
+      if (nextContacts.trim() !== "" && nextContacts !== "2,500") setDataState("selected_or_uploaded");
+      if (parsed.billing === "monthly" || parsed.billing === "yearly") setBilling(parsed.billing);
+      if (typeof parsed.sms === "boolean") setSms(parsed.sms);
+      setContacts(nextContacts || "2,500");
+      setSends(nextSends || "2,000");
+    } catch {
+      setContacts(domContacts || "2,500");
+      setSends(domSends || "2,000");
+      // restore is best effort; defaults stand when storage is unavailable
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(
+        "emcc-inputs",
+        JSON.stringify({ contacts, sends, billing, sms }),
+      );
+    } catch {
+      // storage may be unavailable; the form is unaffected
+    }
+  }, [contacts, sends, billing, sms]);
 
   useEffect(() => {
     try {
@@ -317,23 +367,40 @@ export function CostCalculator({
       .catch(() => setPaidMessage(t.saveError));
   }
 
+  // The two number inputs are uncontrolled: the visitor's typed values live in
+  // the DOM, so the hydration commit can never reset them to the defaults, and
+  // every read and every programmatic set goes through these helpers.
+  function currentInputs(): { contacts: string; sends: string } {
+    return {
+      contacts: contactsRef.current?.value ?? contacts,
+      sends: sendsRef.current?.value ?? sends,
+    };
+  }
+
+  function setInputs(nextContacts: string, nextSends: string): void {
+    if (contactsRef.current) contactsRef.current.value = nextContacts;
+    if (sendsRef.current) sendsRef.current.value = nextSends;
+    setContacts(nextContacts);
+    setSends(nextSends);
+  }
+
   function loadScenario(row: ScenarioRow): void {
     if (row.inputs && typeof row.inputs === "object") {
-      if (typeof row.inputs.contacts === "number") setContacts(String(row.inputs.contacts));
-      if (typeof row.inputs.sends === "number") setSends(String(row.inputs.sends));
+      if (typeof row.inputs.contacts === "number") setInputs(String(row.inputs.contacts), currentInputs().sends);
+      if (typeof row.inputs.sends === "number") setInputs(currentInputs().contacts, String(row.inputs.sends));
       if (row.inputs.billing === "monthly" || row.inputs.billing === "yearly") setBilling(row.inputs.billing);
       if (typeof row.inputs.sms === "boolean") setSms(row.inputs.sms);
     } else {
-      setContacts(String(row.contacts));
-      if (row.sends !== null) setSends(String(row.sends));
+      setInputs(String(row.contacts), row.sends !== null ? String(row.sends) : currentInputs().sends);
     }
     setPaidMessage("");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   async function calculate(override?: { contacts?: string; sends?: string }): Promise<void> {
-    const rawContacts = override?.contacts ?? contacts;
-    const rawSends = override?.sends ?? sends;
+    const fromForm = currentInputs();
+    const rawContacts = override?.contacts ?? fromForm.contacts;
+    const rawSends = override?.sends ?? fromForm.sends;
     const contactCount = parseCount(rawContacts);
     const sendCount = rawSends.trim() ? parseCount(rawSends) : null;
     const contactsOk = contactCount !== null && contactCount >= 1 && contactCount <= CONTACTS_MAX;
@@ -417,8 +484,7 @@ export function CostCalculator({
   }
 
   function reset(): void {
-    setContacts("");
-    setSends("");
+    setInputs("2,500", "2,000");
     setReceipt(null);
     setError("");
     setPaidMessage("");
@@ -433,8 +499,7 @@ export function CostCalculator({
     const example = match
       ? { contacts: match[1], sends: match[2] }
       : { contacts: "12,500", sends: "10,000" };
-    setContacts(example.contacts);
-    setSends(example.sends);
+    setInputs(example.contacts, example.sends);
     await calculate(example);
   }
 
@@ -469,7 +534,7 @@ export function CostCalculator({
               inputMode="numeric"
               autoComplete="off"
               placeholder="e.g. 2,500"
-              value={contacts}
+              defaultValue="2,500"
               aria-invalid={dataState === "validation_error" && !contactsValid}
               onChange={(event) => {
                 setContacts(event.target.value);
@@ -483,6 +548,7 @@ export function CostCalculator({
               {t.sendsLabel}
             </label>
             <input
+              ref={sendsRef}
               id="sends"
               name="sends"
               className="input"
@@ -490,7 +556,7 @@ export function CostCalculator({
               inputMode="numeric"
               autoComplete="off"
               placeholder="e.g. 2,000"
-              value={sends}
+              defaultValue="2,000"
               aria-invalid={dataState === "validation_error" && !sendsValid}
               onChange={(event) => {
                 setSends(event.target.value);
