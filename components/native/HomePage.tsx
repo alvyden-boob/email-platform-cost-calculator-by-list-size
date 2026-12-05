@@ -6,6 +6,7 @@ import homeContent from "../../content/home.json";
 import Link from "next/link";
 import { siteConfig as config } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
+import { CAPTURED_AT } from "../../lib/rates";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { CostCalculator } from "../site/CostCalculator";
 import { renderRich, splitSentences } from "../site/richText";
@@ -59,6 +60,9 @@ export default function HomePage() {
           <div className="home-top">
             <h1 className="home-title">{content.h1}</h1>
             <p className="lead home-lede">{renderRich(heroLede)}</p>
+            <p className="muted home-updated">
+              Last updated <time dateTime={CAPTURED_AT}>3 December 2026</time> — rates re-checked monthly against each vendor's pricing page.
+            </p>
             <section className="home-tool" id="calculator">
               <CostCalculator strings={t} language={config.language} />
             </section>

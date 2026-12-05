@@ -70,7 +70,7 @@ const PRO_MONTHLY: PlanCard = {
   title: "Pro",
   figure: "$19",
   suffix: "a month",
-  thenLine: "after the intro first month",
+  thenLine: "at the intro rate for your first month",
   benefit: "For an owner auditing a growing bill across campaigns.",
   specs: "100 saved scenarios, 200 exports a month, alerts on up to 10 platforms, branded PDF reports.",
 };
