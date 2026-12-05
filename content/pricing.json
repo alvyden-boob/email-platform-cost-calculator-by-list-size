@@ -2,7 +2,7 @@
   "title": "Email Marketing Cost Calculator Pricing",
   "description": "Plans for saving scenarios, side-by-side annual projections, exports and price-change alerts. The calculator itself stays free, no sign-up, ten calculations a month.",
   "h1": "Plans & Pricing",
-  "heroText": "The calculator is free for everyone. These plans are for the person who runs cost comparisons every month as their list grows, and wants the scenarios, projections, exports and price alerts kept for them instead of in a spreadsheet.",
+  "heroText": "This is the pricing for the Email Marketing Cost Calculator: the calculator itself is free for everyone. These plans are for the person who runs cost comparisons every month as their list grows, and wants the scenarios, projections, exports and price alerts kept for them instead of in a spreadsheet.",
   "ctas": [
     {
       "label": "Back to the calculator",
@@ -148,6 +148,10 @@
     {
       "question": "Who handles the payment?",
       "answer": "Checkout and card storage are handled by Stripe; we never see your card number. Prices are in US dollars, and your checkout shows any applicable sales tax for your address before you confirm."
+    },
+    {
+      "question": "What does email marketing actually cost on Mailchimp, Brevo and Klaviyo?",
+      "answer": "It depends on your contact count and monthly sends, and every vendor prices both differently. Run the free calculator for a dated, sourced figure for your own list rather than a published example. Vendor prices move too: captures are re-checked monthly, and on the paid plans price-change alerts tell you when a figure your budget depends on changes."
     },
     {
       "question": "Is the calculator included in the paid plans?",
