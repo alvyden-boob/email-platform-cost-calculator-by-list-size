@@ -116,6 +116,8 @@ const primary = {
   scenarioExportCsv: "CSV",
   authRequiredNote: "Saving needs an account, and accounts aren't open yet — your receipt stays on this device.",
   exportAuthNote: "Exports need a paid plan, and accounts aren't open yet — your comparison stays on this device.",
+  exportUpgrade: "CSV exports come with Planner, and branded PDF reports with Pro.",
+  usageOverUpgrade: "You have used your 10 free calculations this month. Planner removes the limit.",
   noPlanNote: "Your account has no paid plan yet — the plans page lists what saving and exporting include.",
   quotaReachedNote: "This plan keeps {limit} scenarios; upgrading raises the cap.",
   // side-by-side 12-month projection (Planner and Pro)
