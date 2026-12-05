@@ -6,21 +6,14 @@
    names Tailwind utilities after CSS variables (bg-accent → var(--accent),
    rounded-control → var(--radius-control), …) so the site's own markup has
    class names to use; a variable the site does not define paints nothing. Rename, extend or delete it as the design needs. */
-/* Paid-plans notice under the pricing grid. Base state reads as a quiet
-   honest note; when /api/pay/checkout sends the visitor back with
-   ?checkout=closed the component adds --emph so the click visibly lands. */
+/* Paid-plans notice under the pricing grid. A quiet honest note: the plans
+   are listed for information while the site launches free first. */
 .plan-soon {
   margin-top: var(--space-group, 1rem);
   padding: 0.6rem 0.9rem;
   border-radius: var(--radius-control, 8px);
   border: 1px solid transparent;
   color: var(--text-muted, inherit);
-}
-.plan-soon--emph {
-  border-color: var(--accent-line, var(--accent));
-  background: var(--accent-soft, transparent);
-  color: var(--text, inherit);
-  font-weight: 600;
 }
 
 @theme inline {
