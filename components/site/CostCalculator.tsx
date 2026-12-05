@@ -110,6 +110,43 @@ export function CostCalculator({
   const [saveName, setSaveName] = useState("");
   const [paidMessage, setPaidMessage] = useState("");
 
+  // The visitor's typed inputs survive anything that remounts or re-renders
+  // the tool: they are persisted as they change and restored on mount, so no
+  // toggle, navigation or hydration recovery can silently price a list the
+  // visitor never chose.
+  useEffect(() => {
+    try {
+      const stored = window.localStorage.getItem("emcc-inputs");
+      if (!stored) return;
+      const parsed = JSON.parse(stored) as {
+        contacts?: string;
+        sends?: string;
+        billing?: string;
+        sms?: boolean;
+      };
+      if (typeof parsed.contacts === "string" && parsed.contacts.trim() !== "") {
+        setContacts(parsed.contacts);
+        setDataState("selected_or_uploaded");
+      }
+      if (typeof parsed.sends === "string") setSends(parsed.sends);
+      if (parsed.billing === "monthly" || parsed.billing === "yearly") setBilling(parsed.billing);
+      if (typeof parsed.sms === "boolean") setSms(parsed.sms);
+    } catch {
+      // restore is best effort; defaults stand when storage is unavailable
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(
+        "emcc-inputs",
+        JSON.stringify({ contacts, sends, billing, sms }),
+      );
+    } catch {
+      // storage may be unavailable; the form is unaffected
+    }
+  }, [contacts, sends, billing, sms]);
+
   useEffect(() => {
     try {
       const month = new Date().toISOString().slice(0, 7);

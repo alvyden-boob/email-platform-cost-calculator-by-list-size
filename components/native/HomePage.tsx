@@ -61,7 +61,8 @@ export default function HomePage() {
             <h1 className="home-title">{content.h1}</h1>
             <p className="lead home-lede">{renderRich(heroLede)}</p>
             <p className="muted home-updated">
-              Last updated <time dateTime={CAPTURED_AT}>3 December 2026</time> — rates re-checked monthly against each vendor's pricing page.
+              Last updated <time dateTime={CAPTURED_AT}>3 December 2026</time> — rates re-checked monthly against each vendor's pricing page. Every price move is dated in the{" "}
+              <Link href="/updates/">price-change log</Link>.
             </p>
             <section className="home-tool" id="calculator">
               <CostCalculator strings={t} language={config.language} />
