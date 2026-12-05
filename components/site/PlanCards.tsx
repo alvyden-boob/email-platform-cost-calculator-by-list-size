@@ -6,9 +6,9 @@
 // struck beside it and the "then" line under it; annual plans show their
 // monthly equivalent with the saving and the billed line beside it.
 //
-// The site launches free first: no paid card carries a checkout control or a
-// link into /api/pay or /api/auth. Paid cards say their checkout is not open
-// yet in plain text; a later change wires the existing flow back in.
+// The site launches free first: the paid cards are informational only —
+// plans, prices and what they include, with no checkout control and no
+// link into /api/pay. Nothing is mocked or pre-checked client-side.
 
 import { useState } from "react";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
@@ -30,17 +30,18 @@ export type PlanCard = {
 };
 
 function planCta(card: PlanCard, strings: UiStrings) {
-  // The site launches free first: only the free card gets an action. Paid
-  // cards carry no CTA; the "checkout not open" note is stated once below
-  // the grid, not once per card, so the page says the fact a single time.
-  if (card.id === "free") {
-    return (
-      <a className="btn card__cta" href="/#calculator" data-plan-cta="free">
-        {strings.freePlanCta}
-      </a>
-    );
-  }
-  return null;
+  // Only the free card gets an action: a plain anchor to the calculator on
+  // the home page. Paid cards carry no CTA at all while the site is free
+  // first; they stay informational.
+  if (card.id !== "free") return null;
+  return (
+    <a
+      className="btn card__cta"
+      href="/#calculator"
+    >
+      {strings.freePlanCta}
+    </a>
+  );
 }
 
 function PlanCardView({ card, hidden, strings: t }: { card: PlanCard; hidden: boolean; strings: UiStrings }) {
