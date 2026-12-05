@@ -8,9 +8,7 @@ import { siteConfig as config } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { CostCalculator } from "../site/CostCalculator";
-import { CaptureTable } from "../site/CaptureTable";
 import { renderRich, splitSentences } from "../site/richText";
-import { CAPTURE_TABLE, CAPTURED_AT, rateCaptures } from "../../lib/rates";
 
 const t = uiStringsFor(config.language);
 
@@ -51,17 +49,6 @@ const heroText = content.heroText ?? "";
 const heroLedeEnd = heroText.indexOf(". ");
 const heroLede = heroLedeEnd === -1 ? heroText : heroText.slice(0, heroLedeEnd + 1);
 const heroRest = heroLedeEnd === -1 ? "" : heroText.slice(heroLedeEnd + 2);
-
-const captureDataset = {
-  columns: ["Platform", "Captured step", "Monthly", "Yearly"],
-  rows: CAPTURE_TABLE.map((row) => [row.vendor, row.item, row.monthly, row.yearly]),
-  lastCheckedAt: CAPTURED_AT,
-};
-
-const captureSources = rateCaptures.map((capture) => ({
-  label: `${capture.vendor} pricing`,
-  href: capture.sourceUrl,
-}));
 
 export default function HomePage() {
   return (
@@ -124,10 +111,6 @@ export default function HomePage() {
               </div>
             </section>
           ) : null}
-
-          <section className="section section--tight">
-            <CaptureTable dataset={captureDataset} strings={t} sources={captureSources} />
-          </section>
 
           {freeVsPaid ? (
             <section className="section section--band">

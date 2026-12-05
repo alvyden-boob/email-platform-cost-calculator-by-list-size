@@ -19,7 +19,7 @@
     {
       "id": "plan-cards",
       "title": "Choose your plan",
-      "body": "Each card shows what you pay today and what the price becomes after it.",
+      "body": "Every paid plan starts at $1 for the first month, once per customer; each card shows the regular monthly price that follows.",
       "items": [
         {
           "title": "Free",

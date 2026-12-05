@@ -314,7 +314,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .plan-features li { display: flex; gap: 10px; align-items: flex-start; }
 .feature-check { flex: 0 0 auto; width: 16px; height: 16px; margin-top: 4px; background: var(--accent); clip-path: polygon(14% 44%, 0 60%, 40% 100%, 100% 22%, 86% 8%, 38% 72%); }
 .plan-benefit { font-family: var(--font-display); font-size: 1.08rem; font-weight: 600; line-height: 1.35; margin: 0; }
-.plan-specs { color: var(--muted); font-size: 0.875rem; margin: 0; }
+.plan-specs { color: var(--muted); font-size: 0.8125rem; margin: 0; }
 .plan-tail { margin: 0; color: var(--muted); font-size: 0.875rem; }
 
 /* ---------- faq ---------- */

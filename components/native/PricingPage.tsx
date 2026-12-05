@@ -58,10 +58,9 @@ const PLANNER_MONTHLY: PlanCard = {
   id: "planner",
   title: "Planner",
   featured: true,
-  figure: "$1",
-  suffix: "first month",
-  struck: "$9",
-  thenLine: "then $9/month",
+  figure: "$9",
+  suffix: "a month",
+  thenLine: "after the intro first month",
   benefit: "For a solo marketer tracking one business.",
   specs: "20 saved scenarios, 30 exports a month, alerts on 3 plans, side-by-side annual projections.",
 };
@@ -69,10 +68,9 @@ const PLANNER_MONTHLY: PlanCard = {
 const PRO_MONTHLY: PlanCard = {
   id: "pro",
   title: "Pro",
-  figure: "$1",
-  suffix: "first month",
-  struck: "$19",
-  thenLine: "then $19/month",
+  figure: "$19",
+  suffix: "a month",
+  thenLine: "after the intro first month",
   benefit: "For an owner auditing a growing bill across campaigns.",
   specs: "100 saved scenarios, 200 exports a month, alerts on up to 10 platforms, branded PDF reports.",
 };
