@@ -95,6 +95,13 @@ const primary = {
   buyPro: "Buy Pro",
   buyProAnnual: "Buy Pro Annual",
   planNotOpenYet: "Checkout isn't open yet — paid plans can't be bought today. The calculator stays free, no account needed.",
+  pricingMediaAlt:
+    "Two people at a white table reviewing a printed budget report with charts, beside a tablet showing a budget breakdown.",
+  pricingMediaCaption:
+    "A budget review, not a guess: every figure on this page is a dated capture from a vendor's own pricing page.",
+  faqMediaAlt:
+    "A man in a tan jacket writes planning notes in a notebook beside an open laptop at a café table.",
+  faqMediaCaption: "Choosing a plan is a notebook job; the calculator does the arithmetic.",
   // saved scenarios (Planner keeps 20, Pro keeps 100 — pricing contract)
   saveScenario: "Save this scenario",
   saveAction: "Save",

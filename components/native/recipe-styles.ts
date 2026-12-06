@@ -567,4 +567,17 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .entitlements__gatebox { margin-top: 10px; border: 1px dashed var(--paper-line-strong); border-radius: 8px; padding: 10px 12px; }
 .entitlements__gatebox .btn { margin-top: 8px; }
 @media (min-width: 900px) { .tool__paid { grid-template-columns: 1fr 1fr; } }
+
+/* Pricing page figures (6 Dec 2026 repair): a slim band photo above the plan
+   cards and an eye-anchor beside the FAQ — the asset plan assigns
+   budget-review-meeting to #plan-cards; coffee-desk-planning was unused in
+   the pool. Both keep the site's duotone treatment, quiet against the cards. */
+.pricing-band { margin: 0; }
+.pricing-band img { display: block; width: 100%; height: clamp(120px, 16vw, 200px); object-fit: cover; object-position: center 42%; border-radius: var(--radius-card); filter: grayscale(1) sepia(0.28) saturate(1.05) brightness(0.94); }
+.pricing-band figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); max-width: 68ch; }
+.pricing-faq-grid { display: grid; gap: 20px; align-items: start; }
+.faq-figure { margin: 0; }
+.faq-figure img { display: block; width: 100%; height: auto; border-radius: var(--radius-card); filter: grayscale(1) sepia(0.28) saturate(1.05) brightness(0.94); }
+.faq-figure figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); max-width: 68ch; }
+@media (min-width: 900px) { .pricing-faq-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 48px); } }
 `;

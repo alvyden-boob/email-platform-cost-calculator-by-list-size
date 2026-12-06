@@ -120,6 +120,19 @@ export default function PricingPage() {
             <p className="lead">{renderRich(content.heroText ?? "")}</p>
           </header>
 
+          <figure className="pricing-band">
+            <img
+              className="duotone"
+              src="/images/derived/budget-review-meeting.w1440.webp"
+              srcSet="/images/derived/budget-review-meeting.w480.webp 480w, /images/derived/budget-review-meeting.w960.webp 960w, /images/derived/budget-review-meeting.w1440.webp 1440w"
+              sizes="92vw"
+              width={1880}
+              height={1253}
+              alt={t.pricingMediaAlt}
+            />
+            <figcaption>{t.pricingMediaCaption}</figcaption>
+          </figure>
+
           {planCardsSection ? (
             <section id="plan-cards" className="section section--tight">
               <h2 className="panel-title">{planCardsSection.title}</h2>
@@ -180,13 +193,28 @@ export default function PricingPage() {
           {content.faq && content.faq.length > 0 ? (
             <section className="section">
               <h2>{t.faqTitle}</h2>
-              <div className="faq">
-                {content.faq.map((item) => (
-                  <details key={item.question}>
-                    <summary>{item.question}</summary>
-                    <p>{renderRich(item.answer)}</p>
-                  </details>
-                ))}
+              <div className="pricing-faq-grid">
+                <div className="faq">
+                  {content.faq.map((item) => (
+                    <details key={item.question}>
+                      <summary>{item.question}</summary>
+                      <p>{renderRich(item.answer)}</p>
+                    </details>
+                  ))}
+                </div>
+                <figure className="faq-figure">
+                  <img
+                    className="duotone"
+                    src="/images/derived/coffee-desk-planning.w1440.webp"
+                    srcSet="/images/derived/coffee-desk-planning.w480.webp 480w, /images/derived/coffee-desk-planning.w960.webp 960w, /images/derived/coffee-desk-planning.w1440.webp 1440w"
+                    sizes="(min-width: 900px) 40vw, 92vw"
+                    width={1880}
+                    height={1253}
+                    alt={t.faqMediaAlt}
+                    loading="lazy"
+                  />
+                  <figcaption>{t.faqMediaCaption}</figcaption>
+                </figure>
               </div>
             </section>
           ) : null}
