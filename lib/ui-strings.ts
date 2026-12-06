@@ -98,7 +98,7 @@ const primary = {
   pricingMediaAlt:
     "Two people at a white table reviewing a printed budget report with charts, beside a tablet showing a budget breakdown.",
   pricingMediaCaption:
-    "A budget review, not a guess: every figure on this page is a dated capture from a vendor's own pricing page.",
+    "Planning a budget at a quiet table: the calculator itself stays free; the plans below add saved scenarios, exports and alerts.",
   faqMediaAlt:
     "A man in a tan jacket writes planning notes in a notebook beside an open laptop at a café table.",
   faqMediaCaption: "Choosing a plan is a notebook job; the calculator does the arithmetic.",
