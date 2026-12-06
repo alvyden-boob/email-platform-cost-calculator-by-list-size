@@ -566,7 +566,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
    cards and an eye-anchor beside the FAQ — the asset plan assigns
    budget-review-meeting to #plan-cards; coffee-desk-planning was unused in
    the pool. Both keep the site's duotone treatment, quiet against the cards. */
-.pricing-band { margin: 0; }
+.pricing-band { margin: 0 0 28px; }
 .pricing-band img { display: block; width: 100%; height: clamp(120px, 16vw, 200px); object-fit: cover; object-position: center 42%; border-radius: var(--radius-card); filter: grayscale(1) sepia(0.28) saturate(1.05) brightness(0.94); }
 .pricing-band figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); max-width: 68ch; }
 .pricing-faq-grid { display: grid; gap: 20px; align-items: start; }

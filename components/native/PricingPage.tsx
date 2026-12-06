@@ -120,21 +120,20 @@ export default function PricingPage() {
             <p className="lead">{renderRich(content.heroText ?? "")}</p>
           </header>
 
-          <figure className="pricing-band">
-            <img
-              className="duotone"
-              src="/images/derived/budget-review-meeting.w1440.webp"
-              srcSet="/images/derived/budget-review-meeting.w480.webp 480w, /images/derived/budget-review-meeting.w960.webp 960w, /images/derived/budget-review-meeting.w1440.webp 1440w"
-              sizes="92vw"
-              width={1880}
-              height={1253}
-              alt={t.pricingMediaAlt}
-            />
-            <figcaption>{t.pricingMediaCaption}</figcaption>
-          </figure>
-
           {planCardsSection ? (
             <section id="plan-cards" className="section section--tight">
+              <figure className="pricing-band">
+                <img
+                  className="duotone"
+                  src="/images/derived/budget-review-meeting.w1440.webp"
+                  srcSet="/images/derived/budget-review-meeting.w480.webp 480w, /images/derived/budget-review-meeting.w960.webp 960w, /images/derived/budget-review-meeting.w1440.webp 1440w"
+                  sizes="92vw"
+                  width={1880}
+                  height={1253}
+                  alt={t.pricingMediaAlt}
+                />
+                <figcaption>{t.pricingMediaCaption}</figcaption>
+              </figure>
               <h2 className="panel-title">{planCardsSection.title}</h2>
               {planCardsSection.body ? <p className="muted">{renderRich(planCardsSection.body)}</p> : null}
               <PlanCards
