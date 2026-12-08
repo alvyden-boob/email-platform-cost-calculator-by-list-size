@@ -19,7 +19,13 @@ import MailchimpQuote from "../site/MailchimpQuote";
 const t = uiStringsFor(config.language);
 
 type SectionItem = { title?: string; body?: string };
-type PageSection = { id: string; title?: string; body?: string; items?: SectionItem[] };
+type PageSection = {
+  id: string;
+  title?: string;
+  body?: string;
+  items?: SectionItem[];
+  figure?: { src: string; alt: string; caption: string };
+};
 type FaqItem = { question: string; answer: string };
 type PageCta = { label: string; href: string };
 type MailchimpPageContent = {
@@ -98,8 +104,8 @@ export default function MailchimpPricingCalculatorPage() {
             <h1>{content.h1}</h1>
             {content.heroText ? <p className="lead">{linkify(content.heroText)}</p> : null}
             <p className="muted">
-              Last updated <time dateTime={CAPTURED_AT}>3 December 2026</time> — Mailchimp's rates
-              are re-checked monthly, and every price move is dated in the{" "}
+              Rates last checked <time dateTime={CAPTURED_AT}>3 December 2026</time>; every price
+              move we catch is dated in the{" "}
               <Link href="/updates/">price-change log</Link>.
             </p>
           </header>
@@ -115,17 +121,31 @@ export default function MailchimpPricingCalculatorPage() {
           {readingSections.map((section) => (
             <section className="section" id={section.id} key={section.id}>
               <h2 className="panel-title">{section.title}</h2>
-              {section.body ? <p>{linkify(section.body)}</p> : null}
-              {section.items?.length ? (
-                <div className="grid grid--3">
-                  {section.items.map((item) => (
-                    <div className="card" key={item.title}>
-                      <h3>{item.title}</h3>
-                      <p className="muted">{renderRich(item.body ?? "")}</p>
+              <div className={section.figure ? "prose-split" : undefined}>
+                <div>
+                  {section.body ? <p>{linkify(section.body)}</p> : null}
+                  {section.items?.length ? (
+                    <div className="grid grid--3">
+                      {section.items.map((item) => (
+                        <div className="card" key={item.title}>
+                          <h3>{item.title}</h3>
+                          <p className="muted">{renderRich(item.body ?? "")}</p>
+                        </div>
+                      ))}
                     </div>
-                  ))}
+                  ) : null}
                 </div>
-              ) : null}
+                {section.figure ? (
+                  <figure className="figure media-figure">
+                    <img
+                      src={section.figure.src}
+                      alt={section.figure.alt}
+                      loading="lazy"
+                    />
+                    <figcaption>{section.figure.caption}</figcaption>
+                  </figure>
+                ) : null}
+              </div>
               {section.id === "against-the-hub" && hubCta ? (
                 <p className="closing-links">
                   <Link className="quiet-link" href={hubCta.href}>

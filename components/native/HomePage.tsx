@@ -18,6 +18,7 @@ type HomeSection = {
   title?: string;
   body?: string;
   items?: { title?: string; body?: string }[];
+  figure?: { src: string; alt: string; caption: string };
 };
 type FaqItem = { question: string; answer: string };
 type HomeCta = { label: string; href: string; primary?: boolean };
@@ -131,6 +132,12 @@ export default function HomePage() {
                       </div>
                     ))}
                   </div>
+                  {freeVsPaid.figure ? (
+                    <figure className="figure media-figure">
+                      <img src={freeVsPaid.figure.src} alt={freeVsPaid.figure.alt} loading="lazy" />
+                      <figcaption>{freeVsPaid.figure.caption}</figcaption>
+                    </figure>
+                  ) : null}
                 </section>
                 {feesNote ? (
                   <section id="fees-note" className="notice notice--warn fees-note">

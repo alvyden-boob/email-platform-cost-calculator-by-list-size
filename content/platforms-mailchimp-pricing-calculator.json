@@ -18,12 +18,50 @@
     {
       "id": "how-mailchimp-prices",
       "title": "How Mailchimp prices email: contacts, not sends",
-      "body": "Mailchimp's paid plans — Essentials, Standard and Premium — are billed on contact count. A billable contact is any contact your audience holds while it counts against your plan, not each email you send; send volume is capped separately within each tier. That is contact-based billing, and it differs from send-based pricing, where the bill follows the number of emails sent. It is also why the calculator asks for both inputs: your contact count sets your tier, but a high send volume can run into a tier's send cap. The Free plan sits at the bottom at $0, and it ends near 250 contacts — past that you are on a paid tier, which is why we set the floor of this site's audience above the hobbyist range. Paid tiers run from $9/month to $499/month across Essentials, Standard and Premium; the calculator shows which tier your exact contact count lands in."
+      "body": "Mailchimp's paid plans — Essentials, Standard and Premium — are billed on contact count. That is contact-based billing, and it differs from send-based pricing, where the bill follows the number of emails sent.",
+      "items": [
+        {
+          "title": "A billable contact",
+          "body": "Any contact your audience holds while it counts against your plan — not each email you send. Send volume is capped separately within each tier."
+        },
+        {
+          "title": "Why the calculator asks for both",
+          "body": "Your contact count sets your tier, but a high send volume can run into a tier's send cap — so both numbers are needed for an honest estimate."
+        },
+        {
+          "title": "Where the money starts",
+          "body": "The Free plan sits at the bottom at $0 and ends near 250 contacts; past that you are on a paid tier, from $9/month to $499/month across Essentials, Standard and Premium — which is why this site's audience floor sits above the hobbyist range. The calculator shows which tier your exact contact count lands in."
+        }
+      ],
+      "figure": {
+        "src": "/images/derived/writing-message-notebook.w960.webp",
+        "alt": "A hand writes a note on a pink sticky note beside an open laptop and a cup of coffee",
+        "caption": "Contacts set the tier; sends set the cap — the two inputs the calculator asks for."
+      }
     },
     {
       "id": "overages-and-add-ons",
       "title": "Past the limit: overages and add-ons",
-      "body": "Per our dated captures of Mailchimp's own pages, exceeding your plan's contact tier prompts an upgrade, and Mailchimp can pause sending until you move to the tier your list now requires — a stall that lands at the worst moment, mid-campaign. Send caps work the same way: each tier carries its own monthly send limit, and a heavy send month can force a higher tier even if your contact count hasn't moved. Paid add-ons are stated plainly as warnings: their sticker prices look small beside a plan price, but they are billed on top of it, and the plan price alone is not what you will pay if an add-on is attached. The calculator flags where the real bill can drift from the sticker figure rather than quoting it silently."
+      "body": "Per our dated captures of Mailchimp's own pages, exceeding your plan's contact tier prompts an upgrade, and Mailchimp can pause sending until you move to the tier your list now requires — a stall that lands at the worst moment, mid-campaign.",
+      "items": [
+        {
+          "title": "Send caps bite too",
+          "body": "Each tier carries its own monthly send limit, and a heavy send month can force a higher tier even if your contact count hasn't moved."
+        },
+        {
+          "title": "Add-ons are billed on top",
+          "body": "Paid add-ons are stated plainly as warnings: their sticker prices look small beside a plan price, but the plan price alone is not what you will pay if an add-on is attached."
+        },
+        {
+          "title": "What the calculator does",
+          "body": "It flags where the real bill can drift from the sticker figure rather than quoting it silently."
+        }
+      ],
+      "figure": {
+        "src": "/images/derived/storefront-owner.w480.webp",
+        "alt": "A florist in an apron writes down an order at the counter of her flower shop",
+        "caption": "A growth month can pause sending mid-campaign — the receipt flags it before it does."
+      }
     },
     {
       "id": "worked-examples",
@@ -52,7 +90,7 @@
     {
       "id": "sources",
       "title": "Sources and freshness",
-      "body": "Every figure on this page comes from Mailchimp's own pricing page; the capture date appears beside each figure in the calculator, with a link to the vendor's page so you can verify it. Captures are re-verified monthly, and this page is reviewed on that same cadence — the last-updated date sits with the capture dates in the calculator's output. The formulas and tier thresholds behind the numbers are set out on our methodology page, and our own plans are on the pricing page. This page covers platform fees only: no comparisons, no cheaper-than claims, and no production or agency costs."
+      "body": "Every figure on this page comes from Mailchimp's own pricing page; the capture date appears beside each figure in the calculator, with a link to the vendor's page so you can verify it. Rates were last checked on 3 December 2026, and when a later check finds a price move the correction is dated in the price-change log. The formulas and tier thresholds behind the numbers are set out on our methodology page, and our own plans are on the pricing page. This page covers platform fees only: no comparisons, no cheaper-than claims, and no production or agency costs."
     }
   ],
   "faq": [

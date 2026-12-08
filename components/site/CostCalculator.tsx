@@ -639,7 +639,7 @@ export function CostCalculator({
               {formatMessage(t.tryExample, { example: t.exampleInputs })}
             </button>
           </p>
-          {contacts.trim() !== "" || sends.trim() !== "" ? (
+          {receipt !== null && (contacts.trim() !== "" || sends.trim() !== "") ? (
             <p className="tool__reset-row">
               <button type="button" className="quiet-link" onClick={reset}>
                 {t.reset}
