@@ -65,7 +65,6 @@ export default function MailchimpQuote() {
       className="tool"
       id="mailchimp-calculator"
       aria-label="Mailchimp pricing calculator"
-      data-operation="formula"
       data-state={dataState}
     >
       <div className="tool__grid">

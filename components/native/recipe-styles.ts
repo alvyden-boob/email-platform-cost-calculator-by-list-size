@@ -504,6 +504,13 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .receipt__footnotes ul { display: grid; gap: 6px; margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-muted); }
 .receipt__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 14px; }
 .receipt__usage { font-size: 13px; color: var(--ink-muted); }
+/* A usage line that sits on the tool's dark surface (not inside the paper
+   receipt) needs the dark-ground muted ink: --ink-muted is a light-ground ink
+   (2.45:1 on --surface) and fails axe there. */
+.tool > .receipt__usage { color: var(--muted); }
+/* Reading measure for the platform tool_variant page's prose (its plain
+   paragraphs otherwise run past 130 characters a line at 1440px). */
+.platform-page .section > p { max-width: 68ch; }
 .tool__upgrade { margin: 10px 0 0; font-size: 13px; color: var(--ink-muted); }
 .paywall { margin-top: 16px; background: var(--amber-dark-bg); color: var(--amber-dark-text); border-radius: 10px; padding: 16px 18px; }
 .paywall__title { margin: 0 0 6px; font-family: var(--font-display); font-size: 1rem; }

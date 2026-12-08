@@ -93,7 +93,7 @@ export default function MailchimpPricingCalculatorPage() {
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <div className="container">
+        <div className="container platform-page">
           <header className="section section--flush-top">
             <h1>{content.h1}</h1>
             {content.heroText ? <p className="lead">{linkify(content.heroText)}</p> : null}
