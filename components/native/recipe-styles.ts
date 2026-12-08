@@ -489,6 +489,9 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .receipt-row__vendor { font-weight: 700; }
 .receipt-row__plan { display: block; font-size: 13px; color: var(--ink-muted); margin-top: 2px; }
 .receipt-row__warn { display: block; font-size: 12px; color: var(--bad-text); margin-top: 4px; }
+/* On the light paper receipt the light salmon (--bad-text) is a dark-background
+   color: the warning must stay readable where the receipt actually prints. */
+.paper .receipt-row__warn { color: #a0301f; }
 .receipt-row__leader { flex: 1; min-width: 16px; border-bottom: 2px dotted var(--paper-line); transform: translateY(-4px); }
 .receipt-row__figures { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .receipt-row__amount { font-weight: 700; }

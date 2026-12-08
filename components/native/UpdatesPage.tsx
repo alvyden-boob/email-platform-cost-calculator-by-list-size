@@ -105,7 +105,11 @@ export default function UpdatesPage() {
               <p className="updates-measure">{content.howWeTrack.body}</p>
               <p className="updates-measure muted">
                 The calculator prints these figures on every receipt:{" "}
-                <a href="/">open the cost calculator</a>.
+                <a href="/">open the cost calculator</a>. Mailchimp only? The{" "}
+                <a href="/platforms/mailchimp-pricing-calculator/">
+                  Mailchimp pricing calculator
+                </a>{" "}
+                runs the same dated figures preset to that one platform.
               </p>
             </section>
           ) : null}

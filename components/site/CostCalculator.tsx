@@ -680,7 +680,7 @@ export function CostCalculator({
                       >
                         {formatPrice(line.monthly, "USD", language)}
                         <small>/mo</small>
-                      </span>
+                      </span>{" "}
                       <span
                         className={
                           billing === "yearly"

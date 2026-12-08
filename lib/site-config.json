@@ -195,6 +195,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/platforms/mailchimp-pricing-calculator/",
+      "contentKey": "platforms-mailchimp-pricing-calculator",
+      "role": "tool_variant",
+      "title": "Mailchimp Pricing Calculator – Cost by Contacts & Sends",
+      "description": "Estimate your Mailchimp monthly cost by contacts and send volume, with tiers, contact-based billing, overages and add-ons explained with dated, sourced figures.",
+      "index": true,
+      "navLabel": "Mailchimp calculator",
+      "lastModified": "2026-12-08",
+      "canonical": "/platforms/mailchimp-pricing-calculator/"
     }
   ],
   "nav": [
@@ -205,6 +216,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Mailchimp calculator",
+      "href": "/platforms/mailchimp-pricing-calculator/"
     }
   ],
   "navGroups": [],
@@ -1095,6 +1110,10 @@
         {
           "label": "Calculator",
           "href": "/"
+        },
+        {
+          "label": "Mailchimp calculator",
+          "href": "/platforms/mailchimp-pricing-calculator/"
         },
         {
           "label": "Pricing",

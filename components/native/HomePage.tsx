@@ -174,6 +174,11 @@ export default function HomePage() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link className="quiet-link" href="/platforms/mailchimp-pricing-calculator/">
+                    Mailchimp pricing calculator
+                  </Link>
+                </li>
               </ul>
             </div>
           </section>
