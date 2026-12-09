@@ -2,10 +2,9 @@
   "title": "Email Platform Price Changes — Dated Capture Log",
   "metaDescription": "A dated log of every pricing change and correction recorded for Mailchimp, Brevo and Klaviyo — the same dated captures the email cost calculator quotes on every receipt.",
   "h1": "Email platform price changes",
-  "lede": "The calculator only prints numbers it captured from each vendor's own pricing page. When a vendor moves a price — or when one of our captures goes stale — the change is logged here with its date.",
+  "lede": "The calculator only prints figures captured from each vendor's own pricing page.",
   "intro": [
-    "Every entry below is a dated capture or a dated correction, linked to the vendor page it was read from.",
-    "Captures are re-checked monthly, and the calculator's receipt stamps the date each figure was checked."
+    "Every entry below is a dated capture or correction, logged the day it is found."
   ],
   "kindLabels": {
     "capture": "Capture",
@@ -78,5 +77,10 @@
   "howWeTrack": {
     "heading": "How we track prices",
     "body": "Each vendor's published pricing page is captured and dated, and the calculator quotes only from those dated figures. Where a vendor prices in steps we did not capture — or publishes no figure at all — the receipt says so instead of guessing, and points to checkout for the exact step. When a re-check finds a vendor has moved a price, or one of our own captures was wrong, the correction is logged here on the day it is found."
+  },
+  "trackMedia": {
+    "src": "/images/derived/planning-notebook",
+    "alt": "Overhead view of a desk: a hand typing on a laptop beside an open notebook with a handwritten list and a cup of coffee",
+    "caption": "Each figure is checked against the vendor's own page and written down with its capture date."
   }
 }

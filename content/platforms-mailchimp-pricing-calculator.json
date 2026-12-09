@@ -1,0 +1,110 @@
+{
+  "title": "Mailchimp Pricing Calculator – Cost by Contacts & Sends",
+  "description": "Estimate your Mailchimp monthly cost by contacts and send volume, with tiers, contact-based billing, overages and add-ons explained with dated, sourced figures.",
+  "h1": "Mailchimp Pricing Calculator",
+  "heroText": "Mailchimp prices by how many contacts you store, not how many emails you send, and the tier breaks are where bills surprise people. Enter your contact list size and monthly email volume below and the calculator estimates your Mailchimp monthly and yearly cost, computed in your browser from our dated capture of Mailchimp's own pricing page — with the capture date and a link to that page shown beside every figure.",
+  "ctas": [
+    {
+      "label": "Open the generic calculator",
+      "href": "/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "calculator",
+      "title": "Estimate your Mailchimp bill",
+      "body": "The calculator is preset for Mailchimp: enter two numbers — your contact list size and your monthly email volume — and it returns an estimated monthly and yearly cost. The arithmetic runs in your browser over our dated pricing dataset; nothing about your list is sent anywhere. Each figure in the result carries the date we captured it from Mailchimp's own pricing page and a link to that page, so you can check our numbers against the vendor's before you budget. A sample result reads: the plan tier you land on, the monthly figure, the yearly figure (twelve monthly bills), and the capture date beside it."
+    },
+    {
+      "id": "how-mailchimp-prices",
+      "title": "How Mailchimp prices email: contacts, not sends",
+      "body": "Mailchimp's paid plans — Essentials, Standard and Premium — are billed on contact count. That is contact-based billing, and it differs from send-based pricing, where the bill follows the number of emails sent.",
+      "items": [
+        {
+          "title": "A billable contact",
+          "body": "Any contact your audience holds while it counts against your plan — not each email you send. Send volume is capped separately within each tier."
+        },
+        {
+          "title": "Why the calculator asks for both",
+          "body": "Your contact count sets your tier, but a high send volume can run into a tier's send cap — so both numbers are needed for an honest estimate."
+        },
+        {
+          "title": "Where the money starts",
+          "body": "The Free plan sits at the bottom at $0 and ends near 250 contacts; past that you are on a paid tier, from $9/month to $499/month across Essentials, Standard and Premium — which is why this site's audience floor sits above the hobbyist range. The calculator shows which tier your exact contact count lands in."
+        }
+      ],
+      "figure": {
+        "src": "/images/derived/writing-message-notebook.w960.webp",
+        "alt": "A hand writes a note on a pink sticky note beside an open laptop and a cup of coffee",
+        "caption": "Contacts set the tier; sends set the cap — the two inputs the calculator asks for."
+      }
+    },
+    {
+      "id": "overages-and-add-ons",
+      "title": "Past the limit: overages and add-ons",
+      "body": "Per our dated captures of Mailchimp's own pages, exceeding your plan's contact tier prompts an upgrade, and Mailchimp can pause sending until you move to the tier your list now requires — a stall that lands at the worst moment, mid-campaign.",
+      "items": [
+        {
+          "title": "Send caps bite too",
+          "body": "Each tier carries its own monthly send limit, and a heavy send month can force a higher tier even if your contact count hasn't moved."
+        },
+        {
+          "title": "Add-ons are billed on top",
+          "body": "Paid add-ons are stated plainly as warnings: their sticker prices look small beside a plan price, but the plan price alone is not what you will pay if an add-on is attached."
+        },
+        {
+          "title": "What the calculator does",
+          "body": "It flags where the real bill can drift from the sticker figure rather than quoting it silently."
+        }
+      ],
+      "figure": {
+        "src": "/images/derived/storefront-owner.w480.webp",
+        "alt": "A florist in an apron writes down an order at the counter of her flower shop",
+        "caption": "A growth month can pause sending mid-campaign — the receipt flags it before it does."
+      }
+    },
+    {
+      "id": "worked-examples",
+      "title": "How the bill grows through tier breaks",
+      "body": "Three list sizes across the band this site serves show the shape of the bill. The calculator gives the exact figure for your own numbers, with the capture date attached.",
+      "items": [
+        {
+          "title": "500 contacts",
+          "body": "You are just past the Free cutoff near 250 contacts, so this is the smallest paid bill Mailchimp produces — the $9/month entry point. Most first-time buyers land here, and most surprise invoices start here too, when the list doubles and crosses the next break."
+        },
+        {
+          "title": "10,000 contacts",
+          "body": "Mid-list. You are several tiers past the entry point, and the jump from tier to tier is where the bill grows fastest: each break moves you up a step, and the steps widen as the list grows. A heavy send month on top of this can hit a tier's send cap and push you higher."
+        },
+        {
+          "title": "50,000 contacts",
+          "body": "The upper end of this site's audience, near the top of Mailchimp's $499/month self-serve band. At this size the annual figure matters more than the monthly one, and so does what happens when the list keeps growing — the overage and pause behaviour above applies to you first."
+        }
+      ]
+    },
+    {
+      "id": "against-the-hub",
+      "title": "Put the figure against other platforms",
+      "body": "This page prices Mailchimp only. The calculator on our home page is the hub tool: the same dated arithmetic for any platform, so you can run your contact count and send volume there and see the estimate side by side with this one. When you have your Mailchimp figure, run the same numbers on the hub and compare."
+    },
+    {
+      "id": "sources",
+      "title": "Sources and freshness",
+      "body": "Every figure on this page comes from Mailchimp's own pricing page; the capture date appears beside each figure in the calculator, with a link to the vendor's page so you can verify it. Rates were last checked on 3 December 2026, and when a later check finds a price move the correction is dated in the price-change log. The formulas and tier thresholds behind the numbers are set out on our methodology page, and our own plans are on the pricing page. This page covers platform fees only: no comparisons, no cheaper-than claims, and no production or agency costs."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do unsubscribed contacts still count toward the bill?",
+      "answer": "Billing follows what your audience holds, which is why the tier table above defines the billable contact rather than assuming a clean list. Contacts marked unsubscribed can still sit in your audience taking up space against your tier, so clean the list before you expect the bill to drop. Enter your post-cleanup contact count in the calculator to see the difference."
+    },
+    {
+      "question": "Does Mailchimp offer an annual discount?",
+      "answer": "Nothing in our dated capture of Mailchimp's pricing page states an annual discount; its published prices are monthly. The calculator's yearly figure is therefore twelve monthly bills, not a discounted annual plan — and if Mailchimp introduces annual billing, the monthly re-verification of the capture will pick it up."
+    },
+    {
+      "question": "What happens if I exceed a contact or send limit?",
+      "answer": "Per the dated captures behind this page, Mailchimp prompts an upgrade when your contacts pass the tier, and can pause sending until you move to the tier your list requires. Send caps behave the same way within a tier. The calculator's result flags this so a growth month doesn't catch you mid-send."
+    }
+  ]
+}

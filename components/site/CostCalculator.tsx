@@ -110,6 +110,22 @@ export function CostCalculator({
   const [saveFormOpen, setSaveFormOpen] = useState(false);
   const [saveName, setSaveName] = useState("");
   const [paidMessage, setPaidMessage] = useState("");
+  const [exportGateOpen, setExportGateOpen] = useState(false);
+  const calcGateFired = useRef(false);
+
+  // paywall_shown fires on the transition into the gated state — once per
+  // occurrence, never on every render. The same rule guards the export gate
+  // (inside its click handler) and the saved-scenarios gate (PaidOutputs).
+  useEffect(() => {
+    if (usage > FREE_CALC_LIMIT) {
+      if (!calcGateFired.current) {
+        calcGateFired.current = true;
+        trackEvent("paywall_shown", { tool: "cost-calculator", where: "calc-limit" });
+      }
+    } else {
+      calcGateFired.current = false;
+    }
+  }, [usage]);
 
   // The visitor's typed inputs survive anything that remounts or re-renders
   // the tool: they are persisted as they change and restored on mount, so no
@@ -310,8 +326,22 @@ export function CostCalculator({
             limit: Number.isFinite(limit) ? limit : "—",
           }),
         );
+        setExportGateOpen(false);
       } else {
         const data = (await res.json().catch(() => null)) as { message?: string } | null;
+        // The export gate is reached (signed out, not Planner, or out of
+        // quota): report the paywall once, at the moment it becomes visible,
+        // and surface the inline upgrade notice beside the honest message.
+        const gated = res.status === 401 || res.status === 403 || res.status === 429;
+        if (gated) {
+          if (!exportGateOpen) {
+            // once per gate occurrence: the transition into the gated state
+            setExportGateOpen(true);
+            trackEvent("paywall_shown", { tool: "cost-calculator", where: "export" });
+          }
+        } else {
+          setExportGateOpen(false);
+        }
         setPaidMessage(
           data?.message ??
           (res.status === 401 ? t.exportAuthNote : res.status === 403 ? t.exportProOnly : res.status === 429 ? t.exportQuotaReached : t.exportError),
@@ -319,6 +349,7 @@ export function CostCalculator({
       }
     } catch {
       setPaidMessage(t.exportError);
+      setExportGateOpen(false);
     } finally {
       setBusy(null);
     }
@@ -608,7 +639,7 @@ export function CostCalculator({
               {formatMessage(t.tryExample, { example: t.exampleInputs })}
             </button>
           </p>
-          {contacts.trim() !== "" || sends.trim() !== "" ? (
+          {receipt !== null && (contacts.trim() !== "" || sends.trim() !== "") ? (
             <p className="tool__reset-row">
               <button type="button" className="quiet-link" onClick={reset}>
                 {t.reset}
@@ -649,7 +680,7 @@ export function CostCalculator({
                       >
                         {formatPrice(line.monthly, "USD", language)}
                         <small>/mo</small>
-                      </span>
+                      </span>{" "}
                       <span
                         className={
                           billing === "yearly"
@@ -717,11 +748,25 @@ export function CostCalculator({
                 onExportCsv={() => exportCurrent("csv")}
                 onExportPdf={() => exportCurrent("pdf")}
               />
-              <p className="receipt__usage">
-                {usage > FREE_CALC_LIMIT
-                  ? t.usageOver
-                  : formatMessage(t.usageLine, { used: usage })}
-              </p>
+              {usage > FREE_CALC_LIMIT ? (
+                <>
+                  <p className="receipt__usage">{t.usageOver}</p>
+                  <p className="tool__upgrade">
+                    {t.usageOverUpgrade}{" "}
+                    <a className="quiet-link" href="/pricing/">{t.projectionGateCta}</a>
+                  </p>
+                </>
+              ) : (
+                <p className="receipt__usage">
+                  {formatMessage(t.usageLine, { used: usage })}
+                </p>
+              )}
+              {exportGateOpen ? (
+                <p className="tool__upgrade">
+                  {t.exportUpgrade}{" "}
+                  <a className="quiet-link" href="/pricing/">{t.projectionGateCta}</a>
+                </p>
+              ) : null}
             </div>
           </div>
         ) : (

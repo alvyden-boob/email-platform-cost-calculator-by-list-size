@@ -2,7 +2,7 @@
   "title": "Email Marketing Cost Calculator – Mailchimp, Brevo, Klaviyo",
   "description": "Free email marketing cost calculator. Enter your contacts and sends to see what Mailchimp, Brevo and Klaviyo charge, each figure dated and sourced.",
   "h1": "Email Marketing Cost Calculator",
-  "heroText": "Enter your contacts and monthly sends to see what Mailchimp, Brevo and Klaviyo really cost you, monthly and yearly. Every figure comes from the platform's own published pricing page, with the date it was checked, so you are comparing real bills, not marketing pages. It runs in your browser, no sign-up needed, and the first 10 calculations each month are free.",
+  "heroText": "Enter your contacts and monthly sends to see what Mailchimp, Brevo and Klaviyo really cost. Every figure comes from the platform's own published pricing page, with the date it was checked, so you are comparing real bills, not marketing pages. It runs in your browser, no sign-up needed, and the first 10 calculations each month are free.",
   "ctas": [
     {
       "label": "Calculate my email costs",
@@ -76,7 +76,12 @@
     {
       "id": "free-vs-paid",
       "title": "Free to use, with a paid planning layer",
-      "body": "The calculation itself is free arithmetic in your browser, under the 10-calculations-a-month limit. The paid plans add the parts a spreadsheet usually holds.",
+      "body": "The calculation itself is free arithmetic in your browser, under the 10-calculations-a-month limit. The paid plans add the parts a spreadsheet usually holds. This email marketing cost calculator needs no account; a plan is only for the planning layer on top.",
+      "figure": {
+        "src": "/images/derived/storefront-owner.w480.webp",
+        "alt": "A florist in an apron writes down an order at the counter of her flower shop",
+        "caption": "The bill check is free for any small-business owner; the plans cover the planning layer on top."
+      },
       "items": [
         {
           "title": "Free",

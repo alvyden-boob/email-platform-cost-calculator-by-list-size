@@ -218,7 +218,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 
 /* ---------- panels, cards, notices ---------- */
 .panel { background: var(--surface); border-radius: var(--radius-card); padding: clamp(20px, 3vw, 28px); }
-.panel-title { font-size: var(--fs-heading); margin-bottom: 14px; }
+.panel-title { font-size: var(--fs-title); margin-bottom: 14px; }
 .notice { background: #1d3a43; border-radius: 10px; padding: 14px 18px; font-size: 0.95rem; }
 .notice--warn { background: var(--amber-dark-bg); color: var(--amber-dark-text); }
 .notice--bad { background: var(--bad-bg); color: var(--bad-text); }
@@ -338,7 +338,6 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .legal-hero .lead { margin-bottom: 0; }
 .legal-body { max-width: 66ch; margin-inline: auto; }
 .legal-section { margin-top: clamp(34px, 5vw, 52px); }
-.legal-section h2 { font-size: var(--fs-heading); }
 .legal-items { display: grid; gap: 20px; margin: 16px 0 0; }
 .legal-item dt { font-weight: 700; }
 .legal-item dd { margin: 5px 0 0; }
@@ -370,7 +369,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
   display: grid;
   gap: 14px;
 }
-.contact-form__title { margin: 0; font-size: var(--fs-heading); }
+.contact-form__title { margin: 0; }
 .contact-form .field { display: grid; gap: 7px; margin: 0; }
 .contact-form .field-label { color: var(--ink); }
 .contact-form .field-hint { color: var(--ink-muted); }
@@ -385,7 +384,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .contact-form .status-line { color: var(--ink-muted); margin: 0; }
 .contact-block { margin-top: clamp(26px, 4vw, 42px); }
 .contact-aside .contact-block:first-child { margin-top: 0; }
-.contact-block h2 { font-size: var(--fs-heading); margin: 0 0 8px; }
+.contact-block h2 { margin: 0 0 8px; }
 .contact-block p { margin: 0; }
 .contact-kinds { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 14px; }
 .contact-kind__title { font-weight: 700; margin: 0 0 2px; }
@@ -442,7 +441,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
   .home-hero-rest { order: 3; }
 }
 @media (min-width: 1024px) {
-  .home-top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(32px, 4vw, 64px); row-gap: 10px; }
+  .home-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(32px, 4vw, 64px); row-gap: 10px; }
   .home-lede { grid-column: 2; grid-row: 1; align-self: end; order: 0; }
   .home-tool { grid-column: 1 / -1; grid-row: 2; order: 0; margin-top: 2px; }
 }
@@ -489,6 +488,9 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .receipt-row__vendor { font-weight: 700; }
 .receipt-row__plan { display: block; font-size: 13px; color: var(--ink-muted); margin-top: 2px; }
 .receipt-row__warn { display: block; font-size: 12px; color: var(--bad-text); margin-top: 4px; }
+/* On the light paper receipt the light salmon (--bad-text) is a dark-background
+   color: the warning must stay readable where the receipt actually prints. */
+.paper .receipt-row__warn { color: #a0301f; }
 .receipt-row__leader { flex: 1; min-width: 16px; border-bottom: 2px dotted var(--paper-line); transform: translateY(-4px); }
 .receipt-row__figures { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .receipt-row__amount { font-weight: 700; }
@@ -501,6 +503,14 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .receipt__footnotes ul { display: grid; gap: 6px; margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-muted); }
 .receipt__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 14px; }
 .receipt__usage { font-size: 13px; color: var(--ink-muted); }
+/* A usage line that sits on the tool's dark surface (not inside the paper
+   receipt) needs the dark-ground muted ink: --ink-muted is a light-ground ink
+   (2.45:1 on --surface) and fails axe there. */
+.tool > .receipt__usage { color: var(--muted); }
+/* Reading measure for the platform tool_variant page's prose (its plain
+   paragraphs otherwise run past 130 characters a line at 1440px). */
+.platform-page .section > p { max-width: 68ch; }
+.tool__upgrade { margin: 10px 0 0; font-size: 13px; color: var(--ink-muted); }
 .paywall { margin-top: 16px; background: var(--amber-dark-bg); color: var(--amber-dark-text); border-radius: 10px; padding: 16px 18px; }
 .paywall__title { margin: 0 0 6px; font-family: var(--font-display); font-size: 1rem; }
 .paywall__body { margin: 0; font-size: 14px; }
@@ -525,11 +535,11 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .updates-entry__date { font-family: var(--font-display); font-weight: 700; font-size: 0.9rem; letter-spacing: 0.02em; }
 .updates-entry__vendor { color: var(--ink-muted); font-size: 0.85rem; }
 .updates-entry__heading { margin: 0 0 6px; font-size: 1.05rem; }
-.updates-entry p { margin: 0 0 6px; max-width: 68ch; }
+.updates-entry p { margin: 0 0 10px; max-width: 62ch; }
 .updates-entry__sources { font-size: 0.85rem; color: var(--ink-muted); }
 .updates-entry__sources a { color: var(--ink); text-decoration: underline; }
-.updates-how { margin-top: 32px; max-width: 68ch; }
-.updates-how h2 { font-size: var(--fs-heading); }
+.updates-how { margin-top: var(--space-section); max-width: 68ch; }
+.updates-how h2 { font-size: var(--fs-title); }
 .updates-entry .stamp { background: transparent; border: 1px solid var(--paper-line-strong); color: var(--ink-muted); border-radius: 999px; padding: 2px 10px; font-size: 0.875rem; font-weight: 600; }
 
 /* Paid entitlements: the checkout buttons on /pricing/, the save/export
@@ -566,4 +576,49 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .entitlements__gatebox { margin-top: 10px; border: 1px dashed var(--paper-line-strong); border-radius: 8px; padding: 10px 12px; }
 .entitlements__gatebox .btn { margin-top: 8px; }
 @media (min-width: 900px) { .tool__paid { grid-template-columns: 1fr 1fr; } }
+
+/* Pricing page figures (6 Dec 2026 repair): a slim band photo above the plan
+   cards and an eye-anchor beside the FAQ — the asset plan assigns
+   budget-review-meeting to #plan-cards; coffee-desk-planning was unused in
+   the pool. Both keep the site's duotone treatment, quiet against the cards. */
+.pricing-band { margin: 0 0 28px; }
+.pricing-band img { display: block; width: 100%; height: clamp(120px, 16vw, 200px); object-fit: cover; object-position: center 42%; border-radius: var(--radius-card); filter: grayscale(1) sepia(0.28) saturate(1.05) brightness(0.94); }
+.pricing-band figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); max-width: 68ch; }
+.pricing-faq-grid { display: grid; gap: 20px; align-items: start; }
+.faq-figure { margin: 0; }
+.faq-figure img { display: block; width: 100%; height: auto; border-radius: var(--radius-card); filter: grayscale(1) sepia(0.28) saturate(1.05) brightness(0.94); }
+.faq-figure figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); max-width: 68ch; }
+@media (min-width: 900px) { .pricing-faq-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 48px); } }
+
+/* ---------- repair (round 2): one reading measure, scanned lists ---------- */
+/* Stacked prose shares one right edge on every page (page-order probe). */
+.updates-measure { max-width: 62ch; }
+.updates-measure + .updates-measure { margin-top: 14px; }
+.pricing-hero > p { max-width: 62ch; }
+.platform-page header.section > p { max-width: 62ch; }
+/* The contact message-kind list scans as a two-column index on desktop. */
+@media (min-width: 880px) {
+  .contact-kinds { grid-template-columns: 1fr 1fr; column-gap: clamp(28px, 4vw, 56px); }
+}
+
+/* ---------- repair (round 3): one measure, split layouts ---------- */
+/* Every stacked heading and paragraph shares one right edge, so a page's
+   blocks stop jumping between measures (page-order probe). Rules with a class
+   still win where a narrower column is deliberate. */
+main h2 { max-width: 66ch; }
+main p { max-width: 66ch; }
+/* Prose beside a figure: text left, a quiet duotone picture right, so a long
+   reading stretch keeps something the eye can land on. */
+.prose-split { display: grid; gap: clamp(20px, 3vw, 32px); align-items: start; }
+.prose-split figure { margin: 0; }
+.prose-split figure img { width: 100%; height: auto; border-radius: var(--radius-card); filter: grayscale(1) sepia(0.28) saturate(1.05) brightness(0.94); }
+.prose-split figcaption { color: var(--muted); font-size: 0.85rem; padding-top: 10px; }
+@media (min-width: 900px) {
+  .prose-split { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(28px, 4vw, 56px); }
+}
+/* The updates log reads best as one centred measure: nothing sits beside it,
+   so the column takes the middle instead of leaving an empty half. */
+@media (min-width: 1024px) {
+  .updates-shell { max-width: 46rem; }
+}
 `;

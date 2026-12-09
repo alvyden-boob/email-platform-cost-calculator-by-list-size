@@ -8,8 +8,10 @@
 // receipt they act on. Signed-out visitors get an honest gate that points at
 // the pricing page's checkout — never a fake success.
 
+import { useEffect, useRef } from "react";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 import { buildProjection } from "../../lib/projection";
+import { trackEvent } from "../../lib/analytics";
 
 export type ScenarioRow = {
   id: string;
@@ -195,6 +197,18 @@ export function SavedScenariosSection({
   onExportAll: () => void;
 }) {
   const paid = isPaid(entitlements.plan);
+  // paywall_shown for the saved-scenarios gate: once per occurrence, on the
+  // transition into the gated (signed-out or free) state — never per render.
+  const gateFired = useRef(false);
+  useEffect(() => {
+    if (paid || entitlements.loading) {
+      gateFired.current = false;
+      return;
+    }
+    if (gateFired.current) return;
+    gateFired.current = true;
+    trackEvent("paywall_shown", { tool: "cost-calculator", where: "scenario-save" });
+  }, [paid, entitlements.loading]);
   return (
     <div className="panel paper saved-scenarios" role="region" aria-label={t.scenariosListLabel}>
       <div className="saved-scenarios__head">
