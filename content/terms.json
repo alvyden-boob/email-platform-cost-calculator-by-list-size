@@ -2,7 +2,7 @@
   "title": "Terms of Use – Email Marketing Cost Calculator",
   "description": "The terms that govern use of the Email Marketing Cost Calculator: acceptable use, what the estimates are, and limits of liability.",
   "h1": "Terms of Use",
-  "heroText": "By using this site you agree to these terms. They are short because the product is simple: a calculator over published prices, plus a paid planning layer.",
+  "heroText": "By using this site you agree to these terms. They are short because the product is simple: a calculator over published prices, free and unlimited for every visitor.",
   "ctas": [
     {
       "label": "Read the refund policy",
@@ -14,7 +14,7 @@
     {
       "id": "acceptable-use",
       "title": "Acceptable use",
-      "body": "Use the site for planning your own email marketing costs. Don't scrape it at volumes that degrade it for others, don't resell its output as your own service, and don't attempt to break the paid plans' limits by automated means. We may suspend accounts that do."
+      "body": "Use the site for planning your own email marketing costs. Don't scrape it at volumes that degrade it for others, don't resell its output as your own service, and don't attempt to break the site's limits by automated means. We may suspend access that does."
     },
     {
       "id": "estimates",

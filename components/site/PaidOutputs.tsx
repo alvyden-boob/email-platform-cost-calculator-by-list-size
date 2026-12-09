@@ -1,50 +1,24 @@
 "use client";
 
-// The paid plans' entitlements, wired to the site's own Worker routes —
-// POST /api/scenarios (named scenarios, Planner 20 / Pro 100 caps enforced
-// server-side), POST /api/exports/csv (30 / 200 a month) and
-// POST /api/exports/pdf (the branded Pro report). These are presentational:
-// CostCalculator owns the state and the calls, so the actions sit beside the
-// receipt they act on. Signed-out visitors get an honest gate that points at
-// the pricing page's checkout — never a fake success.
+// The calculator's companion panels, all local: the save/export actions that
+// sit inside the receipt, the side-by-side 12-month projection and the saved
+// comparisons list. Everything lives in the visitor's own browser
+// (localStorage, key "emcc-saved") — no account, no server calls, no quota.
+// CostCalculator owns the state and the storage; these are presentational.
 
-import { useEffect, useRef } from "react";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 import { buildProjection } from "../../lib/projection";
-import { trackEvent } from "../../lib/analytics";
 
-export type ScenarioRow = {
+export type SavedComparison = {
   id: string;
   name: string | null;
-  contacts: number;
+  contacts: number | null;
   sends: number | null;
-  billing_period: string | null;
-  inputs: { contacts?: number; sends?: number; billing?: string; sms?: boolean } | null;
-  result: unknown;
-  created_at: string;
+  billing: string;
+  sms: boolean;
+  savedAt: string;
+  receipt: unknown;
 };
-
-export type Entitlements = {
-  loading: boolean;
-  signedIn: boolean;
-  plan: string | null;
-  quotaUsed: number;
-  quotaLimit: number;
-  scenarios: ScenarioRow[];
-};
-
-export const SIGNED_OUT: Entitlements = {
-  loading: false,
-  signedIn: false,
-  plan: null,
-  quotaUsed: 0,
-  quotaLimit: 0,
-  scenarios: [],
-};
-
-export function isPaid(plan: string | null): boolean {
-  return plan === "planner" || plan === "planner-annual" || plan === "pro" || plan === "pro-annual";
-}
 
 function money(value: number): string {
   return `$${value.toFixed(2)}`;
@@ -172,7 +146,14 @@ export function ProjectionSection({ t, receipt }: { t: UiStrings; receipt: { lin
           <p className="field-hint">{t.projectionNote}</p>
         </>
       ) : (
-        <p className="entitlements__gate">{t.projectionGate}</p>
+        <>
+          <p className="entitlements__gate">{t.projectionGate}</p>
+          <p className="projection__gate-cta">
+            <a className="quiet-link" href="#calculator">
+              {t.projectionGateCta}
+            </a>
+          </p>
+        </>
       )}
     </div>
   );
@@ -181,7 +162,7 @@ export function ProjectionSection({ t, receipt }: { t: UiStrings; receipt: { lin
 /** The saved-comparison list with its per-row actions (load, CSV, delete). */
 export function SavedScenariosSection({
   t,
-  entitlements,
+  saved,
   busy,
   onLoad,
   onDelete,
@@ -189,54 +170,30 @@ export function SavedScenariosSection({
   onExportAll,
 }: {
   t: UiStrings;
-  entitlements: Entitlements;
+  saved: SavedComparison[];
   busy: string | null;
-  onLoad: (row: ScenarioRow) => void;
+  onLoad: (row: SavedComparison) => void;
   onDelete: (id: string) => void;
-  onExportRow: (row: ScenarioRow) => void;
+  onExportRow: (row: SavedComparison) => void;
   onExportAll: () => void;
 }) {
-  const paid = isPaid(entitlements.plan);
-  // paywall_shown for the saved-scenarios gate: once per occurrence, on the
-  // transition into the gated (signed-out or free) state — never per render.
-  const gateFired = useRef(false);
-  useEffect(() => {
-    if (paid || entitlements.loading) {
-      gateFired.current = false;
-      return;
-    }
-    if (gateFired.current) return;
-    gateFired.current = true;
-    trackEvent("paywall_shown", { tool: "cost-calculator", where: "scenario-save" });
-  }, [paid, entitlements.loading]);
   return (
     <div className="panel paper saved-scenarios" role="region" aria-label={t.scenariosListLabel}>
       <div className="saved-scenarios__head">
         <h3 className="entitlements__title">{t.scenariosTitle}</h3>
-        {paid ? (
-          <p className="field-hint">
-            {formatMessage(t.scenarioQuotaLine, { used: entitlements.quotaUsed, limit: entitlements.quotaLimit })}
-          </p>
-        ) : null}
+        <p className="field-hint">{formatMessage(t.scenarioLimitNote, { used: saved.length, limit: 10 })}</p>
       </div>
-      {!paid ? (
-        <div className="entitlements__gatebox">
-          <p className="entitlements__gate">{t.scenariosGateBody}</p>
-          <a className="quiet-link gate-cta" href="/pricing/">
-            {t.projectionGateCta}
-          </a>
-        </div>
-      ) : entitlements.scenarios.length === 0 ? (
+      {saved.length === 0 ? (
         <p className="entitlements__gate">{t.scenariosEmpty}</p>
       ) : (
         <>
           <ul className="saved-scenarios__list">
-            {entitlements.scenarios.map((row) => (
+            {saved.map((row) => (
               <li key={row.id} className="saved-scenarios__row">
                 <div className="saved-scenarios__main">
                   <span className="saved-scenarios__name">{row.name || t.scenarioUntitled}</span>
                   <span className="saved-scenarios__meta">
-                    {Number(row.contacts).toLocaleString("en-US")} contacts · saved {String(row.created_at).slice(0, 10)}
+                    {Number(row.contacts ?? 0).toLocaleString("en-US")} contacts · saved {String(row.savedAt).slice(0, 10)}
                   </span>
                 </div>
                 <div className="saved-scenarios__actions">
@@ -258,7 +215,7 @@ export function SavedScenariosSection({
               </li>
             ))}
           </ul>
-          {entitlements.scenarios.length > 1 ? (
+          {saved.length > 1 ? (
             <p className="saved-scenarios__all">
               <button type="button" className="quiet-link" aria-busy={busy === "csv"} onClick={onExportAll}>
                 {t.exportAllCsv}
@@ -267,6 +224,7 @@ export function SavedScenariosSection({
           ) : null}
         </>
       )}
+      <p className="field-hint saved-scenarios__hint">{t.savedLocalHint}</p>
     </div>
   );
 }

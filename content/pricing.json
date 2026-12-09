@@ -1,13 +1,13 @@
 {
   "title": "Email Marketing Cost Calculator Pricing",
-  "description": "Plans for saving scenarios, side-by-side annual projections, exports and price-change alerts. The calculator itself stays free, no sign-up, ten calculations a month.",
-  "h1": "Plans & Pricing",
-  "heroText": "This is the pricing for the Email Marketing Cost Calculator: the calculator itself is free for everyone. These plans are for the person who runs cost comparisons every month as their list grows, and wants the scenarios, projections, exports and price alerts kept for them instead of in a spreadsheet.",
+  "description": "Everything here is free and unlimited: calculations, the 12-month projection, CSV export and saved comparisons kept on your own device. No account, no plans — the site is funded by disclosed affiliate commissions that never change your price.",
+  "h1": "Why everything here is free",
+  "heroText": "There are no paid plans on this site. The calculator, the 12-month projection, CSV export and saved comparisons all run free in your browser, with no account and no usage limit. What pays for the site is a commission when you sign up with a vendor through the links here — and a commission never changes your price or the numbers this site prints.",
   "ctas": [
     {
       "label": "Back to the calculator",
       "href": "/",
-      "primary": false
+      "primary": true
     },
     {
       "label": "Privacy policy",
@@ -17,151 +17,84 @@
   ],
   "sections": [
     {
-      "id": "plan-cards",
-      "title": "Choose your plan",
-      "body": "Every paid plan starts at $1 for the first month, once per customer; each card shows the regular monthly price that follows.",
+      "id": "why-free",
+      "title": "Free, and how the site is funded",
+      "body": "Every feature runs in your browser. There is no plan to choose, nothing to unlock and no quota to watch: the same full tool for every visitor, signed in or not.",
       "items": [
         {
-          "title": "Free",
-          "body": "$0. For trying the calculator. Ten calculations a month, no sign-up, dated costs for all three platforms, cutoff and overage warnings. Nothing is saved or exported."
+          "title": "Unlimited calculations",
+          "body": "Run the calculator as often as you like, for any list size, across Mailchimp, Brevo and Klaviyo. Every figure is printed with the date it was captured, with cutoff and overage warnings where a vendor's tiers bite."
         },
         {
-          "title": "Planner",
-          "body": "$1 first month, then $9/month. For a solo marketer tracking one business. 20 saved scenarios, 30 exports a month, alerts on 3 plans, side-by-side annual projections."
+          "title": "The 12-month projection",
+          "body": "The side-by-side twelve-month view of what Mailchimp, Brevo and Klaviyo would bill your list is part of the free receipt, for every calculation."
         },
         {
-          "title": "Planner Annual",
-          "body": "Same Planner features, one payment of $89 a year — the equivalent of $7.42 a month and an 18% saving over twelve monthly bills."
+          "title": "CSV export",
+          "body": "Download the receipt as a CSV from your browser — no account, no monthly quota, nothing leaves your device except the file you save."
         },
         {
-          "title": "Pro",
-          "body": "First month at the intro price, then $19/month. For an owner auditing a growing bill across campaigns. 100 saved scenarios, 200 exports a month, alerts on up to 10 platforms, branded PDF reports."
+          "title": "Saved comparisons",
+          "body": "Name a result, save it and come back to it later. Saved comparisons are kept in your own browser (up to ten), never on a server, so there is nothing to sign up for and nothing to lose to an expired plan."
         },
         {
-          "title": "Pro Annual",
-          "body": "Same Pro features, one payment of $189 a year — $15.75 a month by comparison, 17% less than paying month to month."
+          "title": "How the site is funded",
+          "body": "Each receipt line carries one link to that vendor's own pricing page. We may earn a commission when you sign up through links on this site — it never changes your price and never changes the numbers here. No tracking IDs sit in the links, and no vendor pays to change a figure."
         }
-      ],
+      ]
+    },
+    {
+      "id": "captures",
+      "title": "The dated captures behind every receipt",
+      "body": "The figures the calculator prints come from dated captures of each vendor's own published pricing page — not from this page's summaries. The capture record the receipts quote from:",
       "table": {
-        "caption": "What separates the plans",
+        "caption": "What each vendor's figures were captured from",
         "columns": [
-          "",
-          "Free",
-          "Planner",
-          "Pro"
+          "Vendor",
+          "Captured from",
+          "Captured"
         ],
         "rows": [
           {
             "cells": [
-              "Calculations",
-              "10 a month",
-              "No stated cap",
-              "No stated cap"
-            ],
-            "status": "unconfirmed",
-            "recordKey": "calc-limit",
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://site.example/pricing/"
+              "Mailchimp",
+              "mailchimp.com/pricing/ — Free, Essentials and Standard entry steps",
+              "2 December 2026"
+            ]
           },
           {
             "cells": [
-              "Saved scenarios",
-              "0",
-              "20",
-              "100"
-            ],
-            "status": "unconfirmed",
-            "recordKey": "scenarios",
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://site.example/pricing/"
+              "Brevo",
+              "brevo.com/pricing/ — Starter, Standard and Professional entry steps",
+              "2 December 2026"
+            ]
           },
           {
             "cells": [
-              "Exports per month",
-              "0",
-              "30",
-              "200"
-            ],
-            "status": "unconfirmed",
-            "recordKey": "exports",
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://site.example/pricing/"
-          },
-          {
-            "cells": [
-              "Price-change alerts",
-              "0",
-              "3 platforms",
-              "10 platforms"
-            ],
-            "status": "unconfirmed",
-            "recordKey": "alerts",
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://site.example/pricing/"
-          },
-          {
-            "cells": [
-              "Side-by-side annual projections",
-              "—",
-              "Yes",
-              "Yes"
-            ],
-            "status": "unconfirmed",
-            "recordKey": "projections",
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://site.example/pricing/"
-          },
-          {
-            "cells": [
-              "Branded PDF reports",
-              "—",
-              "—",
-              "Yes"
-            ],
-            "status": "unconfirmed",
-            "recordKey": "pdf",
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://site.example/pricing/"
+              "Klaviyo",
+              "klaviyo.com/pricing — Free and first paid steps",
+              "2 December 2026"
+            ]
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-03"
       }
-    },
-    {
-      "id": "most-popular",
-      "title": "Most people start on Planner",
-      "body": "It costs what Brevo Starter costs, the entry tier most of its buyers are comparing, and twenty saved scenarios covers a year of monthly re-checks with room to spare. Move to Pro when one business becomes several campaigns or you need reports with your own branding."
     }
   ],
   "faq": [
     {
-      "question": "How does the $1 first month work?",
-      "answer": "The intro price covers your first month only, once per customer. The regular price is shown beside it before you pay, and renewal then happens automatically at that regular price unless you cancel first."
-    },
-    {
-      "question": "How do I cancel?",
-      "answer": "Cancel from your account at any time. Your plan stays active until the end of the period you already paid for, and nothing further is charged. Your saved scenarios stay available on the free calculator, which keeps the calculation itself free."
-    },
-    {
-      "question": "Can I get a refund?",
-      "answer": "Cancelling stops future charges; we don't prorate partial months. If you were charged in error, or a charge you did not recognise appears, [write to us](/contact/) with the date and amount and we will make it right. Full terms are on the [refund and cancellation policy](/refund-policy/)."
-    },
-    {
-      "question": "Who handles the payment?",
-      "answer": "Checkout and card storage are handled by Stripe; we never see your card number. Prices are in US dollars, and your checkout shows any applicable sales tax for your address before you confirm."
+      "question": "Do I need an account for saved comparisons?",
+      "answer": "No. A saved comparison is written to your own browser's storage when you save it, and it stays there — nothing is uploaded, so there is no sign-up, no plan and no expiry. Clearing your browser's site data clears the saved list, so export the CSV of anything you want to keep."
     },
     {
       "question": "What does email marketing actually cost on Mailchimp, Brevo and Klaviyo?",
-      "answer": "It depends on your contact count and monthly sends, and every vendor prices both differently. Run the free calculator for a dated, sourced figure for your own list rather than a published example. Vendor prices move too: captures are re-checked monthly, and on the paid plans price-change alerts tell you when a figure your budget depends on changes."
-    },
-    {
-      "question": "Is the calculator included in the paid plans?",
-      "answer": "The calculator is the same on every plan, including Free: ten calculations a month without an account, dated figures for Mailchimp, Brevo and Klaviyo. Paid plans add saving, projections, exports and alerts on top of it."
+      "answer": "It depends on your contact count and monthly sends, and every vendor prices both differently. Run the free calculator for a dated, sourced figure for your own list rather than a published example. Vendor prices move too: captures are re-checked monthly, and the receipt shows the date each figure was captured."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Plans & Pricing",
+    "name": "Why everything here is free",
     "publisher": {
       "@type": "Organization",
       "name": "Email Marketing Cost Calculator"

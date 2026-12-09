@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "Calculator inputs",
-          "body": "Contact counts, send volumes and add-on choices are processed on your device and are not stored on our servers unless you save a scenario on a paid plan. Saved scenarios store those inputs plus a name you give them, tied to your account."
+          "body": "Contact counts, send volumes and add-on choices are processed on your device and never leave it. Saved comparisons store those inputs plus a name you give them, on this device only."
         },
         {
           "title": "Account data",

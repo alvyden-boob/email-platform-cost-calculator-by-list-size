@@ -1148,13 +1148,13 @@
     }
   ],
   "footerNote": "An independent calculator, not affiliated with Mailchimp, Brevo or Klaviyo. Figures are planning estimates computed from each platform's published pricing page on the date shown, not a quote from any vendor.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "accounts_missing",
     "deferred": [
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-HWWJ8SK8H9",
     "plausible": {

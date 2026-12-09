@@ -511,9 +511,6 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
    paragraphs otherwise run past 130 characters a line at 1440px). */
 .platform-page .section > p { max-width: 68ch; }
 .tool__upgrade { margin: 10px 0 0; font-size: 13px; color: var(--ink-muted); }
-.paywall { margin-top: 16px; background: var(--amber-dark-bg); color: var(--amber-dark-text); border-radius: 10px; padding: 16px 18px; }
-.paywall__title { margin: 0 0 6px; font-family: var(--font-display); font-size: 1rem; }
-.paywall__body { margin: 0; font-size: 14px; }
 
 /* ---------- repair additions (3 Dec 2026 round) ---------- */
 .plan-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -571,6 +568,23 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .saved-scenarios__meta { display: block; color: var(--ink-muted); font-size: 0.8rem; }
 .saved-scenarios__actions { display: flex; gap: 10px; flex-shrink: 0; }
 .saved-scenarios__all { margin: 10px 0 0; }
+.saved-scenarios__hint { margin: 10px 0 0; }
+.projection__gate-cta { margin: 10px 0 0; }
+/* The savings stamp and the disclosure sit on the paper receipt: use the
+   scoped dark inks here (see memory 2026-12-08 — --bad-text and --ink-muted
+   fail contrast on .paper). */
+.receipt__savings { margin: 14px 0 0; font-size: 0.95rem; font-weight: 600; color: #a0301f; }
+.stamp--savings { background: transparent; border: 1px solid #a0301f; color: #a0301f; }
+.receipt__disclosure { margin: 12px 0 0; font-size: 0.8rem; color: #555; }
+.receipt-row__cta { display: inline-block; margin-top: 6px; font-size: 0.85rem; }
+/* The PDF is the browser's own print of the receipt: everything but the
+   receipt disappears, and the save/export controls are not part of a bill. */
+@media print {
+  body * { visibility: hidden !important; }
+  .receipt, .receipt * { visibility: visible !important; }
+  .receipt { position: absolute; top: 0; left: 0; width: 100%; box-shadow: none; border: 0; }
+  .receipt__paid, .receipt__actions, .save-form, .tool__note, .receipt-row__cta { display: none !important; }
+}
 .entitlements__title { margin: 0; font-size: 1rem; }
 .entitlements__gate { margin: 8px 0 0; color: var(--ink-muted); }
 .entitlements__gatebox { margin-top: 10px; border: 1px dashed var(--paper-line-strong); border-radius: 8px; padding: 10px 12px; }
