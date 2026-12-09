@@ -124,6 +124,33 @@ export function permanentRedirectStatus(status) {
   return status === 307 ? 308 : status;
 }
 
+// - Once the site has its own domain, the production Worker reached on its
+//   old workers.dev address answers with a permanent redirect to the same
+//   path and query on NEXT_PUBLIC_SITE_URL, so the domain takes the visitors
+//   and the search ranking (owner request: launch on
+//   emailmarketingcostcalculator.com, 2026-12-08). The preview never
+//   redirects, a host already on the canonical origin never redirects, and
+//   local hosts are left alone. GET/HEAD move with 301, anything else with
+//   308 so a webhook or form POST keeps its method and body.
+export function canonicalHostRedirectFor(requestUrl, env) {
+  if (env?.SHIPSITE_ENVIRONMENT !== "production") return null;
+  const target = String(env.NEXT_PUBLIC_SITE_URL ?? "").trim();
+  if (!target) return null;
+  let url;
+  let targetUrl;
+  try {
+    url = new URL(requestUrl);
+    targetUrl = new URL(target);
+  } catch {
+    return null;
+  }
+  const host = url.hostname.toLowerCase();
+  const targetHost = targetUrl.hostname.toLowerCase();
+  if (!targetHost || host === targetHost) return null;
+  if (host === "localhost" || host.endsWith(".localhost") || /^[\d.]+$/.test(host) || host.startsWith("[")) return null;
+  return `${targetUrl.origin}${url.pathname}${url.search}`;
+}
+
 // - Next's hashed build output (/_next/static/), and the platform files
 //   emit-static-assets.mjs names by their hash (/__shipsite/static/), never
 //   change under their name, yet they were served max-age=0, so every page
@@ -163,6 +190,15 @@ export default {
     if (secureUrl) {
       const redirectHeaders = new Headers({ Location: secureUrl, "Cache-Control": "public, max-age=3600" });
       if (env.SHIPSITE_ENVIRONMENT === "preview") redirectHeaders.set("X-Robots-Tag", "noindex, nofollow");
+      return new Response(null, { status: httpsRedirectStatus(request.method), headers: redirectHeaders });
+    }
+    // Production reached on a non-canonical host (the old workers.dev
+    // address) moves permanently to NEXT_PUBLIC_SITE_URL: same path, same
+    // query, API routes included, so every worker.dev link and any search
+    // ranking lands on the canonical domain (owner request, 2026-12-08).
+    const canonicalUrl = canonicalHostRedirectFor(request.url, env);
+    if (canonicalUrl) {
+      const redirectHeaders = new Headers({ Location: canonicalUrl, "Cache-Control": "public, max-age=3600" });
       return new Response(null, { status: httpsRedirectStatus(request.method), headers: redirectHeaders });
     }
     const url = new URL(request.url);
