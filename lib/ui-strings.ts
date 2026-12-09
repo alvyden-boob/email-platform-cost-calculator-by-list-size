@@ -95,6 +95,13 @@ const primary = {
   buyPro: "Buy Pro",
   buyProAnnual: "Buy Pro Annual",
   planNotOpenYet: "Checkout isn't open yet — paid plans can't be bought today. The calculator stays free, no account needed.",
+  pricingMediaAlt:
+    "Two people at a white table reviewing a printed budget report with charts, beside a tablet showing a budget breakdown.",
+  pricingMediaCaption:
+    "Planning a budget at a quiet table: the calculator itself stays free; the plans below add saved scenarios, exports and alerts.",
+  faqMediaAlt:
+    "A man in a tan jacket writes planning notes in a notebook beside an open laptop at a café table.",
+  faqMediaCaption: "Choosing a plan is a notebook job; the calculator does the arithmetic.",
   // saved scenarios (Planner keeps 20, Pro keeps 100 — pricing contract)
   saveScenario: "Save this scenario",
   saveAction: "Save",
@@ -105,8 +112,7 @@ const primary = {
   scenarioNeedsName: "Give the scenario a name first.",
   saveError: "Saving didn't go through. Check your connection and try again.",
   scenariosTitle: "Saved scenarios",
-  scenariosGateBody:
-    "Named scenarios come with a paid plan: Planner keeps 20, Pro keeps 100. Your receipt always stays on this device; an account keeps the named ones on file.",
+  scenariosGateBody: "Planner keeps 20 named scenarios, Pro keeps 100.",
   scenariosListLabel: "Your saved scenarios",
   scenariosEmpty: "No named scenarios yet. Print a receipt above, then save it with a name.",
   scenarioQuotaLine: "{used} of {limit} saved",
@@ -116,13 +122,14 @@ const primary = {
   scenarioExportCsv: "CSV",
   authRequiredNote: "Saving needs an account, and accounts aren't open yet — your receipt stays on this device.",
   exportAuthNote: "Exports need a paid plan, and accounts aren't open yet — your comparison stays on this device.",
+  exportUpgrade: "CSV exports come with Planner, and branded PDF reports with Pro.",
+  usageOverUpgrade: "You have used your 10 free calculations this month. Planner removes the limit.",
   noPlanNote: "Your account has no paid plan yet — the plans page lists what saving and exporting include.",
   quotaReachedNote: "This plan keeps {limit} scenarios; upgrading raises the cap.",
   // side-by-side 12-month projection (Planner and Pro)
   projectionTitle: "Side-by-side 12-month projection",
   projectionIncluded: "From the same captured rates as your receipt",
-  projectionGate:
-    "The month-by-month view lays all three platforms side by side across the next twelve months, computed from the same dated rates as your receipt. Saving scenarios and the CSV export are Planner and Pro entitlements.",
+  projectionGate: "The 12-month, three-platform view is a Planner and Pro entitlement.",
   projectionGateCta: "See the plans",
   projectionMonth: "Month",
   projectionCharge: "charge",
@@ -139,7 +146,7 @@ const primary = {
   exportQuotaReached: "You've used this plan's {limit} exports this month. They reset on the 1st.",
   exportError: "The export didn't download. Check your connection and try again.",
   smsAddOn: "Include SMS in the estimate",
-  smsAddOnHint: "Where a vendor publishes SMS rates the figures change; the receipt says which.",
+  smsAddOnHint: "Where a vendor publishes SMS rates, the receipt says which.",
   methodLabel: "Method",
   noticesLabel: "Notices",
 } satisfies Record<string, string>;

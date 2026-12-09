@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { siteConfig } from "../../lib/site-config";
+import { trackEvent } from "../../lib/analytics";
 
 type AnalyticsTags = NonNullable<typeof siteConfig.analyticsTags>;
 
@@ -55,5 +57,27 @@ export function AnalyticsHead({ preview }: { preview: boolean }) {
     }
   }, [preview]);
 
+  return null;
+}
+
+/**
+ * The visits half of the funnel: every page view posts name="page_view"
+ * to /api/_site/events through the site's own trackEvent. Fires once per
+ * page view — on mount for a full page load, and again whenever the App
+ * Router's pathname changes for a client-side navigation. On a full page
+ * load the App Router can remount the tree once as it settles, so a
+ * module-level "last pathname reported" guard keeps one event per view:
+ * the second mount of the same page is silent, while any real navigation
+ * to a different route (there and back) reports again.
+ */
+let lastReportedPathname: string | null = null;
+
+export function PageViewBeacon() {
+  const pathname = usePathname();
+  useEffect(() => {
+    if (pathname === lastReportedPathname) return;
+    lastReportedPathname = pathname;
+    trackEvent("page_view", { entrance: true, environment: "production" });
+  }, [pathname]);
   return null;
 }

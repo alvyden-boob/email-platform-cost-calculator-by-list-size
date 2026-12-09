@@ -2,7 +2,7 @@
   "title": "Email Marketing Cost Calculator",
   "description": "Enter your contacts and monthly sends to see what Mailchimp, Brevo and Klaviyo really cost you, computed from each vendor's own dated pricing page.",
   "brandName": "Email Marketing Cost Calculator",
-  "domain": "email-platform-cost-calculator-by-list-size.shipsite-preview.dev",
+  "domain": "emailmarketingcostcalculator.com",
   "language": "en",
   "locales": [],
   "routes": [
@@ -195,6 +195,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/platforms/mailchimp-pricing-calculator/",
+      "contentKey": "platforms-mailchimp-pricing-calculator",
+      "role": "tool_variant",
+      "title": "Mailchimp Pricing Calculator – Cost by Contacts & Sends",
+      "description": "Estimate your Mailchimp monthly cost by contacts and send volume, with tiers, contact-based billing, overages and add-ons explained with dated, sourced figures.",
+      "index": true,
+      "navLabel": "Mailchimp calculator",
+      "lastModified": "2026-12-08",
+      "canonical": "/platforms/mailchimp-pricing-calculator/"
     }
   ],
   "nav": [
@@ -205,6 +216,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Mailchimp calculator",
+      "href": "/platforms/mailchimp-pricing-calculator/"
     }
   ],
   "navGroups": [],
@@ -1097,6 +1112,10 @@
           "href": "/"
         },
         {
+          "label": "Mailchimp calculator",
+          "href": "/platforms/mailchimp-pricing-calculator/"
+        },
+        {
           "label": "Pricing",
           "href": "/pricing/"
         },
@@ -1130,14 +1149,17 @@
   ],
   "footerNote": "An independent calculator, not affiliated with Mailchimp, Brevo or Klaviyo. Figures are planning estimates computed from each platform's published pricing page on the date shown, not a quote from any vendor.",
   "freeFirstLaunch": {
-    "reason": "no_domain",
+    "reason": "accounts_missing",
     "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "payment_platform"
+      "google_sign_in"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
-    "ga4": "G-HWWJ8SK8H9"
+    "ga4": "G-HWWJ8SK8H9",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "emailmarketingcostcalculator.com"
+    }
   }
 }

@@ -118,9 +118,42 @@ async function handleCheckout(request, env) {
   return Response.redirect(created.url, 302);
 }
 
-function handleReturn(request) {
+async function handleReturn(request, env) {
   const origin = new URL(request.url).origin;
   // The buyer comes back to the tool itself, never to a separate success page.
+  // The checkout URL carries {CHECKOUT_SESSION_ID}: verify the session with
+  // Stripe, and once per completed checkout record checkout_completed here
+  // (server-side — /api/_site/events refuses it from a browser as reserved).
+  const sessionId = new URL(request.url).searchParams.get("session_id");
+  if (sessionId && env.PAYMENT_PROVIDER && env.PAYMENT_SECRET_KEY && env.DB) {
+    try {
+      const sessionResponse = await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`, {
+        headers: { authorization: `Bearer ${env.PAYMENT_SECRET_KEY}` },
+      });
+      const session = await sessionResponse.json().catch(() => ({}));
+      if (sessionResponse.ok && session.status === "complete" && session.payment_status === "paid") {
+        const already = await env.DB.prepare(
+          "SELECT id FROM shipsite_events WHERE name = 'checkout_completed' AND props LIKE ? LIMIT 1",
+        )
+          .bind(`%"session":"${sessionId}"%`)
+          .first();
+        if (!already) {
+          await writeRevenueEvent(
+            env,
+            "checkout_completed",
+            {
+              plan: session.metadata?.tier_id ?? session.client_reference_id ?? "unknown",
+              session: sessionId,
+              ...(env.PAYMENT_MODE === "test" ? { test: true } : {}),
+            },
+            session.metadata?.shipsite_sid ?? null,
+          );
+        }
+      }
+    } catch {
+      // analytics must never break the buyer's return to the tool
+    }
+  }
   return Response.redirect(`${origin}/`, 302);
 }
 
@@ -173,8 +206,8 @@ async function handleWebhook(request, env) {
       amount_usd: typeof object.amount_total === "number" ? object.amount_total / 100 : 0,
       ...(env.PAYMENT_MODE === "test" ? { test: true } : {}),
     };
-    await writeRevenueEvent(env, "checkout_completed", props, object.metadata?.shipsite_sid ?? null);
-    await writeRevenueEvent(env, "purchase", props, object.metadata?.shipsite_sid ?? null);
+    await writeRevenueEvent(env, "checkout_completed", { ...props, session: object.id }, object.metadata?.shipsite_sid ?? null);
+    await writeRevenueEvent(env, "purchase", { ...props, session: object.id }, object.metadata?.shipsite_sid ?? null);
     return json({ received: true });
   }
 
@@ -249,7 +282,7 @@ export async function handlePay(request, env, path, method) {
     });
   if (path === "/api/pay/plan") return handlePlan(request, env);
   if (path === "/api/pay/checkout") return handleCheckout(request, env);
-  if (path === "/api/pay/return") return handleReturn(request);
+  if (path === "/api/pay/return") return handleReturn(request, env);
   if (path === "/api/pay/webhook") return handleWebhook(request, env);
   if (path === "/api/pay/portal") return handlePortal(request, env);
   return errorJson(404, "not_found");

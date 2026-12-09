@@ -9,6 +9,7 @@ import { siteConfig as config } from "../../lib/site-config";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome.tsx";
 import { CaptureTable, type CaptureDataset } from "../site/CaptureTable";
 import { uiStringsFor } from "../../lib/ui-strings";
+import { splitSentences } from "../site/richText";
 
 const captureDataset: CaptureDataset = {
   columns: ["Platform", "Captured step", "Monthly", "Yearly"],
@@ -37,6 +38,7 @@ type UpdatesContent = {
   kindLabels?: Record<string, string>;
   entries?: UpdatesEntry[];
   howWeTrack?: { heading: string; body: string };
+  trackMedia?: { src: string; alt: string; caption: string };
 };
 
 const content = updatesRaw as unknown as UpdatesContent;
@@ -57,7 +59,7 @@ export default function UpdatesPage() {
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <div className="container">
+        <div className="container updates-shell">
           <header className="pricing-hero">
             <h1>{content.h1}</h1>
             {content.lede ? <p className="lead updates-measure">{content.lede}</p> : null}
@@ -83,7 +85,11 @@ export default function UpdatesPage() {
                   <span className="updates-entry__vendor">{entry.vendor}</span>
                 </div>
                 <h2 className="updates-entry__heading">{entry.heading}</h2>
-                <p className="updates-measure">{renderCopy(entry.body)}</p>
+                {splitSentences(entry.body).map((paragraph, index) => (
+                  <p className="updates-measure" key={index}>
+                    {renderCopy(paragraph)}
+                  </p>
+                ))}
                 {entry.sources?.length ? (
                   <p className="updates-entry__sources">
                     {entry.sources.map((source, index) => (
@@ -100,13 +106,31 @@ export default function UpdatesPage() {
             ))}
           </ol>
           {content.howWeTrack?.body ? (
-            <section className="updates-how">
-              <h2 className="panel-title">{content.howWeTrack.heading}</h2>
-              <p className="updates-measure">{content.howWeTrack.body}</p>
-              <p className="updates-measure muted">
-                The calculator prints these figures on every receipt:{" "}
-                <a href="/">open the cost calculator</a>.
-              </p>
+            <section className="updates-how prose-split">
+              <div>
+                <h2 className="panel-title">{content.howWeTrack.heading}</h2>
+                <p className="updates-measure">{content.howWeTrack.body}</p>
+                <p className="updates-measure muted">
+                  The calculator prints these figures on every receipt:{" "}
+                  <a href="/">open the cost calculator</a>. Mailchimp only? The{" "}
+                  <a href="/platforms/mailchimp-pricing-calculator/">
+                    Mailchimp pricing calculator
+                  </a>{" "}
+                  runs the same dated figures preset to that one platform.
+                </p>
+              </div>
+              {content.trackMedia ? (
+                <figure className="figure media-figure">
+                  <img
+                    src={`${content.trackMedia.src}.w1440.webp`}
+                    srcSet={`${content.trackMedia.src}.w480.webp 480w, ${content.trackMedia.src}.w960.webp 960w, ${content.trackMedia.src}.w1440.webp 1440w`}
+                    sizes="(min-width: 900px) 420px, 92vw"
+                    alt={content.trackMedia.alt}
+                    loading="lazy"
+                  />
+                  <figcaption>{content.trackMedia.caption}</figcaption>
+                </figure>
+              ) : null}
             </section>
           ) : null}
         </div>
