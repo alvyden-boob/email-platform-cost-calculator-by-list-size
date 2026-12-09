@@ -4,7 +4,7 @@
 // third-party script, no cookies, no identifiers: the aggregate mode the site
 // publishes in its privacy note.
 
-export type EventProps = Record<string, string | number>;
+export type EventProps = Record<string, string | number | boolean>;
 
 export function trackEvent(name: string, props: EventProps = {}): void {
   if (typeof window === "undefined") return;
