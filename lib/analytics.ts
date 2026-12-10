@@ -16,6 +16,12 @@ export function trackEvent(name: string, props: EventProps = {}): void {
     } else {
       void fetch("/api/_site/events", { method: "POST", body: payload, keepalive: true });
     }
+    // owner-accounts.md, "Events": every event this helper records is also
+    // sent to Microsoft Clarity (the tag AnalyticsHead loads), so its
+    // recordings are findable by what the visitor did — the event name on
+    // the recording, and funnel_step kept at the latest step.
+    (window as any).clarity?.("event", name);
+    (window as any).clarity?.("set", "funnel_step", name);
   } catch {
     // analytics must never block the tool
   }
