@@ -47,27 +47,21 @@
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "Email Marketing Cost Calculator Pricing",
-      "description": "Plans for saving scenarios, side-by-side annual projections, exports and price-change alerts. The calculator itself stays free, no sign-up, ten calculations a month.",
+      "title": "Email Marketing Cost Calculator — Free",
+      "description": "The calculator is free for everyone: unlimited calculations, the 12-month projection, saved scenarios on this device, CSV download and print-PDF. No sign-up, no paid plans.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
       "role": "pricing",
-      "routeArchetype": "pricing",
+      "routeArchetype": "article_guide",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
       "compositionIdOrTemplateFamily": "route:/pricing/",
       "coverageMode": "direct_screen",
       "representativeScreenId": null,
       "designIrHash": "d14cab55fdee78a6fdde5bee216c9bcb049deb84245fa27de1f633b628b5b044",
-      "requiredStates": [
-        "plans_ready",
-        "checkout_unavailable_or_removed"
-      ],
-      "requiredActions": [
-        "inspect_plan_limits",
-        "select_plan_or_contact"
-      ],
+      "requiredStates": [],
+      "requiredActions": [],
       "copyContractRef": "copy:d0770d19ebe32037e2e6a3d484428306f6bc7d1c3aea56fa37db30df1dec4908",
       "verdict": "not_applicable",
       "publicExposure": true,
@@ -212,10 +206,6 @@
     {
       "label": "Calculator",
       "href": "/"
-    },
-    {
-      "label": "Pricing",
-      "href": "/pricing/"
     },
     {
       "label": "Mailchimp calculator",
@@ -746,7 +736,7 @@
       },
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "Inputs are processed on the visitor's device and are never sent to the site's servers unless saved to a paid-plan scenario.",
+      "privacyNote": "Inputs are processed on the visitor's device and stay on this device: scenarios are saved locally, with no account.",
       "inputs": [
         {
           "id": "contacts",

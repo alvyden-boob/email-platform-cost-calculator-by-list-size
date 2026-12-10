@@ -21,7 +21,6 @@ import {
   ReceiptActions,
   ProjectionSection,
   SavedScenariosSection,
-  type Entitlements,
   type ScenarioRow,
 } from "./PaidOutputs.tsx";
 
@@ -34,7 +33,6 @@ const YEAR_EXPRESSION = "round(monthly * 12, 2)";
 
 const CONTACTS_MAX = 2_000_000;
 const SENDS_MAX = 500_000;
-const FREE_CALC_LIMIT = 10;
 
 type ReceiptLine = {
   vendor: string;
@@ -94,38 +92,25 @@ export function CostCalculator({
   const [dataState, setDataState] = useState<ToolState>("empty");
   const [error, setError] = useState("");
   const [receipt, setReceipt] = useState<Receipt | null>(null);
-  const [usage, setUsage] = useState(0);
   const [working, setWorking] = useState(false);
   const contactsRef = useRef<HTMLInputElement>(null);
   const sendsRef = useRef<HTMLInputElement>(null);
-  const [entitlements, setEntitlements] = useState<Entitlements>({
-    loading: true,
-    signedIn: false,
-    plan: null,
-    quotaUsed: 0,
-    quotaLimit: 0,
-    scenarios: [],
-  });
+  // Saved scenarios live on this device (localStorage), free and unlimited —
+  // no account, no quota. Written on every change so a crash loses nothing.
+  const [scenarios, setScenarios] = useState<ScenarioRow[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
   const [saveFormOpen, setSaveFormOpen] = useState(false);
   const [saveName, setSaveName] = useState("");
   const [paidMessage, setPaidMessage] = useState("");
-  const [exportGateOpen, setExportGateOpen] = useState(false);
-  const calcGateFired = useRef(false);
 
-  // paywall_shown fires on the transition into the gated state — once per
-  // occurrence, never on every render. The same rule guards the export gate
-  // (inside its click handler) and the saved-scenarios gate (PaidOutputs).
-  useEffect(() => {
-    if (usage > FREE_CALC_LIMIT) {
-      if (!calcGateFired.current) {
-        calcGateFired.current = true;
-        trackEvent("paywall_shown", { tool: "cost-calculator", where: "calc-limit" });
-      }
-    } else {
-      calcGateFired.current = false;
+  function persistScenarios(next: ScenarioRow[]): void {
+    setScenarios(next);
+    try {
+      window.localStorage.setItem("emcc-scenarios", JSON.stringify(next));
+    } catch {
+      // storage may be unavailable; the list stays in memory
     }
-  }, [usage]);
+  }
 
   // The visitor's typed inputs survive anything that remounts or re-renders
   // the tool: they are persisted as they change and restored on mount, so no
@@ -178,14 +163,10 @@ export function CostCalculator({
 
   useEffect(() => {
     try {
-      const month = new Date().toISOString().slice(0, 7);
-      const stored = window.localStorage.getItem("emcc-usage");
-      if (stored) {
-        const parsed = JSON.parse(stored) as { month?: string; used?: number };
-        if (parsed.month === month && typeof parsed.used === "number") setUsage(parsed.used);
-      }
+      const stored = window.localStorage.getItem("emcc-scenarios");
+      if (stored) setScenarios(JSON.parse(stored) as ScenarioRow[]);
     } catch {
-      // the usage line is informational only
+      // restore is best effort; an empty list stands when storage is unavailable
     }
   }, []);
 
@@ -203,199 +184,145 @@ export function CostCalculator({
     else setDataState(contactsValid && sendsValid ? "selected_or_uploaded" : "empty");
   }
 
-  // Paid entitlements (Planner/Pro) come from the site's own Worker
-  // (/api/scenarios). Signed out — every first visitor — the controls below
-  // degrade to an honest gate pointing at /pricing/, never a silent failure.
-  useEffect(() => {
-    let alive = true;
-    const load = async (): Promise<void> => {
-      try {
-        const res = await fetch("/api/scenarios", { headers: { accept: "application/json" } });
-        if (!alive) return;
-        if (!res.ok) {
-          setEntitlements({ loading: false, signedIn: false, plan: null, quotaUsed: 0, quotaLimit: 0, scenarios: [] });
-          return;
-        }
-        const data = (await res.json()) as {
-          plan?: string;
-          quota?: { used?: number; limit?: number };
-          scenarios?: ScenarioRow[];
-        };
-        setEntitlements({
-          loading: false,
-          signedIn: true,
-          plan: data.plan ?? null,
-          quotaUsed: data.quota?.used ?? 0,
-          quotaLimit: data.quota?.limit ?? 0,
-          scenarios: data.scenarios ?? [],
-        });
-      } catch {
-        if (alive) setEntitlements({ loading: false, signedIn: false, plan: null, quotaUsed: 0, quotaLimit: 0, scenarios: [] });
-      }
+  // Saving and exporting are built in the page — free and unlimited, no
+  // account, no quota. Scenarios persist to this device on every change, so
+  // a crash loses nothing.
+
+  function saveScenario(): void {
+    if (!receipt || busy || contactsNumber === null) return;
+    const row: ScenarioRow = {
+      id:
+        typeof crypto !== "undefined" && "randomUUID" in crypto
+          ? crypto.randomUUID()
+          : `sc-${Date.now()}-${Math.random().toString(16).slice(2)}`,
+      name: saveName.trim() || null,
+      contacts: contactsNumber,
+      sends: sendsNumber,
+      billing_period: billing,
+      inputs: { contacts: contactsNumber, sends: sendsNumber ?? undefined, billing, sms },
+      result: receipt,
+      created_at: new Date().toISOString(),
     };
-    load();
-    return () => {
-      alive = false;
-    };
-  }, []);
-
-  async function refreshScenarios(): Promise<void> {
-    const res = await fetch("/api/scenarios", { headers: { accept: "application/json" } });
-    if (res.ok) {
-      const data = (await res.json()) as {
-        plan?: string;
-        quota?: { used?: number; limit?: number };
-        scenarios?: ScenarioRow[];
-      };
-      setEntitlements({
-        loading: false,
-        signedIn: true,
-        plan: data.plan ?? null,
-        quotaUsed: data.quota?.used ?? 0,
-        quotaLimit: data.quota?.limit ?? 0,
-        scenarios: data.scenarios ?? [],
-      });
-    }
-  }
-
-  function serverMessage(status: number, body: { message?: string } | null): string {
-    if (body?.message) return body.message;
-    if (status === 401) return t.authRequiredNote;
-    return t.saveError;
-  }
-
-  async function saveScenario(): Promise<void> {
-    if (!receipt || busy) return;
-    setBusy("save");
-    setPaidMessage("");
+    const next = [...scenarios, row];
+    setScenarios(next);
     try {
-      const res = await fetch("/api/scenarios", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          name: saveName.trim() || null,
-          contacts: contactsNumber,
-          sends: sendsNumber,
-          billing_period: billing,
-          platforms: ["Mailchimp", "Brevo", "Klaviyo"],
-          inputs: { contacts: contactsNumber, sends: sendsNumber, billing, sms },
-          result: receipt,
-        }),
-      });
-      if (res.status === 201) {
-        const data = (await res.json()) as { quota?: { used?: number; limit?: number } };
-        await refreshScenarios();
-        setSaveName("");
-        setSaveFormOpen(false);
-        setPaidMessage(formatMessage(t.scenarioSaved, { used: data.quota?.used ?? 0, limit: data.quota?.limit ?? 0 }));
-      } else {
-        const data = (await res.json().catch(() => null)) as { message?: string } | null;
-        setPaidMessage(serverMessage(res.status, data));
-      }
+      window.localStorage.setItem("emcc-scenarios", JSON.stringify(next));
     } catch {
-      setPaidMessage(t.saveError);
-    } finally {
-      setBusy(null);
+      // storage may be unavailable; the in-page list still updates
     }
+    setSaveName("");
+    setSaveFormOpen(false);
+    setPaidMessage(t.scenarioSaved);
   }
 
-  async function exportComparisons(payload: Record<string, unknown>, kind: "csv" | "pdf"): Promise<void> {
-    setBusy(kind);
-    setPaidMessage("");
-    try {
-      const res = await fetch(`/api/exports/${kind}`, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      if (res.ok) {
-        const blob = await res.blob();
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = kind === "csv" ? "cost-comparisons.csv" : "cost-comparison.pdf";
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        URL.revokeObjectURL(url);
-        const used = Number(res.headers.get("x-exports-used"));
-        const limit = Number(res.headers.get("x-exports-limit"));
-        setPaidMessage(
-          formatMessage(kind === "csv" ? t.exportReadyCsv : t.exportReadyPdf, {
-            used: Number.isFinite(used) ? used : 0,
-            limit: Number.isFinite(limit) ? limit : "—",
-          }),
-        );
-        setExportGateOpen(false);
-      } else {
-        const data = (await res.json().catch(() => null)) as { message?: string } | null;
-        // The export gate is reached (signed out, not Planner, or out of
-        // quota): report the paywall once, at the moment it becomes visible,
-        // and surface the inline upgrade notice beside the honest message.
-        const gated = res.status === 401 || res.status === 403 || res.status === 429;
-        if (gated) {
-          if (!exportGateOpen) {
-            // once per gate occurrence: the transition into the gated state
-            setExportGateOpen(true);
-            trackEvent("paywall_shown", { tool: "cost-calculator", where: "export" });
-          }
-        } else {
-          setExportGateOpen(false);
-        }
-        setPaidMessage(
-          data?.message ??
-          (res.status === 401 ? t.exportAuthNote : res.status === 403 ? t.exportProOnly : res.status === 429 ? t.exportQuotaReached : t.exportError),
+  function csvEscape(value: string | number): string {
+    const s = String(value);
+    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  }
+
+  /** One CSV section per receipt: a figures row per platform plus a total. */
+  function buildCsv(rows: { label: string; receipt: Receipt }[]): string {
+    const lines: string[] = ["Scenario,Vendor,Plan,Monthly (USD),Yearly (USD),Note"];
+    for (const row of rows) {
+      for (const line of row.receipt.lines) {
+        lines.push(
+          [
+            row.label,
+            line.vendor,
+            line.plan,
+            line.monthly.toFixed(2),
+            line.yearly.toFixed(2),
+            line.warning ?? line.note,
+          ]
+            .map(csvEscape)
+            .join(","),
         );
       }
-    } catch {
-      setPaidMessage(t.exportError);
-      setExportGateOpen(false);
-    } finally {
-      setBusy(null);
+      lines.push(
+        [
+          row.label,
+          "Total",
+          "",
+          row.receipt.totalMonthly.toFixed(2),
+          row.receipt.totalYearly.toFixed(2),
+          "",
+        ]
+          .map(csvEscape)
+          .join(","),
+      );
     }
+    return `\uFEFF${lines.join("\r\n")}\r\n`;
+  }
+
+  function downloadCsv(csv: string, filename: string): void {
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
   }
 
   function exportCurrent(kind: "csv" | "pdf"): void {
     if (!receipt || busy) return;
-    trackEvent("export", { tool: "cost-calculator", where: "receipt", reason: "export", kind });
-    exportComparisons(
-      {
-        comparison: {
-          name: null,
-          contacts: contactsNumber,
-          sends: sendsNumber,
-          billing,
-          result: receipt,
-        },
-      },
-      kind,
-    );
+    setPaidMessage("");
+    setBusy(kind);
+    try {
+      if (kind === "csv") {
+        downloadCsv(buildCsv([{ label: t.scenarioUntitled, receipt }]), "cost-comparisons.csv");
+        setPaidMessage(t.exportReadyCsv);
+      } else {
+        // The branded report is the browser's own print of the receipt and
+        // its projection — choose "Save as PDF" in the dialog.
+        window.print();
+        setPaidMessage(t.exportReadyPdf);
+      }
+      trackEvent("export", { tool: "cost-calculator", where: "receipt", reason: "export", kind });
+    } catch {
+      setPaidMessage(t.exportError);
+    } finally {
+      setBusy(null);
+    }
   }
 
   function exportScenarioRow(row: ScenarioRow): void {
     if (busy) return;
-    exportComparisons({ scenario_id: row.id }, "csv");
+    const stored = row.result as Receipt | null;
+    if (!stored) return;
+    const slug =
+      (row.name ?? "scenario")
+        .toLowerCase()
+        .replace(/[^\w-]+/g, "-")
+        .replace(/^-+|-+$/g, "") || "scenario";
+    downloadCsv(buildCsv([{ label: row.name ?? t.scenarioUntitled, receipt: stored }]), `${slug}.csv`);
+    setPaidMessage(t.exportReadyCsv);
   }
 
   function exportAllCsv(): void {
-    if (busy) return;
-    exportComparisons({ all: true }, "csv");
+    if (busy || scenarios.length === 0) return;
+    downloadCsv(
+      buildCsv(
+        scenarios
+          .filter((row) => row.result)
+          .map((row) => ({ label: row.name ?? t.scenarioUntitled, receipt: row.result as Receipt })),
+      ),
+      "saved-scenarios.csv",
+    );
+    setPaidMessage(t.exportReadyCsv);
   }
 
   function deleteScenario(id: string): void {
-    if (busy) return;
-    setPaidMessage("");
-    fetch(`/api/scenarios/${encodeURIComponent(id)}`, { method: "DELETE" })
-      .then(async (res) => {
-        if (res.ok) {
-          setPaidMessage(t.scenarioDeleted);
-          await refreshScenarios();
-        } else {
-          const data = (await res.json().catch(() => null)) as { message?: string } | null;
-          setPaidMessage(serverMessage(res.status, data));
-        }
-      })
-      .catch(() => setPaidMessage(t.saveError));
+    const next = scenarios.filter((row) => row.id !== id);
+    setScenarios(next);
+    try {
+      window.localStorage.setItem("emcc-scenarios", JSON.stringify(next));
+    } catch {
+      // storage may be unavailable; the in-page list still updates
+    }
+    setPaidMessage(t.scenarioDeleted);
   }
 
   // The two number inputs are uncontrolled: the visitor's typed values live in
@@ -496,14 +423,6 @@ export function CostCalculator({
       });
       setDataState("success");
       trackEvent("task_complete", { tool: "cost-calculator", contacts: contactCount });
-      try {
-        const month = new Date().toISOString().slice(0, 7);
-        const next = usage + 1;
-        setUsage(next);
-        window.localStorage.setItem("emcc-usage", JSON.stringify({ month, used: next }));
-      } catch {
-        // storage may be unavailable; the receipt is unaffected
-      }
     } catch {
       setReceipt(null);
       setDataState("runtime_error");
@@ -748,25 +667,6 @@ export function CostCalculator({
                 onExportCsv={() => exportCurrent("csv")}
                 onExportPdf={() => exportCurrent("pdf")}
               />
-              {usage > FREE_CALC_LIMIT ? (
-                <>
-                  <p className="receipt__usage">{t.usageOver}</p>
-                  <p className="tool__upgrade">
-                    {t.usageOverUpgrade}{" "}
-                    <a className="quiet-link" href="/pricing/">{t.projectionGateCta}</a>
-                  </p>
-                </>
-              ) : (
-                <p className="receipt__usage">
-                  {formatMessage(t.usageLine, { used: usage })}
-                </p>
-              )}
-              {exportGateOpen ? (
-                <p className="tool__upgrade">
-                  {t.exportUpgrade}{" "}
-                  <a className="quiet-link" href="/pricing/">{t.projectionGateCta}</a>
-                </p>
-              ) : null}
             </div>
           </div>
         ) : (
@@ -785,7 +685,7 @@ export function CostCalculator({
         <ProjectionSection t={t} receipt={receipt} />
         <SavedScenariosSection
           t={t}
-          entitlements={entitlements}
+          scenarios={scenarios}
           busy={busy}
           onLoad={loadScenario}
           onDelete={deleteScenario}

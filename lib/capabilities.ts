@@ -16,7 +16,7 @@ export const capabilityContracts: CapabilityContract[] = [
     },
     "execution": "client",
     "privacy": "in-browser",
-    "privacyNote": "Inputs are processed on the visitor's device and are never sent to the site's servers unless saved to a paid-plan scenario.",
+    "privacyNote": "Inputs are processed on the visitor's device and stay on this device: scenarios are saved locally, with no account.",
     "inputs": [
       {
         "id": "contacts",

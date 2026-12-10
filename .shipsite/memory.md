@@ -8,7 +8,8 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-10 · 2026-12-09 起本站改为全免费方向：撤下登录、结账和价格表，计算器全部功能免费；转化（付费转化）相关实验暂停，不再添加付费墙/付费卡，等待站长明确恢复收款后再开 — owner's words: "撤下登录、结账和价格表，计算器全部功能保持免费" — why: 站长明确要求撤销售卖；且站长尚未开通收款（Studio 待确认卡与该方向相反） (from dijiang:turn_3e56cd09e7d84768a49f)
+- 2026-12-10 · Owner reaffirmed 2026-12-10 the 2026-12-09 all-free direction: no sign-in and no payments in the UI, ever; monetization is affiliate commissions only. The earlier Studio action that connected sign-in/payments is reversed — owner's words: "本站 emailmarketingcostcalculator.com 保持全免费，变现只走联盟佣金，不开通登录和收款。已接好的登录/收款通道保留在基础设施层不用即可，不要展示给用户。下一步优先级照旧：五平台联盟佣金位、22 个长尾页、每周一核价。" (from dijiang:turn_f03900e806864ccaadc6)
 
 ## Never do
 _(none yet)_
@@ -34,6 +35,7 @@ _(none yet)_
 - 2026-12-02 · render_draft on this site failed with site_browser_busy (no_free_browser) on 8 consecutive attempts across turns 1-3; the home draft is kept and passes self_check_draft clean, but was never seen as a picture. — why: Owner's Cloudflare browser concurrency, not a draft defect — next run should retry the render first thing instead of reworking the draft. (from run_95a5b610-72d-design)
 
 ## Lessons
+- 2026-12-10 · The ver_022505f6-d74 all-free build tree is NOT in git history — its UI changes (paid-plan retirement, localStorage emcc-saved saves, client-side CSV, @media print PDF in recipe-styles.ts, savings highlight, /pricing/ "W — why: run_1e632285-a5a surveyed git log --all and found no trace of 022505f6/all-free; the run ran out under the hand-in order before rebuilding them, so the work is still owed on top of live ver_b9e42af2-0ad (= a9bba4d, which already carries Clarity + GTM + GA4 + P (from run_1e632285-a5a)
 - 2026-12-09 · The page_view funnel beacon (components/site/Analytics.tsx, PageViewBeacon) fires once per page load and once per client nav; verify it with a server-side POST collector serving dist/, never by counting Playwright reques — why: Saves the next run from re-chasing a phantom double-fire and a phantom 404; funnel visits=0 was caused by no page_view being posted at all, now fixed. (from run_fd568f24-9e2)
 - 2026-12-08 · Only components the build check's tool-surface probe recognizes may carry data-operation/data-capability markup (hub CostCalculator, CaptureTable). A new preset tool_variant page with its own client widget must expose th — why: The first build check blocked the Mailchimp page for an undeclared data-operation="formula" on its widget root. (from run_0c2b7410-eb6)
 - 2026-12-08 · --bad-text (#ffc9bf salmon) is a dark-surface ink only: on a .paper receipt it fails contrast; use the scoped override .paper .receipt-row__warn { color: #a0301f } (already in recipe-styles.ts). Same for --ink-muted on t — why: check-25 failed axe color-contrast on the Mailchimp tool_variant page for both; both fixes are scoped so the hub keeps its colors. (from run_0c2b7410-eb6)

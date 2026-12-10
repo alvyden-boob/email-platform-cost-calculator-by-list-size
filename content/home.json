@@ -2,17 +2,12 @@
   "title": "Email Marketing Cost Calculator – Mailchimp, Brevo, Klaviyo",
   "description": "Free email marketing cost calculator. Enter your contacts and sends to see what Mailchimp, Brevo and Klaviyo charge, each figure dated and sourced.",
   "h1": "Email Marketing Cost Calculator",
-  "heroText": "Enter your contacts and monthly sends to see what Mailchimp, Brevo and Klaviyo really cost. Every figure comes from the platform's own published pricing page, with the date it was checked, so you are comparing real bills, not marketing pages. It runs in your browser, no sign-up needed, and the first 10 calculations each month are free.",
+  "heroText": "Enter your contacts and monthly sends to see what Mailchimp, Brevo and Klaviyo really cost. Every figure comes from the platform's own published pricing page, with the date it was checked, so you are comparing real bills, not marketing pages. It runs in your browser, no sign-up needed, and every feature is free.",
   "ctas": [
     {
       "label": "Calculate my email costs",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "See the paid plans",
-      "href": "/pricing/",
-      "primary": false
     },
     {
       "label": "Refund policy",
@@ -75,21 +70,21 @@
     },
     {
       "id": "free-vs-paid",
-      "title": "Free to use, with a paid planning layer",
-      "body": "The calculation itself is free arithmetic in your browser, under the 10-calculations-a-month limit. The paid plans add the parts a spreadsheet usually holds. This email marketing cost calculator needs no account; a plan is only for the planning layer on top.",
+      "title": "Free to use, everything included",
+      "body": "The calculator, the 12-month projection, saved scenarios, the CSV download and the print-PDF report are all free and unlimited. Everything runs in your browser, so no account is needed anywhere.",
       "figure": {
         "src": "/images/derived/storefront-owner.w480.webp",
         "alt": "A florist in an apron writes down an order at the counter of her flower shop",
-        "caption": "The bill check is free for any small-business owner; the plans cover the planning layer on top."
+        "caption": "The bill check is free for any small-business owner."
       },
       "items": [
         {
-          "title": "Free",
-          "body": "Run the calculator without an account: any list size, all three platforms, dated figures, cutoff and overage warnings. Ten calculations a month, nothing saved."
+          "title": "Free for every visitor",
+          "body": "Run the calculator without an account: any list size, all three platforms, dated figures, cutoff and overage warnings."
         },
         {
-          "title": "Planner and Pro",
-          "body": "Saved scenarios you can revisit, side-by-side annual projections, exports you can hand to a boss or an accountant, and alerts when a platform's published price changes. [See the plans](/pricing/)."
+          "title": "Save, project, export",
+          "body": "Name and save scenarios on this device, see the side-by-side 12-month projection, download the comparison as CSV and print the report to PDF. No limits, no upgrade."
         }
       ]
     },
@@ -102,7 +97,7 @@
   "faq": [
     {
       "question": "Is this email marketing cost calculator really free?",
-      "answer": "Yes. The calculation runs in your browser and needs no account. You get ten calculations a month free; the paid plans are only for saving scenarios, exporting comparisons and price-change alerts, not for getting the basic answer."
+      "answer": "Yes — completely. The calculation, the 12-month projection, saved scenarios on this device, the CSV download and the print-PDF report are all free and unlimited, with no account and no usage caps."
     },
     {
       "question": "How current are the prices it uses?",
@@ -133,26 +128,12 @@
         "name": "Email Marketing Cost Calculator",
         "applicationCategory": "FinanceApplication",
         "operatingSystem": "Web browser",
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Free",
-            "price": "0",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Planner",
-            "price": "9",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro",
-            "price": "19",
-            "priceCurrency": "USD"
-          }
-        ],
+        "offers": {
+          "@type": "Offer",
+          "name": "Free",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
         "publisher": {
           "@type": "Organization",
           "name": "Email Marketing Cost Calculator"
@@ -166,7 +147,7 @@
             "name": "Is this email marketing cost calculator really free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The calculation runs in your browser and needs no account. You get ten calculations a month free; the paid plans are only for saving scenarios, exporting comparisons and price-change alerts."
+              "text": "Yes — completely. The calculation, the 12-month projection, saved scenarios on this device, the CSV download and the print-PDF report are all free and unlimited, with no account and no usage caps."
             }
           },
           {
