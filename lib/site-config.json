@@ -206,6 +206,17 @@
       "navLabel": "Mailchimp calculator",
       "lastModified": "2026-12-08",
       "canonical": "/platforms/mailchimp-pricing-calculator/"
+    },
+    {
+      "path": "/email-marketing-cost-comparison/",
+      "contentKey": "email-marketing-cost-comparison",
+      "role": "compare",
+      "title": "Email Marketing Cost Comparison by List Size & Volume",
+      "description": "See what Mailchimp, Brevo and Klaviyo actually cost side by side at your contact count and send volume — dated, sourced figures, updated monthly.",
+      "index": true,
+      "navLabel": "Cost comparison",
+      "lastModified": "2026-12-10",
+      "canonical": "/email-marketing-cost-comparison/"
     }
   ],
   "nav": [
@@ -220,6 +231,10 @@
     {
       "label": "Mailchimp calculator",
       "href": "/platforms/mailchimp-pricing-calculator/"
+    },
+    {
+      "label": "Cost comparison",
+      "href": "/email-marketing-cost-comparison/"
     }
   ],
   "navGroups": [],
@@ -1158,6 +1173,7 @@
   "analyticsTags": {
     "ga4": "G-HWWJ8SK8H9",
     "clarity": "zqmaxh0agk",
+    "cloudflare": "d8b432d9db67423a82667c9090db594c",
     "gtm": "GTM-P6QSRM4M",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",

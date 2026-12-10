@@ -1,0 +1,112 @@
+{
+  "title": "Email Marketing Cost Comparison by List Size & Volume",
+  "description": "See what Mailchimp, Brevo and Klaviyo actually cost side by side at your contact count and send volume — dated, sourced figures, updated monthly.",
+  "h1": "Email Marketing Cost Comparison: Mailchimp, Brevo & Klaviyo",
+  "heroText": "Three vendors, three pricing models, and totals that look nothing alike at the same list size. This page puts Mailchimp, Brevo and Klaviyo side by side at the list sizes small businesses actually have, with every figure date-stamped and linked to the vendor's own pricing page — and it tells you where the sticker price stops matching the bill.",
+  "ctas": [
+    {
+      "label": "Run the comparison on your own numbers",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the Mailchimp cost breakdown",
+      "href": "/platforms/mailchimp-pricing-calculator/"
+    },
+    {
+      "label": "Price-change log",
+      "href": "/updates/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "side-by-side-costs",
+      "title": "The costs, side by side",
+      "body": "The tables below compare monthly and annual cost for all three platforms at 500, 5,000, 10,000, 25,000 and 50,000 contacts, each at the send volume a list that size typically needs. Every figure is a dated capture of that vendor's own pricing page, re-verified monthly — click any figure to check it against the source. Only these three platforms appear: they are the ones whose published prices we capture and verify on a schedule, and a comparison is only as good as its least-verifiable number.",
+      "items": [
+        {
+          "title": "Mailchimp",
+          "body": "Billed by contact count. Costs rise in steps as your list crosses each tier break, and the annual option prices each tier at a discount to paying month to month."
+        },
+        {
+          "title": "Brevo",
+          "body": "Billed by monthly email volume rather than contacts, so a large but infrequently mailed list can cost less here than on a subscriber-based plan — and a small list that sends heavily can cost more."
+        },
+        {
+          "title": "Klaviyo",
+          "body": "Also billed by contact count, at the highest per-contact rates of the three, aimed at stores that treat email as a revenue channel rather than a line item."
+        }
+      ]
+    },
+    {
+      "id": "why-totals-diverge",
+      "title": "Why the same list size produces three different bills",
+      "body": "At any given contact count, the three totals diverge for reasons the sticker prices don't explain on their face. These are the mechanics behind every gap in the tables:",
+      "items": [
+        {
+          "title": "Subscribers vs emails",
+          "body": "Mailchimp and Klaviyo bill by how many contacts you store; Brevo bills by how many emails you send. The same 10,000-contact list can land in a cheap tier or an expensive one depending on which model a vendor uses and how often you mail it."
+        },
+        {
+          "title": "Tier breaks",
+          "body": "Contact-based plans jump in price at fixed thresholds. A list one contact past a break pays the next tier's whole price, which is why cost comparisons at round numbers like 5,000 or 25,000 matter: that's often exactly where a growing list crosses a line."
+        },
+        {
+          "title": "Free-plan cutoffs",
+          "body": "All three vendors' free plans cut off at around 250 contacts. Below that line every platform costs nothing, which is why the comparison starts at 500 — past the point where the free tier stops covering you."
+        },
+        {
+          "title": "Overage fees",
+          "body": "Exceeding a plan's included sends or contacts is billed differently by each vendor, and some vendors don't bill it at all. The next section covers the two cases where this changes the picture most."
+        },
+        {
+          "title": "SMS add-ons",
+          "body": "All three sell SMS separately from email. The tables compare email only; adding SMS multiplies the gap between vendors because their SMS rates and bundling differ more than their email rates do."
+        },
+        {
+          "title": "Annual discounts",
+          "body": "Each vendor prices its annual option below twelve monthly bills, by different amounts. The annual column in the tables shows what that discount is worth at your list size, not as a percentage but in dollars."
+        }
+      ]
+    },
+    {
+      "id": "where-sticker-price-misleads",
+      "title": "Where the sticker price misleads",
+      "body": "Two things on these vendors' pricing pages do not mean what they appear to mean. We flag both in the calculator's results, and they belong in any honest comparison:",
+      "items": [
+        {
+          "title": "Mailchimp doesn't charge overages — it stops sending",
+          "body": "Past its plan limits, Mailchimp pauses your sending rather than billing you extra. On paper that looks free; in practice an over-limit list means campaigns that don't go out until you upgrade. The comparison treats that pause as the real cost of exceeding the plan, not $0."
+        },
+        {
+          "title": "Klaviyo's $1 first month is a promotion, not a price",
+          "body": "Klaviyo advertises Marketing at $1 for the first month as a limited-time offer. The tables and the calculator use the ongoing price as the real cost, because a promotion that expires next month is not a budget you can plan around."
+        }
+      ]
+    },
+    {
+      "id": "how-the-numbers-are-computed",
+      "title": "How each figure is computed",
+      "body": "Every row in the tables comes from the same arithmetic the free calculator runs: your contact count and monthly sends, matched against each vendor's published tiers and billed by that vendor's own model — contacts for Mailchimp and Klaviyo, emails for Brevo — with cutoffs, overage treatment and annual discounts applied per platform. The per-platform breakdowns show the working in full; the Mailchimp one is [here](/platforms/mailchimp-pricing-calculator/). To run the same comparison at your exact contact count and monthly email volume instead of the round numbers on this page, the [free calculator](/) gives you all three platforms, dated and sourced, in one screen."
+    },
+    {
+      "id": "when-prices-change",
+      "title": "When these prices last changed",
+      "body": "Every figure on this page is a capture from a specific date, re-verified monthly against the vendor's own pricing page — email platforms move their prices several times a year, and a comparison captured once and left alone goes quietly stale. The [price-change log](/updates/) records each change we catch and when we caught it, so you can see whether any figure your budget relies on has moved since you last checked."
+    }
+  ],
+  "faq": [
+    {
+      "question": "So which platform is cheapest?",
+      "answer": "There is no single answer, and any page that gives one is guessing at your list. Brevo tends to win for large lists mailed infrequently because it bills by emails sent; Mailchimp tends to win at smaller contact counts; Klaviyo prices highest per contact and earns it, or doesn't, depending on what email is worth to you. Run the [calculator](/) with your own contact count and monthly volume and the answer becomes a number instead of a tendency."
+    },
+    {
+      "question": "Does the comparison include costs beyond the platform fee?",
+      "answer": "No. The tables cover platform fees only — the vendor's own published prices. Design, copy, agencies and the obligations that apply to your sending regardless of platform are real costs, but they aren't the question this comparison answers, and mixing them in would make the platform totals harder to audit."
+    },
+    {
+      "question": "What if my list is under 250 contacts?",
+      "answer": "All three vendors' free plans cover lists that small, so the practical cost is $0 on each and there is nothing meaningful to compare. This comparison starts at 500 contacts, past the point where the free tiers stop applying."
+    }
+  ]
+}

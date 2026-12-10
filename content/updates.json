@@ -76,7 +76,7 @@
   ],
   "howWeTrack": {
     "heading": "How we track prices",
-    "body": "Each vendor's published pricing page is captured and dated, and the calculator quotes only from those dated figures. Where a vendor prices in steps we did not capture — or publishes no figure at all — the receipt says so instead of guessing, and points to checkout for the exact step. When a re-check finds a vendor has moved a price, or one of our own captures was wrong, the correction is logged here on the day it is found."
+    "body": "Each vendor's published pricing page is captured and dated, and the calculator quotes only from those dated figures. Where a vendor prices in steps we did not capture — or publishes no figure at all — the receipt says so instead of guessing, and points to checkout for the exact step. When a re-check finds a vendor has moved a price, or one of our own captures was wrong, the correction is logged here on the day it is found. The calculator prints these figures on every receipt: [open the cost calculator](/). Mailchimp only? The [Mailchimp pricing calculator](/platforms/mailchimp-pricing-calculator/) runs the same dated figures preset to that one platform. All three side by side? The [email marketing cost comparison](/email-marketing-cost-comparison/) lists Mailchimp, Brevo and Klaviyo at five common list sizes."
   },
   "trackMedia": {
     "src": "/images/derived/planning-notebook",

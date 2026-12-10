@@ -9,7 +9,7 @@ import { siteConfig as config } from "../../lib/site-config";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome.tsx";
 import { CaptureTable, type CaptureDataset } from "../site/CaptureTable";
 import { uiStringsFor } from "../../lib/ui-strings";
-import { splitSentences } from "../site/richText";
+import { splitSentences, renderRich } from "../site/richText";
 
 const captureDataset: CaptureDataset = {
   columns: ["Platform", "Captured step", "Monthly", "Yearly"],
@@ -109,15 +109,7 @@ export default function UpdatesPage() {
             <section className="updates-how prose-split">
               <div>
                 <h2 className="panel-title">{content.howWeTrack.heading}</h2>
-                <p className="updates-measure">{content.howWeTrack.body}</p>
-                <p className="updates-measure muted">
-                  The calculator prints these figures on every receipt:{" "}
-                  <a href="/">open the cost calculator</a>. Mailchimp only? The{" "}
-                  <a href="/platforms/mailchimp-pricing-calculator/">
-                    Mailchimp pricing calculator
-                  </a>{" "}
-                  runs the same dated figures preset to that one platform.
-                </p>
+                <p className="updates-measure">{renderRich(content.howWeTrack.body)}</p>
               </div>
               {content.trackMedia ? (
                 <figure className="figure media-figure">
