@@ -7,10 +7,13 @@
 // site's recipe sheet (components/native/recipe-styles.ts); this file only
 // carries the structure and the config's data.
 //
-// Header: brand on the left, the nav grouped close together. Footer: the
-// config's groups, the provenance note, and the Free-plan link home.
-// This launch state is free-first: use needs no account and nothing is sold,
-// so the header carries no sign-in control and the pricing page no checkout.
+// Header: brand on the left, the nav grouped close together, the account
+// area (sign in / sign out) at the right end. Footer: the config's groups,
+// the provenance note, and the Free-plan link home.
+// Selling is on: the header carries the sign-in control and the pricing
+// page's paid plans carry real checkout links into /api/pay.
+
+import AccountArea from "../AccountArea.tsx";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -54,6 +57,7 @@ export function SiteHeader({ config, currentPath }: SiteHeaderProps) {
               );
             })}
           </nav>
+          <AccountArea />
         </div>
       </header>
     </>

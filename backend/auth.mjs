@@ -15,6 +15,15 @@ function signInReady(env) {
   return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
 }
 
+// A checkout link (or any deep action) may send its buyer through sign-in with
+// ?next=: after Google answers, the buyer continues where they started instead
+// of always landing on the tool. Only same-origin paths are allowed.
+function safeNext(value) {
+  if (!value || !value.startsWith("/") || value.startsWith("//")) return null;
+  if (/[\r\n]/.test(value)) return null;
+  return value;
+}
+
 function sessionCookie(token, maxAgeSeconds) {
   return `shipsite_session=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAgeSeconds}`;
 }
@@ -35,6 +44,7 @@ async function handleStart(request, env) {
     return errorJson(409, "google_auth_not_configured");
   }
   const state = hexId("", 16);
+  const next = safeNext(new URL(request.url).searchParams.get("next"));
   const redirectUri = `${origin}/api/auth/google/callback`;
   const target = new URL(GOOGLE_AUTH_URL);
   target.searchParams.set("response_type", "code");
@@ -42,10 +52,18 @@ async function handleStart(request, env) {
   target.searchParams.set("redirect_uri", redirectUri);
   target.searchParams.set("scope", "openid email profile");
   target.searchParams.set("state", state);
-  const headers = {
-    "set-cookie": `shipsite_oauth_state=${state}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`,
-  };
-  return new Response(null, { status: 302, headers: { location: target.toString(), ...headers } });
+  const headers = new Headers({ location: target.toString() });
+  headers.append(
+    "set-cookie",
+    `shipsite_oauth_state=${state}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`,
+  );
+  if (next) {
+    headers.append(
+      "set-cookie",
+      `shipsite_oauth_next=${encodeURIComponent(next)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`,
+    );
+  }
+  return new Response(null, { status: 302, headers });
 }
 
 async function handleCallback(request, env) {
@@ -96,12 +114,22 @@ async function handleCallback(request, env) {
   )
     .bind(hexId("ses_", 8), await sha256Hex(token), claims.sub, claims.email, expires)
     .run();
-  // Clear the one-use state cookie and land on the home page (the tool).
+  // Clear the one-use state cookies. A deep action (a checkout link) that sent
+  // the buyer through sign-in with ?next= continues where they started;
+  // without one the buyer lands on the home page (the tool).
+  const nextCookie = `shipsite_oauth_next=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
+  const next = safeNext(jar["shipsite_oauth_next"]
+    ? decodeURIComponent(jar["shipsite_oauth_next"])
+    : null);
   return new Response(null, {
     status: 302,
     headers: {
-      location: `${origin}/`,
-      "set-cookie": `shipsite_session=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${30 * 24 * 3600}`,
+      location: next ? `${origin}${next}` : `${origin}/`,
+      "set-cookie": [
+        `shipsite_session=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${30 * 24 * 3600}`,
+        `shipsite_oauth_state=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`,
+        nextCookie,
+      ],
     },
   });
 }

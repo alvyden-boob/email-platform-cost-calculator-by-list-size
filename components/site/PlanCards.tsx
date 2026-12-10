@@ -6,9 +6,10 @@
 // struck beside it and the "then" line under it; annual plans show their
 // monthly equivalent with the saving and the billed line beside it.
 //
-// The site launches free first: the paid cards are informational only —
-// plans, prices and what they include, with no checkout control and no
-// link into /api/pay. Nothing is mocked or pre-checked client-side.
+// The paid cards are live: every one carries the real checkout link into the
+// Worker's /api/pay/checkout (data-shipsite-checkout, plan=<tier id>), which
+// charges the plan's page price on the payment platform. Nothing is mocked
+// or pre-checked client-side.
 
 import { useState } from "react";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
@@ -30,16 +31,34 @@ export type PlanCard = {
 };
 
 function planCta(card: PlanCard, strings: UiStrings) {
-  // Only the free card gets an action: a plain anchor to the calculator on
-  // the home page. Paid cards carry no CTA at all while the site is free
-  // first; they stay informational.
-  if (card.id !== "free") return null;
+  // The free card links to the calculator; every paid card carries the real
+  // checkout link the Worker turns into the payment platform's hosted page.
+  if (card.id === "free") {
+    return (
+      <a
+        className="btn card__cta"
+        href="/#calculator"
+      >
+        {strings.freePlanCta}
+      </a>
+    );
+  }
+  const label =
+    card.id === "planner"
+      ? strings.buyPlanner
+      : card.id === "pro"
+        ? strings.buyPro
+        : card.id === "planner-annual"
+          ? strings.buyPlannerAnnual
+          : strings.buyProAnnual;
   return (
     <a
       className="btn card__cta"
-      href="/#calculator"
+      href={`/api/pay/checkout?plan=${card.id}`}
+      data-shipsite-checkout
+      data-product={card.id}
     >
-      {strings.freePlanCta}
+      {label}
     </a>
   );
 }
@@ -103,9 +122,6 @@ export function PlanCards({ monthly, annual, strings: t }: { monthly: PlanCard[]
             <PlanCardView key={card.id} card={card} hidden={billing !== "yearly"} strings={t} />
           ))}
       </div>
-      <p className="plan-soon" data-plan-soon="paid-plans">
-        {t.planNotOpenYet}
-      </p>
     </section>
   );
 }
