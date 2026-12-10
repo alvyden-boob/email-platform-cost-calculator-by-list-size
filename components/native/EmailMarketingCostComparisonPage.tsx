@@ -11,8 +11,8 @@ import Link from "next/link";
 import comparisonContent from "../../content/email-marketing-cost-comparison.json";
 import { siteConfig as config } from "../../lib/site-config";
 import { uiStringsFor, formatMessage } from "../../lib/ui-strings";
-import { SiteHeader, SiteFooter } from "../site/SiteChrome.tsx";
-import { renderRich } from "../site/richText.tsx";
+import { SiteHeader, SiteFooter } from "../site/SiteChrome";
+import { renderRich } from "../site/richText";
 import { buildQuotes, rateCaptures, CAPTURED_AT } from "../../lib/rates";
 
 const t = uiStringsFor(config.language);

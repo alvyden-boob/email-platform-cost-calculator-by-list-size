@@ -6,7 +6,7 @@
 import updatesRaw from "../../content/updates.json";
 import { CAPTURED_AT, CAPTURE_TABLE, rateCaptures } from "../../lib/rates";
 import { siteConfig as config } from "../../lib/site-config";
-import { SiteHeader, SiteFooter } from "../site/SiteChrome.tsx";
+import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { CaptureTable, type CaptureDataset } from "../site/CaptureTable";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { splitSentences, renderRich } from "../site/richText";
