@@ -187,6 +187,11 @@ export default function MailchimpPricingCalculatorPage() {
                       How much does email marketing cost? The plain guide
                     </Link>
                   </li>
+                  <li>
+                    <Link className="quiet-link" href="/email-marketing-cost-comparison/">
+                      Email marketing cost comparison at your list size
+                    </Link>
+                  </li>
                 </ul>
               ) : null}
             </div>

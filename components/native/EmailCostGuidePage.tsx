@@ -143,8 +143,21 @@ export default function EmailCostGuidePage() {
                       {secondaryCta.label}
                     </Link>
                   </li>
+                  <li>
+                    <Link className="quiet-link" href="/email-marketing-cost-comparison/">
+                      Email marketing cost comparison at your list size
+                    </Link>
+                  </li>
                 </ul>
-              ) : null}
+              ) : (
+                <ul className="closing-links">
+                  <li>
+                    <Link className="quiet-link" href="/email-marketing-cost-comparison/">
+                      Email marketing cost comparison at your list size
+                    </Link>
+                  </li>
+                </ul>
+              )}
             </div>
           </section>
         </div>

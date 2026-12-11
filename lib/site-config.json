@@ -245,6 +245,17 @@
       "navLabel": "Email marketing cost",
       "lastModified": "2026-12-11",
       "canonical": "/how-much-does-email-marketing-cost/"
+    },
+    {
+      "path": "/email-marketing-cost-comparison/",
+      "contentKey": "email-marketing-cost-comparison",
+      "role": "compare",
+      "title": "Email Marketing Cost Comparison (Verified Prices)",
+      "description": "Compare email marketing costs side by side at your exact list size, with date-stamped verified prices, real first-year totals and the billing traps sticker pages hide.",
+      "index": true,
+      "navLabel": "Cost comparison",
+      "lastModified": "2026-12-11",
+      "canonical": "/email-marketing-cost-comparison/"
     }
   ],
   "nav": [
@@ -263,6 +274,10 @@
     {
       "label": "Email marketing cost",
       "href": "/how-much-does-email-marketing-cost/"
+    },
+    {
+      "label": "Cost comparison",
+      "href": "/email-marketing-cost-comparison/"
     }
   ],
   "navGroups": [],

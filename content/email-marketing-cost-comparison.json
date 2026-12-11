@@ -1,0 +1,117 @@
+{
+  "title": "Email Marketing Cost Comparison (Verified Prices)",
+  "description": "Compare email marketing costs side by side at your exact list size, with date-stamped verified prices, real first-year totals and the billing traps sticker pages hide.",
+  "h1": "Email Marketing Cost Comparison at Your List Size",
+  "heroText": "You are not looking for another sticker-price table — you want to know which platform is cheapest for YOUR contact count and send volume, and whether the bill hides extras. The honest answer is that the ranking changes with your numbers: a platform that wins at 1,000 contacts can lose at 15,000. This page compares Mailchimp, Brevo and Klaviyo the only way that holds up — each price a dated capture of the vendor's own page, each total computed for real list sizes, and every trap the sticker price hides stated out loud.",
+  "ctas": [
+    {
+      "label": "Compare my three platforms now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Mailchimp only, priced",
+      "href": "/platforms/mailchimp-pricing-calculator/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "cheapest-at-your-list-size",
+      "title": "The cheapest platform is a question about your numbers, not a list",
+      "body": "There is no single cheapest email marketing platform — there is only the cheapest one at your contact count and send volume. The ranking flips as lists grow, because Mailchimp and Klaviyo price by contact tier while Brevo prices by monthly send volume, so the two billing models punish different habits. That is why this comparison covers exactly three platforms — Mailchimp, Brevo and Klaviyo — and no others: those are the ones this site's calculator genuinely supports, each priced from its own dated vendor-page capture. If a platform appears here, its figures are verified; if it does not, it is not quoted, at any list size.",
+      "items": [
+        {
+          "title": "Mailchimp",
+          "body": "Contact-tiered plans from an entry band of $9–$25 per month as captured on 11 December 2026, scaling up the published range to a top self-serve tier of $499 per month. Cheap when your list is small and stable."
+        },
+        {
+          "title": "Brevo",
+          "body": "Prices primarily by monthly send volume rather than contact count, with paid entry plans in the same $9–$25/month band as captured on 11 December 2026. Cheap when your list is large but you send infrequently."
+        },
+        {
+          "title": "Klaviyo",
+          "body": "Contact-tiered plans aimed at shops, with regular rates that scale with list size up the published range as captured on 11 December 2026. Cheap only when its per-contact math beats the others at your exact count — which the calculator checks."
+        }
+      ]
+    },
+    {
+      "id": "month-one-vs-first-year",
+      "title": "Month one rarely predicts year one",
+      "body": "A comparison of monthly sticker prices answers the wrong question for most owners. The cost you actually live with is the first-year total, and three things pull it away from month one. First, promotional first-month pricing: Klaviyo advertises a $1 first month as a limited-time offer (captured from its own page on 11 December 2026), which disappears from month two onward — budget from the regular rate, never the teaser. Second, billing terms: most platforms discount the monthly rate if you pay a year up front, which saves money only if you pick the right tier before committing. Third, tier breaks: if your list grows past a threshold mid-year, you move up a price step, and a total planned on today's tier understates the year. The practical walk-through: take your expected contact count at renewal, not today's, find each platform's tier for that number, apply the annual rate if you would commit, and add the promotions only where they genuinely repeat. The full-size bands behind each step are on the guide to how much email marketing costs at /how-much-does-email-marketing-cost/."
+    },
+    {
+      "id": "what-makes-one-platform-cheaper",
+      "title": "The levers that decide which platform is cheaper for you",
+      "body": "Five levers move the comparison, and your own numbers set where each one sits.",
+      "items": [
+        {
+          "title": "Contacts vs sends — the billing model itself",
+          "body": "Mailchimp and Klaviyo bill on contact count; Brevo bills on monthly send volume. A big, rarely-messaged list is cheap on Brevo and expensive on the contact-billers; a small, daily-sending list can run the other way. This single lever flips the ranking more often than any discount."
+        },
+        {
+          "title": "Free-tier cutoffs",
+          "body": "Every platform's free plan ends at a very small list — roughly 250 contacts as captured on 11 December 2026. If you are past that, the comparison is between paid plans only, and any ranking that includes free tiers is not ranking you."
+        },
+        {
+          "title": "Tier thresholds",
+          "body": "Contact-based cost steps up at each published threshold rather than rising smoothly, so a few hundred extra subscribers can change the winner. Compare at the count you expect at renewal, not the count you have."
+        },
+        {
+          "title": "Annual discounts",
+          "body": "Paying a year up front lowers the monthly rate, but it locks the tier. An annual commitment on a tier you will outgrow can cost more than twelve monthly payments on the right one."
+        },
+        {
+          "title": "Paid add-ons",
+          "body": "SMS is the usual extra: Brevo bills it separately from email, so a plan that looks cheapest for email can bill again the moment you text. Price the channels you actually use, not just the newsletter."
+        }
+      ]
+    },
+    {
+      "id": "prices-we-verified",
+      "title": "Every price here is verified — and dated",
+      "body": "This comparison covers Mailchimp, Brevo and Klaviyo, and nothing else. Each figure on the page carries its capture date — 11 December 2026 throughout — and a link to that vendor's own pricing page, so you can check the source yourself in one click. The dataset is re-verified monthly under the site's published methodology, which also shows the formula and tier thresholds behind every calculation, so no number here is a black box. No platform appears in this comparison without a verified source, and where a vendor publishes no self-serve price, this site does not invent one."
+    },
+    {
+      "id": "billing-traps",
+      "title": "The billing traps the sticker price hides",
+      "body": "Reviews keep reporting the same four surprises. Each one is stated plainly here, with the vendor it applies to, because none of them appear in a headline price.",
+      "items": [
+        {
+          "title": "Mailchimp pauses instead of billing overages",
+          "body": "Mailchimp does not charge overage fees when you exceed your plan's limits — it pauses your ability to send until you upgrade, as stated on its own pricing page on 11 December 2026. The trap is the missing invoice: your campaigns simply stop."
+        },
+        {
+          "title": "Free-plan contact limits end early",
+          "body": "The free plans on all three platforms end at roughly 250 contacts as captured on 11 December 2026. Lists grow faster than owners expect, so the free plan is usually a trial, not a cost basis — plan from the paid tiers."
+        },
+        {
+          "title": "Klaviyo's promotional first month expires",
+          "body": "Klaviyo's $1 first month is a limited-time promotion, not a plan rate, as captured on 11 December 2026. It expires, and the bill from month two is the regular tier rate — which is the number every first-year comparison should use."
+        },
+        {
+          "title": "Overage behavior differs by vendor",
+          "body": "Grow past your tier mid-cycle and the platform either bills the excess or stops you — Mailchimp pauses, while contact-billed tiers step your price up. Whichever applies, price your growth rate into the comparison before you commit, especially if choosing annual billing."
+        }
+      ]
+    },
+    {
+      "id": "run-your-own-numbers",
+      "title": "Run your own comparison in the calculator",
+      "body": "The comparison above explains why the ranking moves; the calculator tells you where it lands for you. Enter your contact count and monthly sends, and it ranks Mailchimp, Brevo and Klaviyo by real cost, with a monthly and an annual figure per platform and a date stamp on every number, all computed in your browser. There is no paywall on this page and no upgrade to buy to see the answer — enter two numbers, read three platforms. If Mailchimp is your only candidate, the single-platform calculator at /platforms/mailchimp-pricing-calculator/ prices just that one."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How is this email marketing cost comparison different from the big \"21 best platforms\" rankings?",
+      "answer": "Those pages compare 21–59 platforms using borrowed or undated figures, which is exactly why their prices go stale. This comparison honestly covers fewer platforms — three — but every figure is verified against the vendor's own page, date-stamped and re-checked monthly. Less coverage, more trustworthy numbers, and a calculator that prices your actual list instead of a generic one."
+    },
+    {
+      "question": "Why doesn't this comparison include ConvertKit, Constant Contact, ActiveCampaign or other platforms I've heard of?",
+      "answer": "Because their pricing is not verified in this site's dataset, and a comparison is only as good as its sources. The site compares only platforms it can price from the vendor's own published page with a capture date — Mailchimp, Brevo and Klaviyo. If verification for another platform is added, it will appear here; until then, quoting it would be guessing."
+    },
+    {
+      "question": "Which platform should I actually pick?",
+      "answer": "The one that is cheapest and safest at your contact count, send volume and expected growth — which no static table can tell you. Enter your numbers in the calculator at / for a ranked, dated cost per platform, and read the billing-traps section above before committing to annual billing on any of them."
+    }
+  ]
+}
