@@ -1,171 +1,159 @@
-// /updates/ — the dated price-change ledger. The observed table is the
-// evidence (every row dated and linked to the vendor page it came from);
-// the levers, the four moves and the why read around it, and the page ends
-// with one action into the calculator.
-import type { ReactNode } from "react";
+// The price-change log: every dated capture and correction, typeset as the
+// dated receipt cards the calculator prints. Content lives in
+// content/updates.json; this page only renders it in the dated-receipt
+// identity (a date stamp, a kind stamp, one vendor per entry, sources cited).
 
-import { Points, Section } from "@/components/Layout";
-import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { renderInline } from "@/lib/markdown-lite";
-import { uiStringsFor } from "@/lib/ui-strings";
-import type { PageContent, PageImage, PageSection, PageTable } from "@/lib/content";
-import type { SiteConfig } from "@/lib/site-config";
+import updatesRaw from "../../content/updates.json";
+import { CAPTURED_AT, CAPTURE_TABLE, rateCaptures } from "../../lib/rates";
+import { siteConfig as config } from "../../lib/site-config";
+import { SiteHeader, SiteFooter } from "../site/SiteChrome.tsx";
+import { CaptureTable, type CaptureDataset } from "../site/CaptureTable";
+import { uiStringsFor } from "../../lib/ui-strings";
+import { splitSentences } from "../site/richText";
 
-type UpdatesPageProps = {
-  content: PageContent;
-  config: SiteConfig;
-  route?: unknown;
+const captureDataset: CaptureDataset = {
+  columns: ["Platform", "Captured step", "Monthly", "Yearly"],
+  rows: CAPTURE_TABLE.map((row) => [row.vendor, row.item, row.monthly, row.yearly]),
+  lastCheckedAt: CAPTURED_AT,
 };
 
-const paras = (text: string | undefined | null): ReactNode[] =>
-  (text ?? "")
-    .split(/\n{2,}/)
-    .filter(Boolean)
-    .map((para, index) => <p key={index}>{renderInline(para)}</p>);
+const captureSources = rateCaptures.map((capture) => ({
+  label: `${capture.vendor} pricing`,
+  href: capture.sourceUrl,
+}));
 
-const pointItems = (
-  entries: Array<{ title?: string; body?: string }> | undefined,
-): Parameters<typeof Points>[0]["items"] =>
-  (entries ?? []).map((entry, index) => ({
-    title: entry.title,
-    text: renderInline(entry.body ?? ""),
-    key: `${index}`,
-  }));
+type UpdatesSource = { label: string; url: string };
+type UpdatesEntry = {
+  date: string;
+  kind: string;
+  vendor: string;
+  heading: string;
+  body: string;
+  sources?: UpdatesSource[];
+};
+type UpdatesContent = {
+  h1: string;
+  lede?: string;
+  intro?: string[];
+  kindLabels?: Record<string, string>;
+  entries?: UpdatesEntry[];
+  howWeTrack?: { heading: string; body: string };
+  trackMedia?: { src: string; alt: string; caption: string };
+};
 
-const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const content = updatesRaw as unknown as UpdatesContent;
 
-function ObservedTable({ table }: { table: PageTable }) {
-  const lastColumn = table.columns.length - 1;
-  return (
-    <figure className="ledger">
-      <figcaption className="ledger__caption">
-        {table.lastCheckedAt ? (
-          <time dateTime={table.lastCheckedAt}>{table.caption}</time>
-        ) : (
-          table.caption
-        )}
-      </figcaption>
-      <div className="table-scroll">
-        <table className="data-table">
-          <thead>
-            <tr>
-              {table.columns.map((column, index) => (
-                <th key={column} scope="col" className={index === lastColumn ? "num" : undefined}>
-                  {column}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {table.rows.map((row) => (
-              <tr key={row.recordKey ?? row.cells[0]}>
-                <th scope="row">
-                  {row.sourceUrl ? (
-                    <a href={row.sourceUrl} target="_blank" rel="nofollow sponsored noopener">
-                      {row.cells[0]}
-                    </a>
-                  ) : (
-                    row.cells[0]
-                  )}
-                </th>
-                {row.cells.slice(1).map((cell, index) => (
-                  <td key={index} className={index === row.cells.length - 2 ? "num" : undefined}>
-                    {ISO_DATE.test(cell) ? <time dateTime={cell}>{cell}</time> : cell}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </figure>
-  );
+function humanDate(iso: string): string {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 }
 
-function CaptionedFigure({ image }: { image: PageImage }) {
-  return (
-    <figure className="figure">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={image.src} alt={image.alt} loading="lazy" />
-      <figcaption>
-        {image.credit ? (
-          image.sourceUrl ? (
-            <a href={image.sourceUrl} target="_blank" rel="noopener">
-              {image.credit}
-            </a>
-          ) : (
-            image.credit
-          )
-        ) : null}
-      </figcaption>
-    </figure>
-  );
-}
-
-export default function UpdatesPage({ content, config }: UpdatesPageProps) {
+export default function UpdatesPage() {
+  const entries = content.entries ?? [];
   const t = uiStringsFor(config.language);
-  const sections = content.sections ?? [];
   return (
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <header className="doc-hero">
-          <h1>{content.h1}</h1>
-          <p className="doc-hero-lead">{renderInline(content.heroText ?? "")}</p>
-        </header>
-        {sections.map((section) => {
-          switch (section.id) {
-            case "observed":
-              return (
-                <Section id={section.id} title={section.title} key={section.id}>
-                  {paras(section.body)}
-                  {section.table ? <ObservedTable table={section.table} /> : null}
-                </Section>
-              );
-            case "what-drives":
-              return (
-                <Section id={section.id} title={section.title} key={section.id}>
-                  <div className="split-row">
-                    <div>
-                      {paras(section.body)}
-                      <Points items={pointItems(section.items)} />
-                    </div>
-                    {section.image ? <CaptionedFigure image={section.image} /> : null}
-                  </div>
-                </Section>
-              );
-            case "how-to-react":
-              return (
-                <Section id={section.id} title={section.title} key={section.id}>
-                  {paras(section.body)}
-                  <Points items={pointItems(section.steps)} ordered />
-                </Section>
-              );
-            default:
-              return (
-                <Section id={section.id} title={section.title} key={section.id}>
-                  {paras(section.body)}
-                </Section>
-              );
-          }
-        })}
-        <Section id="faq" title={t.faqTitle}>
-          <div className="faq">
-            {(content.faq ?? []).map((entry) => (
-              <div className="faq-item" key={entry.question}>
-                <h3>{entry.question}</h3>
-                {paras(entry.answer)}
-              </div>
+        <div className="container updates-shell">
+          <header className="pricing-hero">
+            <h1>{content.h1}</h1>
+            {content.lede ? <p className="lead updates-measure">{content.lede}</p> : null}
+            {(content.intro ?? []).map((paragraph) => (
+              <p className="muted updates-measure" key={paragraph.slice(0, 24)}>
+                {paragraph}
+              </p>
             ))}
-          </div>
-        </Section>
-        <div className="page-close closing-action">
-          <a className="ss-primary lg" href="/#calculator">
-            {t.priceButton}
-          </a>
+          </header>
+          <section className="section section--tight">
+            <h2 className="panel-title">The dated captures behind every receipt</h2>
+            <CaptureTable dataset={captureDataset} strings={t} sources={captureSources} />
+          </section>
+          <ol className="updates-log">
+            {entries.map((entry) => (
+              <li
+                key={`${entry.date}-${entry.vendor}-${entry.heading.slice(0, 16)}`}
+                className="updates-entry"
+              >
+                <div className="updates-entry__head">
+                  <span className="updates-entry__date">{humanDate(entry.date)}</span>
+                  <span className="stamp">{(content.kindLabels ?? {})[entry.kind] ?? entry.kind}</span>
+                  <span className="updates-entry__vendor">{entry.vendor}</span>
+                </div>
+                <h2 className="updates-entry__heading">{entry.heading}</h2>
+                {splitSentences(entry.body).map((paragraph, index) => (
+                  <p className="updates-measure" key={index}>
+                    {renderCopy(paragraph)}
+                  </p>
+                ))}
+                {entry.sources?.length ? (
+                  <p className="updates-entry__sources">
+                    {entry.sources.map((source, index) => (
+                      <span key={source.url}>
+                        {index > 0 ? " · " : ""}
+                        <a href={source.url} rel="noopener">
+                          {source.label}
+                        </a>
+                      </span>
+                    ))}
+                  </p>
+                ) : null}
+              </li>
+            ))}
+          </ol>
+          {content.howWeTrack?.body ? (
+            <section className="updates-how prose-split">
+              <div>
+                <h2 className="panel-title">{content.howWeTrack.heading}</h2>
+                <p className="updates-measure">{content.howWeTrack.body}</p>
+                <p className="updates-measure muted">
+                  The calculator prints these figures on every receipt:{" "}
+                  <a href="/">open the cost calculator</a>. Mailchimp only? The{" "}
+                  <a href="/platforms/mailchimp-pricing-calculator/">
+                    Mailchimp pricing calculator
+                  </a>{" "}
+                  runs the same dated figures preset to that one platform.
+                </p>
+              </div>
+              {content.trackMedia ? (
+                <figure className="figure media-figure">
+                  <img
+                    src={`${content.trackMedia.src}.w1440.webp`}
+                    srcSet={`${content.trackMedia.src}.w480.webp 480w, ${content.trackMedia.src}.w960.webp 960w, ${content.trackMedia.src}.w1440.webp 1440w`}
+                    sizes="(min-width: 900px) 420px, 92vw"
+                    alt={content.trackMedia.alt}
+                    loading="lazy"
+                  />
+                  <figcaption>{content.trackMedia.caption}</figcaption>
+                </figure>
+              ) : null}
+            </section>
+          ) : null}
         </div>
       </main>
       <SiteFooter config={config} />
     </>
   );
+}
+
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
 }

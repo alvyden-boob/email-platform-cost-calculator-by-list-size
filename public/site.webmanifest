@@ -1,11 +1,11 @@
 {
   "name": "Email Marketing Cost Calculator",
   "short_name": "Email Marketing Cost Cal",
-  "description": "Enter your contact count and monthly email volume. See what Mailchimp, Brevo and Klaviyo really cost per month, from each vendor's own dated pricing page.",
+  "description": "Enter your contacts and monthly sends to see what Mailchimp, Brevo and Klaviyo really cost you, computed from each vendor's own dated pricing page.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#0e181b",
-  "theme_color": "#0e181b",
+  "background_color": "#0e2229",
+  "theme_color": "#0e2229",
   "icons": [
     {
       "src": "/favicon.svg",

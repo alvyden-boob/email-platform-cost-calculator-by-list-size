@@ -1,172 +1,195 @@
-// The home page: the dated-receipt calculator first, then the approved
-// sections in the copy's own order, the FAQ just before the closing, and the
-// closing's one action back to the tool. Composed from the layout kit
-// (HeroTool / Section / Points / Closing); the look is the site's own system
-// (recipe tokens + globals.css), and every word comes from the content prop.
-import { Fragment, type ReactNode } from "react";
-import { Closing, HeroTool, Points, Section } from "@/components/Layout";
-import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import CostCalculator from "@/components/CostCalculator";
-import { renderInline } from "@/lib/markdown-lite";
-import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
-import type { PageContent, PageSection } from "@/lib/content";
-import type { SiteConfig } from "@/lib/site-config";
+// The home page: the dated receipt calculator first, then the four questions
+// a stranger asks in order (how it works, where the numbers come from, free
+// vs paid, the fees disclaimer), the FAQ, and one action back to the tool.
 
-type HomePageProps = {
-  content: PageContent;
-  config: SiteConfig;
-  route?: unknown;
+import homeContent from "../../content/home.json";
+import Link from "next/link";
+import { siteConfig as config } from "../../lib/site-config";
+import { uiStringsFor } from "../../lib/ui-strings";
+import { CAPTURED_AT } from "../../lib/rates";
+import { SiteHeader, SiteFooter } from "../site/SiteChrome";
+import { CostCalculator } from "../site/CostCalculator";
+import { renderRich, splitSentences } from "../site/richText";
+
+const t = uiStringsFor(config.language);
+
+type HomeSection = {
+  id: string;
+  title?: string;
+  body?: string;
+  items?: { title?: string; body?: string }[];
+  figure?: { src: string; alt: string; caption: string };
+};
+type FaqItem = { question: string; answer: string };
+type HomeCta = { label: string; href: string; primary?: boolean };
+type HomeContent = {
+  h1: string;
+  description?: string;
+  heroText?: string;
+  ctas?: HomeCta[];
+  sections?: HomeSection[];
+  faq?: FaqItem[];
+  schema?: Record<string, unknown>;
 };
 
-const paras = (text: string | undefined | null): ReactNode[] =>
-  (text ?? "")
-    .split(/\n{2,}/)
-    .map((para, index) => <p key={index}>{renderInline(para)}</p>);
+const content = homeContent as unknown as HomeContent;
+const sectionById = (id: string): HomeSection | undefined =>
+  (content.sections ?? []).find((section) => section.id === id);
 
-const pointItems = (
-  entries: Array<{ title?: string; body?: string }> | undefined,
-): Parameters<typeof Points>[0]["items"] =>
-  (entries ?? []).map((entry, index) => ({
-    title: entry.title,
-    text: renderInline(entry.body ?? ""),
-    key: `${index}`,
-  }));
+const howItWorks = sectionById("how-it-works");
+const whereNumbers = sectionById("where-numbers-come-from");
+const freeVsPaid = sectionById("free-vs-paid");
+const feesNote = sectionById("fees-note");
+const ctas = content.ctas ?? [];
+const primaryCta = ctas.find((cta) => cta.primary);
+const quietCtas = ctas.filter((cta) => !cta.primary);
 
-function renderSection(section: PageSection): ReactNode {
-  switch (section.id) {
-    case "calculator":
-      // The tool's own explanation paragraph; the tool above answers the
-      // frozen CTA, so no second primary button is rendered for it.
-      return (
-        <Section id="run-the-calculation" title={section.title} key={section.id}>
-          {paras(section.body)}
-        </Section>
-      );
-    case "how-it-works":
-      return (
-        <Section id={section.id} title={section.title} key={section.id}>
-          {paras(section.body)}
-          <Points items={pointItems(section.steps)} ordered />
-        </Section>
-      );
-    case "platform-costs": {
-      const table = section.table;
-      return (
-        <Section id={section.id} title={section.title} key={section.id}>
-          {paras(section.body)}
-          {table ? (
-            <figure className="ledger">
-              <figcaption className="ledger__caption">
-                {table.lastCheckedAt ? (
-                  <time dateTime={table.lastCheckedAt}>{table.caption}</time>
-                ) : (
-                  table.caption
-                )}
-              </figcaption>
-              <div className="table-scroll">
-                <table className="data-table">
-                  <thead>
-                    <tr>
-                      {table.columns.map((column, index) => (
-                        <th key={column} scope="col" className={index === 2 ? "num" : undefined}>
-                          {column}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {table.rows.map((row) => (
-                      <tr key={row.recordKey ?? row.cells[0]}>
-                        <th scope="row">
-                          {row.sourceUrl ? (
-                            <a href={row.sourceUrl} target="_blank" rel="nofollow sponsored noopener">
-                              {row.cells[0]}
-                            </a>
-                          ) : (
-                            row.cells[0]
-                          )}
-                        </th>
-                        {row.cells.slice(1).map((cell, index) => (
-                          <td key={index} className={index === 1 ? "num" : undefined}>
-                            {cell}
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </figure>
-          ) : null}
-        </Section>
-      );
-    }
-    case "plans":
-      return (
-        <Section id={section.id} title={section.title} band key={section.id}>
-          {paras(section.body)}
-        </Section>
-      );
-    case "closing":
-      return null;
-    default:
-      return (
-        <Section id={section.id} title={section.title} key={section.id}>
-          {paras(section.body)}
-          {(() => {
-            const items = pointItems(section.items);
-            return items.length ? <Points items={items} /> : null;
-          })()}
-        </Section>
-      );
-  }
-}
+// The approved lede is longer than one first screen should carry, so its first
+// sentence stays as the lede above the tool and the rest continues under it -
+// every word of the copy is still rendered, in order.
+const heroText = content.heroText ?? "";
+const heroLedeEnd = heroText.indexOf(". ");
+const heroLede = heroLedeEnd === -1 ? heroText : heroText.slice(0, heroLedeEnd + 1);
+const heroRest = heroLedeEnd === -1 ? "" : heroText.slice(heroLedeEnd + 2);
 
-function renderClosing(section: PageSection, t: UiStrings): ReactNode {
-  return (
-    <Closing
-      id="closing"
-      title={section.title}
-      line={section.body}
-      action={
-        <a className="ss-primary on-dark lg" href="#calculator">
-          {t.priceButton}
-        </a>
-      }
-    />
-  );
-}
-
-export default function HomePage({ content, config }: HomePageProps) {
-  const t = uiStringsFor(config.language);
-  const lead = (content.heroText ?? "").split(/(?<=[.!?])\s/)[0];
-  const sections = content.sections ?? [];
+export default function HomePage() {
   return (
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <HeroTool id="calculator" title={content.h1} lead={lead}>
-          <CostCalculator strings={t} brandName={config.brandName} />
-        </HeroTool>
-        {sections.map((section) =>
-          section.id === "closing" ? (
-            <Fragment key="closing-with-faq">
-              <Section id="faq" title={t.faqTitle}>
-                <div className="faq">
-                  {(content.faq ?? []).map((entry) => (
-                    <div className="faq-item" key={entry.question}>
-                      <h3>{entry.question}</h3>
-                      {paras(entry.answer)}
-                    </div>
-                  ))}
-                </div>
-              </Section>
-              {renderClosing(section, t)}
-            </Fragment>
-          ) : (
-            renderSection(section)
-          ),
-        )}
+        <div className="container">
+          <div className="home-top">
+            <h1 className="home-title">{content.h1}</h1>
+            <p className="lead home-lede">{renderRich(heroLede)}</p>
+            <p className="muted home-updated">
+              Last updated <time dateTime={CAPTURED_AT}>3 December 2026</time> — rates re-checked monthly against each vendor's pricing page. Every price move is dated in the{" "}
+              <Link href="/updates/">price-change log</Link>.
+            </p>
+            <section className="home-tool" id="calculator">
+              <CostCalculator strings={t} language={config.language} />
+            </section>
+            {heroRest ? <p className="muted home-hero-rest">{renderRich(heroRest)}</p> : null}
+          </div>
+
+          {howItWorks && whereNumbers ? (
+            <section className="section section--flush-top">
+              <div className="home-duo">
+                <section id="how-it-works">
+                  <h2 className="panel-title">{howItWorks.title}</h2>
+                  {howItWorks.body ? <p className="muted">{renderRich(howItWorks.body)}</p> : null}
+                  <ol className="steps">
+                    {(howItWorks.items ?? []).map((item, index) => (
+                      <li key={item.title}>
+                        <span className="step-num" aria-hidden="true">
+                          {index + 1}
+                        </span>
+                        <div>
+                          <h3>{item.title}</h3>
+                          <p className="muted">{renderRich(item.body ?? "")}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+                <section id="where-numbers-come-from">
+                  <h2 className="panel-title">{whereNumbers.title}</h2>
+                  {whereNumbers.body ? <p>{renderRich(whereNumbers.body)}</p> : null}
+                  <div className="vendor-items">
+                    {(whereNumbers.items ?? []).map((item) => (
+                      <p key={item.title}>
+                        <span className="vendor-name">{item.title}</span>{" "}
+                        {renderRich(item.body ?? "")}
+                      </p>
+                    ))}
+                  </div>
+                  <figure className="figure media-figure">
+                    <img
+                      className="duotone"
+                      src="/images/derived/owner-at-desk.w1440.webp"
+                      srcSet="/images/derived/owner-at-desk.w480.webp 480w, /images/derived/owner-at-desk.w1440.webp 1440w"
+                      sizes="(min-width: 981px) 560px, 92vw"
+                      alt={t.mediaAlt}
+                      loading="lazy"
+                    />
+                    <figcaption>{t.mediaCaption}</figcaption>
+                  </figure>
+                </section>
+              </div>
+            </section>
+          ) : null}
+
+          {freeVsPaid ? (
+            <section className="section section--band">
+              <div className="grid grid--8-4">
+                <section id="free-vs-paid">
+                  <h2 className="panel-title">{freeVsPaid.title}</h2>
+                  {freeVsPaid.body ? <p className="muted">{renderRich(freeVsPaid.body)}</p> : null}
+                  <div className="grid grid--2 free-paid-cards">
+                    {(freeVsPaid.items ?? []).map((item) => (
+                      <div className="card" key={item.title}>
+                        <h3>{item.title}</h3>
+                        <p>{renderRich(item.body ?? "")}</p>
+                      </div>
+                    ))}
+                  </div>
+                  {freeVsPaid.figure ? (
+                    <figure className="figure media-figure">
+                      <img src={freeVsPaid.figure.src} alt={freeVsPaid.figure.alt} loading="lazy" />
+                      <figcaption>{freeVsPaid.figure.caption}</figcaption>
+                    </figure>
+                  ) : null}
+                </section>
+                {feesNote ? (
+                  <section id="fees-note" className="notice notice--warn fees-note">
+                    <h2 className="panel-title">{feesNote.title}</h2>
+                    {splitSentences(feesNote.body ?? "").map((sentence, index) => (
+                      <p key={index}>{renderRich(sentence)}</p>
+                    ))}
+                  </section>
+                ) : null}
+              </div>
+            </section>
+          ) : null}
+
+          {content.faq && content.faq.length > 0 ? (
+            <section className="section">
+              <h2>{t.faqTitle}</h2>
+              <div className="faq">
+                {content.faq.map((item) => (
+                  <details key={item.question}>
+                    <summary>{item.question}</summary>
+                    <p>{renderRich(item.answer)}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          ) : null}
+
+          <section className="section section--tight">
+            <h2 className="panel-title">{t.closingTitle}</h2>
+            <div className="closing">
+              {primaryCta ? (
+                <a className="btn btn--primary btn--big" href="#calculator">
+                  {primaryCta.label}
+                </a>
+              ) : null}
+              <ul className="closing-links">
+                {quietCtas.map((cta) => (
+                  <li key={cta.href}>
+                    <Link className="quiet-link" href={cta.href}>
+                      {cta.label}
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link className="quiet-link" href="/platforms/mailchimp-pricing-calculator/">
+                    Mailchimp pricing calculator
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          </section>
+        </div>
       </main>
       <SiteFooter config={config} />
     </>
