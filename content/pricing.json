@@ -2,7 +2,7 @@
   "title": "Pricing – Email Marketing Cost Calculator",
   "description": "Nothing on this site costs money: the calculator, the 12-month projection, the exports and saved comparisons are all free. How the site is funded by affiliate commissions instead.",
   "h1": "Pricing and funding",
-  "heroText": "There is nothing to buy on this site. The calculator, the projection, the exports and the saved comparisons are free and unlimited — no account, no quota, no upgrade — and the site pays its way with affiliate commissions that never change your price or the numbers.",
+  "heroText": "There is nothing to buy on this site. The calculator, the projection, the exports and the saved comparisons are free to use as often as you like — no account, no quota, no upgrade — and the site pays its way with affiliate commissions that never change your price or the numbers.",
   "ctas": [
     {
       "label": "Price my list now",
@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "What is free",
-      "body": "Every feature, at every list size, with nothing held back for a paid tier:",
+      "body": "Every feature, with nothing held back for a paid tier:",
       "items": [
         {
           "title": "The calculator",
@@ -95,7 +95,7 @@
   "faq": [
     {
       "question": "Is there a paid plan?",
-      "answer": "No. There is no paid plan and no upgrade on this site. Nothing here asks for a payment method. Every feature the calculator has is free and unlimited."
+      "answer": "No. There is no paid plan and no upgrade on this site. Nothing here asks for a payment method. Every feature the calculator has is free, with no usage quota."
     },
     {
       "question": "How does the site make money?",

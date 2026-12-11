@@ -32,7 +32,7 @@ _(none yet)_
 - 2026-12-02 · Direction is "dated receipt ledger": deep petrol ground #0e2229, warm-paper receipt card #f4f1e8, amber accent #f5b31c, Bricolage Grotesque + Public Sans; signature is the dated receipt line-item with the "checked 2 Dec  — why: Owner verdict: only publish numbers computed from dated, cited captures of each vendor's pricing page; the look and the tool's answer format both express that. (from run_95a5b610-72d-design)
 
 ## Open issues
-_(none yet)_
+- 2026-12-11 · QA keeps finding: route-2:no unlimited claims — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_25e23c1d-438-infra-qa)
 
 ## Lessons
 - 2026-12-11 · A reprice decision does not guarantee pricing.md is rewritten on disk: after the 2026-12-11 reprice, .shipsite/plan/pricing.md:88 still read monetization/1.3 paid_product. Before the next build, grep pricing.md for contr — why: m14spj claimed the contract was redone on 2026-12-12 but the file contradicted it; run_dc2290b6-7d7 failed on exactly those floors. Verify before spending an engineer round. (from run_dc2290b6-7d7)
