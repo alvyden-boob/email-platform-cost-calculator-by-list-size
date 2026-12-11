@@ -8,6 +8,7 @@ import HomePage from "./HomePage.tsx";
 import ContactPage from "./ContactPage.tsx";
 import PricingPage from "./PricingPage.tsx";
 import PrivacyPage from "./PrivacyPage.tsx";
+import CookiesPage from "./CookiesPage.tsx";
 import RefundPolicyPage from "./RefundPolicyPage.tsx";
 import TermsPage from "./TermsPage.tsx";
 import UpdatesPage from "./UpdatesPage.tsx";
@@ -29,6 +30,11 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/refund-policy/": RefundPolicyPage,
+  // /refund/ is the required legal alias of /refund-policy/ (free-first site:
+  // one document, same content, canonical stays /refund-policy/); /cookies/ is
+  // the cookie policy /privacy/ promises. Both render the same LegalDoc.
+  "/refund/": RefundPolicyPage,
+  "/cookies/": CookiesPage,
   "/terms/": TermsPage,
   "/updates/": UpdatesPage,
   "/platforms/mailchimp-pricing-calculator/": MailchimpPricingCalculatorPage,
