@@ -1,63 +1,78 @@
-import contactContent from "../../content/contact.json";
-import { siteConfig as config } from "../../lib/site-config";
-import { uiStringsFor } from "../../lib/ui-strings";
-import { SiteHeader, SiteFooter } from "../site/SiteChrome";
-import { ContactForm } from "../site/ContactForm";
-import { renderRich } from "../site/richText";
+// /contact/ — the working message form where the eye lands, with what to
+// write beside it and what the site cannot help with as the aside. The
+// form posts to the site's own Worker and the status line says whether the
+// message was stored.
+import type { ReactNode } from "react";
 
-const t = uiStringsFor(config.language ?? "en");
+import { Points, Section } from "@/components/Layout";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import ContactForm from "./ContactForm";
+import { renderInline } from "@/lib/markdown-lite";
+import { uiStringsFor } from "@/lib/ui-strings";
+import type { PageContent, PageSection } from "@/lib/content";
+import type { SiteConfig } from "@/lib/site-config";
 
-type ContactSection = {
-  id: string;
-  title?: string;
-  body?: string;
-  items?: { title?: string; body?: string }[];
+type ContactPageProps = {
+  content: PageContent;
+  config: SiteConfig;
+  route?: unknown;
 };
-type ContactContent = {
-  h1: string;
-  description?: string;
-  heroText?: string;
-  ctas?: { label: string; href: string; primary?: boolean }[];
-  sections: ContactSection[];
-  schema?: unknown;
-};
-const content = contactContent as unknown as ContactContent;
 
-// The message form is the page's subject: it sits in the first screen beside
-// the list of message kinds, and the aside carries the sections in the
-// approved order.
-export default function ContactPage() {
+const paras = (text: string | undefined | null): ReactNode[] =>
+  (text ?? "")
+    .split(/\n{2,}/)
+    .filter(Boolean)
+    .map((para, index) => <p key={index}>{renderInline(para)}</p>);
+
+const pointItems = (
+  entries: Array<{ title?: string; body?: string }> | undefined,
+): Parameters<typeof Points>[0]["items"] =>
+  (entries ?? []).map((entry, index) => ({
+    title: entry.title,
+    text: renderInline(entry.body ?? ""),
+    key: `${index}`,
+  }));
+
+export default function ContactPage({ content, config }: ContactPageProps) {
+  const t = uiStringsFor(config.language);
+  const sections = content.sections ?? [];
+  const whatToWrite = sections.find((section) => section.id === "what-to-write");
+  const cannotHelp = sections.find((section) => section.id === "what-we-cannot-help");
+  const ctas = content.ctas ?? [];
   return (
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <div className="container">
-          <header className="contact-hero">
-            <h1>{content.h1}</h1>
-            {content.heroText ? <p className="lead">{renderRich(content.heroText)}</p> : null}
-          </header>
-          <div className="contact-grid">
-            <ContactForm strings={t} />
-            <div className="contact-aside">
-              {content.sections.map((section) => (
-                <section key={section.id} id={section.id} className="contact-block">
-                  {section.title ? <h2>{section.title}</h2> : null}
-                  {section.body ? <p>{renderRich(section.body)}</p> : null}
-                  {section.items ? (
-                    <ul className="contact-kinds">
-                      {section.items.map((item, i) => (
-                        <li key={i}>
-                          <p className="contact-kind__title">{item.title}</p>
-                          <p>{renderRich(item.body ?? "")}</p>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </section>
+        <header className="doc-hero">
+          <h1>{content.h1}</h1>
+          <p className="doc-hero-lead">{renderInline(content.heroText ?? "")}</p>
+          {ctas.length > 0 ? (
+            <div className="closing-action doc-hero-ctas">
+              {ctas.map((cta) => (
+                <a key={cta.label} className="ss-primary" href={cta.href}>
+                  {cta.label}
+                </a>
               ))}
             </div>
+          ) : null}
+        </header>
+        <Section id="write" title={t.contactFormTitle}>
+          <div className="split-row">
+            <ContactForm strings={t} />
+            {cannotHelp ? (
+              <aside id={cannotHelp.id}>
+                <h3 className="aside-heading">{cannotHelp.title}</h3>
+                {paras(cannotHelp.body)}
+              </aside>
+            ) : null}
           </div>
-        </div>
+        </Section>
+        {whatToWrite ? (
+          <Section id={whatToWrite.id} title={whatToWrite.title}>
+            {paras(whatToWrite.body)}
+            <Points items={pointItems(whatToWrite.items)} />
+          </Section>
+        ) : null}
       </main>
       <SiteFooter config={config} />
     </>

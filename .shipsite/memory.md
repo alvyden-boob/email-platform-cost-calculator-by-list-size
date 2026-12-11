@@ -8,6 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
+- 2026-12-11 · Owner decision 2026-12-09 批准、2026-12-11 重申（永久）：全免费工具站，订阅付费体系（Planner $9/Pro $19、年付、$1 首月、保存/导出额度、价格提醒付费档）全部退役；收款开关永不打开，登录与支付凭证只在基础设施层休眠，前台零入口。转化锚点 = 算完账 + 点供应商链接（省钱迁移高亮 + 官网免费试用按钮联盟位 + 免费版适配提示），无 paid card/checkout/倒计时催单 — owner's words: "本站转型为全免费工具站，订阅付费体系整体退役，永久不做收款。收款开关（登录+收款）永不打开；已接的 Google 登录与支付凭证只留在基础设施层休眠，前台零入口。凡 payment_enablement / waffo_publish / payment_keys / test_purchase 之类的设置项对本站一律标「不需要」，收款 Bot 来领活时应看到空清单。转化检查按「算完账+点供应商链接」模型出单，不生成付费卡类任务。" — why: 站长两度重申的永久决定，覆盖所有定价/收款/转化检查工作；后续施工只按站长代理逐张发的单执行。 (from dijiang:turn_581b7f5acbdc4c82967a)
 - 2026-12-10 · 2026-12-09 起本站改为全免费方向：撤下登录、结账和价格表，计算器全部功能免费；转化（付费转化）相关实验暂停，不再添加付费墙/付费卡，等待站长明确恢复收款后再开 — owner's words: "撤下登录、结账和价格表，计算器全部功能保持免费" — why: 站长明确要求撤销售卖；且站长尚未开通收款（Studio 待确认卡与该方向相反） (from dijiang:turn_3e56cd09e7d84768a49f)
 - 2026-12-10 · Owner reaffirmed 2026-12-10 the 2026-12-09 all-free direction: no sign-in and no payments in the UI, ever; monetization is affiliate commissions only. The earlier Studio action that connected sign-in/payments is reversed — owner's words: "本站 emailmarketingcostcalculator.com 保持全免费，变现只走联盟佣金，不开通登录和收款。已接好的登录/收款通道保留在基础设施层不用即可，不要展示给用户。下一步优先级照旧：五平台联盟佣金位、22 个长尾页、每周一核价。" (from dijiang:turn_f03900e806864ccaadc6)
 
@@ -30,7 +31,7 @@ _(none yet)_
 - 2026-12-02 · Direction is "dated receipt ledger": deep petrol ground #0e2229, warm-paper receipt card #f4f1e8, amber accent #f5b31c, Bricolage Grotesque + Public Sans; signature is the dated receipt line-item with the "checked 2 Dec  — why: Owner verdict: only publish numbers computed from dated, cited captures of each vendor's pricing page; the look and the tool's answer format both express that. (from run_95a5b610-72d-design)
 
 ## Open issues
-- 2026-12-11 · Owner request orq_rr29c0m104 (backlink bot stopped sending ≥10 backlinks/day since 12-08) is not fixable from this site: no backlink bot exists in this site's tree, the owner's GitHub or the owner's Cloudflare — checked  — why: Owner asked 修外链 Bot 恢复每天至少 10 条外链; traced to platform-side growth infrastructure — restoring it needs the platform/owner, not a site repair. (from run_d771592a-bc8)
+_(none yet)_
 
 ## Lessons
 - 2026-12-11 · The plan's Monetization Contract was never actually redone: .shipsite/plan/pricing.md:86 still fixes monetization/1.3 paid_product (Planner/Pro, intro $1) even though memory earlier recorded a 2026-12-12 free reprice — a — why: grep of pricing.md during run for findings generated_build_failed:sandbox_gate / pricing_off_contract; run_0a315164-c2b was blocked the same way; only a planning-side contract re-decision can clear it. (from run_0079f618-810)

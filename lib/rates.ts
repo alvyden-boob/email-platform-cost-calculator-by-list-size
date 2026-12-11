@@ -19,8 +19,8 @@ export const CAPTURED_AT = "2026-12-03";
 export const CAPTURED_ON_LABEL = "3 Dec 2026";
 const CHECKED_STAMP = "checked 3 Dec";
 
-export const CONTACTS_MAX = 2_000_000;
-export const SENDS_MAX = 500_000;
+export const CONTACTS_MAX = 1_000_000;
+export const SENDS_MAX = 5_000_000;
 
 export type QuoteLine = {
   vendor: string;
