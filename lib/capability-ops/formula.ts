@@ -17,7 +17,14 @@ const PRECEDENCE: Record<string, number> = { "+": 1, "-": 1, "*": 2, "/": 2, "%"
 const FUNCTIONS: Record<string, (args: number[]) => number> = {
   min: (args) => Math.min(...args),
   max: (args) => Math.max(...args),
-  round: ([value]) => Math.round(value),
+  // round(x, n) honours the declared precision; round(x) rounds to an integer.
+  round: (args) => {
+    const [value, precision] = args;
+    const digits = args.length > 1 ? Math.trunc(Number(precision)) : 0;
+    if (!Number.isFinite(digits) || digits <= 0) return Math.round(value);
+    const factor = 10 ** digits;
+    return Math.round(value * factor) / factor;
+  },
   floor: ([value]) => Math.floor(value),
   ceil: ([value]) => Math.ceil(value),
   abs: ([value]) => Math.abs(value),
