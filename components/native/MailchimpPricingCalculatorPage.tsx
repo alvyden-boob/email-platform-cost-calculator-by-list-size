@@ -182,6 +182,11 @@ export default function MailchimpPricingCalculatorPage() {
                       {hubCta.label}
                     </Link>
                   </li>
+                  <li>
+                    <Link className="quiet-link" href="/how-much-does-email-marketing-cost/">
+                      How much does email marketing cost? The plain guide
+                    </Link>
+                  </li>
                 </ul>
               ) : null}
             </div>

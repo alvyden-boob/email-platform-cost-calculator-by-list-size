@@ -105,6 +105,19 @@ export default function UpdatesPage() {
               </li>
             ))}
           </ol>
+          <p className="updates-measure muted updates-related">
+            The calculator prints these figures on every receipt:{" "}
+            <a href="/">open the cost calculator</a>. Mailchimp only? The{" "}
+            <a href="/platforms/mailchimp-pricing-calculator/">
+              Mailchimp pricing calculator
+            </a>{" "}
+            runs the same dated figures preset to that one platform. Pricing
+            your first list? The{" "}
+            <a href="/how-much-does-email-marketing-cost/">
+              plain email marketing cost guide
+            </a>{" "}
+            starts from your list size, not from any one vendor.
+          </p>
           {content.howWeTrack?.body ? (
             <section className="updates-how prose-split">
               <div>
@@ -116,7 +129,12 @@ export default function UpdatesPage() {
                   <a href="/platforms/mailchimp-pricing-calculator/">
                     Mailchimp pricing calculator
                   </a>{" "}
-                  runs the same dated figures preset to that one platform.
+                  runs the same dated figures preset to that one platform. Pricing
+                  your first list? The{" "}
+                  <a href="/how-much-does-email-marketing-cost/">
+                    plain email marketing cost guide
+                  </a>{" "}
+                  starts from your list size, not from any one vendor.
                 </p>
               </div>
               {content.trackMedia ? (

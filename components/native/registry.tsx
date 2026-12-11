@@ -13,6 +13,7 @@ import RefundPolicyPage from "./RefundPolicyPage.tsx";
 import TermsPage from "./TermsPage.tsx";
 import UpdatesPage from "./UpdatesPage.tsx";
 import MailchimpPricingCalculatorPage from "./MailchimpPricingCalculatorPage.tsx";
+import EmailCostGuidePage from "./EmailCostGuidePage.tsx";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -38,5 +39,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/terms/": TermsPage,
   "/updates/": UpdatesPage,
   "/platforms/mailchimp-pricing-calculator/": MailchimpPricingCalculatorPage,
+  "/how-much-does-email-marketing-cost/": EmailCostGuidePage,
 };
 
