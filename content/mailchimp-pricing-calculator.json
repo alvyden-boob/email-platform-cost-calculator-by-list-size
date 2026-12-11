@@ -1,0 +1,234 @@
+{
+  "title": "Mailchimp Pricing Calculator – Cost by Contact Count",
+  "description": "Estimate your Mailchimp bill by contact count and monthly email volume, then compare the result with Brevo and Klaviyo at the same list size.",
+  "h1": "Mailchimp pricing calculator",
+  "heroText": "Mailchimp charges by the number of contacts you store, not by the emails you send. This calculator is set up for Mailchimp: enter your contact count and sending volume and you get the plan Mailchimp's own pricing page puts you in, the estimated monthly cost, and what the same list costs on Brevo and Klaviyo.",
+  "ctas": [
+    {
+      "label": "Estimate my Mailchimp cost",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what changed recently",
+      "href": "/updates/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-mailchimp-bills",
+      "title": "How Mailchimp prices a list",
+      "body": "Mailchimp's marketing plans — Free, Essentials, Standard and Premium — each cover a contact range, and the price rises in steps as your contact count grows. [Mailchimp's pricing page](https://mailchimp.com/pricing/) shows the current tiers and a 15% discount for businesses with 10,000+ contacts on their first 12 months of Standard or Premium.",
+      "items": [
+        {
+          "title": "Contacts, not sends",
+          "body": "You pay for the contacts you store. Deleting inactive subscribers can drop you into a cheaper tier without changing how much you send."
+        },
+        {
+          "title": "Sending limits are generous",
+          "body": "Each tier includes far more emails per month than most small lists send, so the contact count is usually what sets the bill, not the monthly email volume."
+        }
+      ],
+      "table": {
+        "caption": "Observed Mailchimp and competitor figures (2026-12-02)",
+        "columns": [
+          "Platform",
+          "Plan",
+          "Figure observed",
+          "Status"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Mailchimp",
+              "Standard, 12-month promo",
+              "$20/mo for 12 months, then standard rate",
+              "working"
+            ],
+            "recordKey": "mailchimp-standard-promo",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://mailchimp.com/pricing/marketing/compare-plans/"
+          },
+          {
+            "cells": [
+              "Mailchimp",
+              "Premium, 12-month promo",
+              "$350/mo for 12 months, then standard rate",
+              "working"
+            ],
+            "recordKey": "mailchimp-premium-promo",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://mailchimp.com/pricing/marketing/compare-plans/"
+          },
+          {
+            "cells": [
+              "Mailchimp",
+              "Discount",
+              "15% off Standard or Premium for 10,000+ contacts, first 12 months",
+              "working"
+            ],
+            "recordKey": "mailchimp-15pct",
+            "evidenceRefs": [
+              "ev_013"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://mailchimp.com/pricing/"
+          },
+          {
+            "cells": [
+              "Mailchimp",
+              "Free plan",
+              "Free tier with limited contacts and sending",
+              "working"
+            ],
+            "recordKey": "mailchimp-free",
+            "evidenceRefs": [
+              "ev_013"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://mailchimp.com/pricing/"
+          },
+          {
+            "cells": [
+              "Brevo",
+              "Starter",
+              "$9 per month or $97 per year",
+              "working"
+            ],
+            "recordKey": "brevo-starter",
+            "evidenceRefs": [
+              "ev_014"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.brevo.com/pricing/"
+          },
+          {
+            "cells": [
+              "Brevo",
+              "Standard",
+              "$18 per month or $194 per year",
+              "working"
+            ],
+            "recordKey": "brevo-standard",
+            "evidenceRefs": [
+              "ev_014"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.brevo.com/pricing/"
+          },
+          {
+            "cells": [
+              "Klaviyo",
+              "Email, 500 profiles",
+              "$20 per month, 5,000 emails per month",
+              "working"
+            ],
+            "recordKey": "klaviyo-email-500",
+            "evidenceRefs": [
+              "ev_016"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.klaviyo.com/pricing"
+          },
+          {
+            "cells": [
+              "Klaviyo",
+              "Free plan",
+              "Up to 250 active profiles and 500 emails per month",
+              "working"
+            ],
+            "recordKey": "klaviyo-free",
+            "evidenceRefs": [
+              "ev_016"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.klaviyo.com/pricing"
+          }
+        ],
+        "lastCheckedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "cost-per-contact",
+      "title": "Cost per contact",
+      "body": "Dividing a plan's price by the contacts it covers gives the cost per contact, the number that makes platforms comparable at your list size. A worked example with published figures: Brevo's Standard plan at $18 per month covering the same 500-profile list Klaviyo's Email plan prices at $20 works out to about $0.04 versus $0.04 per contact per month — near parity, which is exactly why the contact ranges, not the headlines, decide the bill.",
+      "items": [
+        {
+          "title": "Brevo pricing counts emails",
+          "body": "[Brevo prices](https://www.brevo.com/pricing/) by monthly email volume: its Starter plan begins at 5,000 emails per month, so a small list that sends often pays more there than the contact count alone suggests."
+        },
+        {
+          "title": "Klaviyo counts active profiles",
+          "body": "[Klaviyo's pricing](https://www.klaviyo.com/pricing) follows active profiles, and its free plan stops at 250 of them, so a growing store crosses into paid tiers quickly."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example",
+      "body": "A store with 1,200 contacts sending two campaigns a month plus automation: on Mailchimp the contact count places you above the free tier, so the Standard plan applies; the calculator shows the tier, the estimated bill with the current figures above, and the per-contact rate so you can hold it against Brevo's $9 Starter and Klaviyo's $20 Email tier at the same size.",
+      "steps": [
+        {
+          "title": "Enter your contact count",
+          "body": "Use the number your current platform reports, not the subscribers who open."
+        },
+        {
+          "title": "Add your monthly email volume",
+          "body": "Campaigns plus automated sends, per month. On Mailchimp this rarely changes the tier; on Brevo it can."
+        },
+        {
+          "title": "Read the comparison",
+          "body": "You get Mailchimp's estimated cost per contact beside Brevo and Klaviyo at the same list size, with each figure linked to the source it came from."
+        }
+      ]
+    },
+    {
+      "id": "when-prices-change",
+      "title": "These figures go stale",
+      "body": "Platform pricing changes several times a year, and Mailchimp has both list-based tiers and periodic promotional pricing like the ones in the table above. Treat every figure here as the number observed on the dated source page, re-check the platform's own page before you buy, and see the [price-change log](/updates/) for what has moved since.",
+      "image": {
+        "src": "/images/budget-review-meeting.png",
+        "alt": "Two people reviewing a budget document together",
+        "credit": "Tiger Lily via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/two-people-holding-documents-7109240/"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does Mailchimp charge by contacts or by emails sent?",
+      "answer": "By contacts stored. Each plan tier covers a contact range, and your price follows the range you land in. Monthly sending limits exist on every tier but are high enough that a typical small list hits the contact limit first. That is why deleting unengaged subscribers is the fastest way to cut the bill."
+    },
+    {
+      "question": "Is there a Mailchimp free plan?",
+      "answer": "Yes. Mailchimp's Free tier covers a limited number of contacts and monthly sends, and Mailchimp's pricing page also runs 14-day trials of Standard. The free plan is enough to test deliverability with a small list before you commit to a paid tier."
+    },
+    {
+      "question": "How much cheaper is Brevo pricing than Mailchimp?",
+      "answer": "It depends on your sending pattern, not a flat answer. Brevo starts at $9 per month (Starter) and bills by monthly email volume, so it wins when your list is small and your sending is light. A list that sends many campaigns per month can cross Brevo's email limits and end up paying more than a Mailchimp contact tier. Run both in the calculator with your real numbers."
+    },
+    {
+      "question": "Do the prices here include the 15% discount?",
+      "answer": "Where the dated source page shows a promotional rate, the figure says so: the $20 Standard and $350 Premium rates in the table are 12-month promo prices for new annual commitments, with the standard rate applying afterwards. Regular tier prices are shown without any promotion, so the comparison stays honest."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Email Marketing Cost Calculator",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+}

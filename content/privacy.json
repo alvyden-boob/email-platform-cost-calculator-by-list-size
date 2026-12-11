@@ -1,68 +1,33 @@
 {
   "title": "Privacy Policy – Email Marketing Cost Calculator",
-  "description": "What the Email Marketing Cost Calculator stores, who processes it, and how to ask for your data to be deleted.",
-  "h1": "Privacy Policy",
-  "heroText": "This site runs its calculator in your browser and collects as little as it can: no tracking scripts, no advertising cookies, no analytics that follow you around.",
-  "ctas": [
-    {
-      "label": "Ask a privacy question",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "description": "What Email Marketing Cost Calculator collects, what stays in your browser, and how to request deletion.",
+  "h1": "Privacy policy",
+  "heroText": "This site is an independent site run by its owner. The calculator runs in your browser: the numbers you enter are not uploaded, and your results stay on your device unless you save them in this browser.",
+  "ctas": [],
   "sections": [
     {
-      "id": "data-we-collect",
+      "id": "collected",
       "title": "What we collect",
-      "body": "Three categories, and only what the product needs.",
+      "body": "The site has no accounts and takes no payments, so there is no sign-up or billing data to hold. The only data that reaches the server is a message you send through the contact form — your reply address and what you write — plus ordinary server logs kept for security. We do not sell data and we run no advertising trackers.",
       "items": [
         {
-          "title": "Calculator inputs",
-          "body": "Contact counts, send volumes and add-on choices are processed on your device and are not stored on our servers unless you save a scenario on a paid plan. Saved scenarios store those inputs plus a name you give them, tied to your account."
+          "title": "On-device data",
+          "body": "Calculator inputs and results never leave your browser unless you choose to save them. Clearing your browser data removes them completely."
         },
         {
-          "title": "Account data",
-          "body": "If you buy a plan, we store your email address and your plan status. Stripe processes the payment and stores your card details; we never receive your card number."
-        },
-        {
-          "title": "Support messages",
-          "body": "Messages you send through the contact form, including any inputs or results you include, are kept so we can answer them."
+          "title": "Deletion requests",
+          "body": "Write to us through the contact page and we delete the messages you sent from our records. Data in your browser clears when you clear the site's storage; export your saved comparisons as CSV first if you want to keep them."
         }
       ]
     },
     {
-      "id": "processors",
-      "title": "Who processes data for us",
-      "body": "Stripe (payments, as an independent controller for fraud prevention) and our hosting provider, which stores account records and support messages. Neither is used for advertising."
-    },
-    {
-      "id": "retention",
-      "title": "How long we keep things",
-      "body": "Account records for as long as your subscription is active plus twelve months, saved scenarios until you delete them or your account closes, and support messages for two years."
-    },
-    {
       "id": "cookies",
-      "title": "Cookies and storage",
-      "body": "The site uses no third-party analytics, advertising or tracking scripts, so there is no consent banner to click. We set one strictly necessary session cookie on the paid area to keep you signed in, and your browser stores nothing else for us beyond that session."
-    },
-    {
-      "id": "your-rights",
-      "title": "Your rights",
-      "body": "If you are a California resident, the CCPA gives you the right to know what we collect, to correct it and to delete it, without discrimination for asking. Email us through the [contact form](/contact/) with what you need; we verify your request against your account and respond within the time the law allows, and we do not sell personal information."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "title": "Cookies",
+      "body": "The calculator sets no cookies: your inputs and saved comparisons live in your browser's own storage, which you can clear at any time. No advertising or cross-site tracking cookies are set. Details are on the [cookie policy](/cookies/) page."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Email Marketing Cost Calculator"
-    }
+    "@type": "WebPage"
   }
 }

@@ -1,44 +1,30 @@
 {
-  "title": "Refund and Cancellation Policy – Email Marketing Cost Calculator",
-  "description": "How to cancel a plan on the Email Marketing Cost Calculator, what happens to your billing, and how refunds are handled.",
-  "h1": "Refund and Cancellation Policy",
-  "heroText": "You can cancel at any time from your account. Here is exactly what that does to your billing and your saved work.",
-  "ctas": [
-    {
-      "label": "Contact us about a charge",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "title": "Refund & Billing Policy",
+  "description": "Email Marketing Cost Calculator is free and takes no payments. What that means for billing and refunds, and what to do about a charge you believe relates to this site.",
+  "h1": "Refund & Billing Policy",
+  "heroText": "There is nothing on this site to pay for and no payment method is ever requested, so there is normally nothing to bill and nothing to refund. If a charge on your statement looks like it came from here, this page explains what it can and cannot be.",
+  "ctas": [],
   "sections": [
     {
-      "id": "cancelling",
-      "title": "Cancelling",
-      "body": "Cancel from your account settings, or [write to us](/contact/) if you can't find it and we will cancel for you. Cancellation stops all future charges. Your plan stays active until the last day of the period you already paid for, and then moves to the free calculator."
+      "id": "billing",
+      "title": "What billing means here",
+      "body": "This site has no plans, no subscriptions and nothing to pay for. The calculator, the 12-month projection, saved comparisons and the exports all run free in your browser, and the site never asks for a card. The platform prices shown in the calculator are the email platforms' own published rates: if you subscribe to Mailchimp, Brevo or Klaviyo you pay that platform directly, and some of them pay this site a commission — which never changes your price or these numbers."
     },
     {
-      "id": "proration",
-      "title": "No partial-month refunds",
-      "body": "We don't prorate partial months or partial years: cancelling in the middle of a period you paid for lets you use the plan until that period ends rather than refunding the unused part. The $1 first-month price is an introductory price for the first month only and is not refunded separately."
+      "id": "platform-charges",
+      "title": "Charges from an email platform",
+      "body": "A subscription you start with an email platform is between you and that platform, even if you found it through a link from this site. Cancel it or ask about a refund in the platform's own billing settings; this site cannot cancel or refund another company's charge. The dated figures in the calculator are estimates to plan with, not quotes, so the platform's own page decides what you are actually charged."
     },
     {
-      "id": "error-charges",
-      "title": "Charges made in error",
-      "body": "If you are charged after cancelling, charged twice, or charged an amount you did not agree to, [write to us](/contact/) with the date and the amount, and we will refund it. Refunds go back to the original payment method through Stripe and usually appear within five to ten business days, depending on your bank."
-    },
-    {
-      "id": "price-changes",
-      "title": "Price changes",
-      "body": "If a plan's price changes, the new price applies from your next billing date, and we will show it in your account before it is charged so you can cancel first if you prefer."
+      "id": "mistaken-charges",
+      "title": "If you believe this site charged you",
+      "body": "This site has no way to take a payment, so a charge attributed to it would be an error in someone else's records. Write through the [contact form](/contact/) with the amount, the date and the merchant name exactly as it appears on the statement, and we will help you trace it. If a charge turns out to have been taken by this site in error, it is refunded in full to the original payment method. There is no subscription to cancel here, because none exists."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund and Cancellation Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Email Marketing Cost Calculator"
-    }
+    "name": "Refund & Billing Policy",
+    "dateModified": "2026-12-11"
   }
 }

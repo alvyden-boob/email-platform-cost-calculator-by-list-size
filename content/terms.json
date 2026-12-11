@@ -1,54 +1,37 @@
 {
-  "title": "Terms of Use – Email Marketing Cost Calculator",
-  "description": "The terms that govern use of the Email Marketing Cost Calculator: acceptable use, what the estimates are, and limits of liability.",
-  "h1": "Terms of Use",
-  "heroText": "By using this site you agree to these terms. They are short because the product is simple: a calculator over published prices, plus a paid planning layer.",
-  "ctas": [
-    {
-      "label": "Read the refund policy",
-      "href": "/refund-policy/",
-      "primary": false
-    }
-  ],
+  "title": "Terms of Service – Email Marketing Cost Calculator",
+  "description": "The terms that govern use of Email Marketing Cost Calculator.",
+  "h1": "Terms of service",
+  "heroText": "By using this site you agree to these terms. The short version: the calculator is free, runs in your browser and is provided as-is, and you are responsible for how you use the results.",
+  "ctas": [],
   "sections": [
     {
-      "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Use the site for planning your own email marketing costs. Don't scrape it at volumes that degrade it for others, don't resell its output as your own service, and don't attempt to break the paid plans' limits by automated means. We may suspend accounts that do."
+      "id": "use",
+      "title": "Using the site",
+      "body": "The calculator's estimates are for planning, not a quotation: platform prices change and every figure should be checked against the platform's own pricing page before you commit money. You may use exported results in your own work; we make no claim over them.",
+      "items": [
+        {
+          "title": "Free, and as-is",
+          "body": "The calculator is free and runs in your browser: there are no paid plans, no subscriptions and nothing to pay for on this site. The prices it shows are the email platforms' own published rates, and any subscription you take with a platform is governed by that platform's own terms. Billing questions about this site itself are covered in the [refund and billing policy](/refund-policy/)."
+        },
+        {
+          "title": "No affiliation",
+          "body": "This site is independent and not affiliated with, sponsored or endorsed by Mailchimp, Brevo, Klaviyo or any other platform named here. Those names are used to identify what the calculator estimates the cost of."
+        },
+        {
+          "title": "Liability",
+          "body": "The site is provided as-is. We are not liable for decisions made from calculator estimates, or for platform price changes between our checks."
+        }
+      ]
     },
     {
-      "id": "estimates",
-      "title": "What the estimates are",
-      "body": "All figures are informational estimates computed from each vendor's published pricing pages on the date shown. They are not financial, legal or accounting advice, not a quote from any vendor, and not a guarantee of what any vendor will actually charge you. Vendors change prices; check the vendor's own page before you buy."
-    },
-    {
-      "id": "can-spam",
-      "title": "Platform fees only",
-      "body": "The estimates cover platform fees only. They do not address your legal obligations as a sender, such as the unsubscribe, identification and opt-in requirements of the CAN-SPAM Act or similar laws; meeting those is your responsibility with your own counsel, whichever platform you pick."
-    },
-    {
-      "id": "warranty",
-      "title": "No warranty",
-      "body": "The site is provided as is. We work hard to keep the captured figures correct and dated, but we don't warrant that they are complete, current at the moment you read them, or fit for your particular decision."
-    },
-    {
-      "id": "liability",
-      "title": "Limit of liability",
-      "body": "To the extent the law allows, our total liability for any claim connected to the site is capped at the amount you paid us in the twelve months before the claim, and we are not liable for lost profits or indirect damages."
-    },
-    {
-      "id": "termination",
-      "title": "Termination",
-      "body": "You can stop using the site at any time and cancel a subscription per the [refund and cancellation policy](/refund-policy/). We can suspend or terminate access for breach of these terms, and we will tell you why when we do."
+      "id": "changes",
+      "title": "Changes to these terms",
+      "body": "When these terms change, we post the new version on this page and update the date below. Continued use of the site after a change means you accept the updated terms."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Terms of Use",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Email Marketing Cost Calculator"
-    }
+    "@type": "WebPage"
   }
 }

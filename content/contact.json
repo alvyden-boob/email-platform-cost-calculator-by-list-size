@@ -1,52 +1,43 @@
 {
-  "title": "Contact Us – Email Marketing Cost Calculator",
-  "description": "Write to the Email Marketing Cost Calculator about a result that looks wrong, a missing platform, your plan or billing, or a privacy request.",
-  "h1": "Contact Us",
-  "heroText": "The fastest way to reach us is the message form on this page. Tell us which kind of message it is and include what is listed for it below, and you will hear back within two business days.",
+  "title": "Contact Email Marketing Cost Calculator",
+  "description": "Write to Email Marketing Cost Calculator: report a wrong result, flag a platform price change, or ask a billing or privacy question.",
+  "h1": "Contact Email Marketing Cost Calculator",
+  "heroText": "This is an independent site run by its owner. Write through the form on this page and you reach the person who maintains the calculator and the price data behind it.",
   "ctas": [
     {
-      "label": "Send a message",
-      "href": "/contact/",
+      "label": "Back to the calculator",
+      "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
       "id": "what-to-write",
-      "title": "What visitors write about",
-      "body": "One kind of message per line, with what helps us act on it fastest.",
+      "title": "What to write about",
+      "body": "One place per kind of message, with what helps act on it.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Include the inputs you entered (contacts, sends, billing period, add-ons), the platform, and the figure you expected. We re-check the vendor's own pricing page and reply with what we find."
+          "body": "Include the inputs you entered (contact count, monthly email volume, platform) and the result you expected. A specific input and expected output is usually enough to trace it."
         },
         {
-          "title": "A missing platform or feature",
-          "body": "Tell us which platform or cost driver you need next and what list size you run. We prioritise platforms whose pricing pages we can source as reliably as the current three."
+          "title": "A platform price change",
+          "body": "Tell us which platform and plan moved, and link or quote the page where you saw the new figure. Price corrections keep the tables current."
         },
         {
-          "title": "A plan or billing question",
-          "body": "Include the email address on the account, the date and amount of the charge, and what you expected. Anything about refunds is answered under the [refund and cancellation policy](/refund-policy/) first."
+          "title": "A billing or refund question",
+          "body": "This site charges nothing — the calculator has no plans and nothing to subscribe to. If a charge on your statement relates to this site, include the amount, the date it was taken and the name shown on the statement."
         },
         {
-          "title": "A privacy or deletion request",
-          "body": "Say what you want deleted or corrected and use the email address on your account so we can verify you."
+          "title": "Privacy or deletion",
+          "body": "Say what you want removed and the email the request concerns."
         }
       ]
     },
     {
-      "id": "what-we-cant-help",
-      "title": "What we can't help with",
-      "body": "We are an independent calculator and have no account with any email platform, so we cannot see or change your Mailchimp, Brevo or Klaviyo bill, log into your account there, or intervene in a dispute with them. For those, contact the platform directly from their own support pages."
+      "id": "what-we-cannot-help",
+      "title": "What this site cannot help with",
+      "body": "This site estimates platform costs; it is not affiliated with Mailchimp, Brevo, Klaviyo or any platform, and cannot change your subscription on another company's service, recover another platform's account, or advise on deliverability problems inside your sending tool. Take those to the platform's own support. Spam-compliance questions are covered by the FTC's [CAN-SPAM guide](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business)."
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Contact Us",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Email Marketing Cost Calculator"
-    }
-  }
+  ]
 }

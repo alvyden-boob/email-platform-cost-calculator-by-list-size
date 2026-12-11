@@ -1,0 +1,45 @@
+{
+  "title": "Your Account – Email Marketing Cost Calculator",
+  "description": "Your saved comparisons from the calculator, kept in this browser: open one again in the calculator, delete it, or move the list with a CSV file.",
+  "h1": "Your saved comparisons",
+  "heroText": "This site keeps no accounts: the comparisons you save in the calculator are written to this browser's storage as you make them, and this page lists them with their dates.",
+  "ctas": [
+    {
+      "label": "Back to the calculator",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "manage",
+      "title": "What you can do with the list",
+      "body": "A saved comparison keeps its inputs and its ranked receipt together. Load one to put its numbers back into the calculator, delete one you no longer need, or move the whole list with a CSV file:",
+      "items": [
+        {
+          "title": "Load",
+          "body": "Puts the saved contact count and send volume back into the calculator and opens it."
+        },
+        {
+          "title": "Delete",
+          "body": "Removes that entry from this browser straight away."
+        },
+        {
+          "title": "Export and import",
+          "body": "The CSV is the same format the calculator exports, so a file moves between browsers unchanged."
+        }
+      ]
+    },
+    {
+      "id": "browser-free",
+      "title": "Why the list lives in this browser",
+      "body": "Nothing on this site runs behind an account: the calculation, the projection and the exports all happen on your device, so the list has no server copy and nothing stored about you elsewhere. The trade is that clearing the site's data clears the list — export it as a CSV now and then, and you can import it back unchanged."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Your saved comparisons",
+    "dateModified": "2026-12-11"
+  }
+}
