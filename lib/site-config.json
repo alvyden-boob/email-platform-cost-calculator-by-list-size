@@ -234,6 +234,17 @@
       "navLabel": "Mailchimp calculator",
       "lastModified": "2026-12-08",
       "canonical": "/platforms/mailchimp-pricing-calculator/"
+    },
+    {
+      "path": "/how-much-does-email-marketing-cost/",
+      "contentKey": "how-much-does-email-marketing-cost",
+      "role": "guide",
+      "title": "How Much Does Email Marketing Cost? A Plain Guide",
+      "description": "Typical monthly email marketing costs by list size, what drives the price — contacts, sends, features — and how to estimate your bill before you pick a platform.",
+      "index": true,
+      "navLabel": "Email marketing cost",
+      "lastModified": "2026-12-11",
+      "canonical": "/how-much-does-email-marketing-cost/"
     }
   ],
   "nav": [
@@ -248,6 +259,10 @@
     {
       "label": "Mailchimp calculator",
       "href": "/platforms/mailchimp-pricing-calculator/"
+    },
+    {
+      "label": "Email marketing cost",
+      "href": "/how-much-does-email-marketing-cost/"
     }
   ],
   "navGroups": [],

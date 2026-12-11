@@ -1,0 +1,161 @@
+{
+  "title": "How Much Does Email Marketing Cost? A Plain Guide",
+  "description": "Typical monthly email marketing costs by list size, what drives the price — contacts, sends, features — and how to estimate your bill before you pick a platform.",
+  "h1": "How Much Does Email Marketing Cost?",
+  "heroText": "Short answer: a small list can ride a free tier, a starter list pays an entry plan in the $9–$25/month band, and the biggest self-serve plans top out at $499/month — with contact count doing most of the pushing. This page shows where the money goes, where sticker prices mislead, and how to estimate your own bill before you pick a platform.",
+  "ctas": [
+    {
+      "label": "Price my list now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Mailchimp costs, computed",
+      "href": "/platforms/mailchimp-pricing-calculator/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "quick-answer",
+      "title": "The quick answer, by list size",
+      "body": "Every figure in this guide comes from the vendors' own published pricing pages, captured on 11 December 2026 and re-verified monthly. Read the band your list falls into, then read the section on sticker prices before you believe any of it.",
+      "items": [
+        {
+          "title": "Free tiers",
+          "body": "Every major platform keeps a free plan, and every one of them is built for a very small list. If you are under a few hundred contacts you can likely send for nothing — but see where sticker price misleads before treating that as your long-term cost."
+        },
+        {
+          "title": "Starter plans",
+          "body": "Once your list outgrows the free tier, the entry paid tiers across the platforms sit between $9 and $25 per month as captured on 11 December 2026. This is the band most first-time buyers land in."
+        },
+        {
+          "title": "Mid-market",
+          "body": "As your contact count climbs into the tens of thousands, contact-based tiers push your monthly bill steadily up the published range. The highest self-serve plan captured in the site's dataset costs $499 per month as of 11 December 2026."
+        },
+        {
+          "title": "Enterprise",
+          "body": "Above the top self-serve tier, platforms move to sales-led quoting: no published price, a contract, and a conversation. This site does not quote those deals, because the vendor does not either."
+        }
+      ]
+    },
+    {
+      "id": "drivers",
+      "title": "What actually drives the cost",
+      "body": "Six things move your bill. They are not equal — the first two do almost all the work.",
+      "items": [
+        {
+          "title": "Contact count",
+          "body": "The main driver. Plans are priced in contact tiers, so cost steps up at each threshold rather than rising smoothly. A small increase in subscribers can tip you into a dearer tier."
+        },
+        {
+          "title": "Monthly send volume",
+          "body": "Some plans cap how many emails you may send per month regardless of list size. If you send frequent campaigns, check the send allowance as carefully as the contact tier."
+        },
+        {
+          "title": "Features",
+          "body": "Automation depth, segmentation, remove-branding options and advanced reporting are spread across tiers. Paying for a higher plan to unlock one feature is a common quiet cost."
+        },
+        {
+          "title": "Add-ons",
+          "body": "SMS is the usual one: it is typically priced separately from email, so a plan that looks right for email can bill again for texts."
+        },
+        {
+          "title": "Overage fees",
+          "body": "Grow past your tier mid-cycle and the platform either bills the excess or does something else entirely — which is exactly why the next section exists."
+        },
+        {
+          "title": "Annual billing",
+          "body": "Most platforms discount the monthly rate if you pay a year up front. The discount is real, but it only saves money if the tier is right — hence the step-by-step further down."
+        }
+      ]
+    },
+    {
+      "id": "sticker-price",
+      "title": "Where sticker price misleads",
+      "body": "Three traps recur on every platform's pricing page. None of them appear in the headline price.",
+      "items": [
+        {
+          "title": "Free tiers end low",
+          "body": "The free plans on the major platforms end at roughly 250 contacts as captured on 11 December 2026. A list that grows even modestly leaves the free tier within months, and the 'free' plan becomes a trial rather than a cost basis."
+        },
+        {
+          "title": "Mailchimp pauses instead of billing",
+          "body": "Mailchimp does not bill overage fees when you exceed your plan's limits — it pauses your ability to send until you upgrade, as stated on its own pricing page on 11 December 2026. A missing invoice can therefore be worse than an invoice: your campaigns simply stop."
+        },
+        {
+          "title": "Klaviyo's $1 first month is a promotion",
+          "body": "Klaviyo's $1 first-month price is a limited-time promotional offer, not a plan rate, as captured from Klaviyo's own page on 11 December 2026. Budget from the regular rate, not the teaser."
+        }
+      ]
+    },
+    {
+      "id": "platforms",
+      "title": "What each platform looks like",
+      "body": "The calculator covers three platforms, so that is what this guide prices. Each figure is date-stamped and checked against the vendor's own pricing page monthly, with changes logged on /updates/.",
+      "items": [
+        {
+          "title": "Mailchimp",
+          "body": "Contact-tiered plans from the entry band upward, with a free tier below the paid plans and a send-pause rather than overage billing past limits. Its tier thresholds are published on Mailchimp's own pricing page and its formula is shown on this site's methodology page."
+        },
+        {
+          "title": "Brevo",
+          "body": "Prices primarily by monthly send volume rather than contact count, with paid entry plans in the $9–$25/month band captured on 11 December 2026, and SMS billed as an add-on."
+        },
+        {
+          "title": "Klaviyo",
+          "body": "Contact-tiered plans aimed at shops, with a limited-time $1 first-month promotion and regular rates that scale with list size up the published range."
+        },
+        {
+          "title": "Constant Contact",
+          "body": "Constant Contact's own pricing is not verified in this site's dataset, so it is not quoted here. One scope note that applies to every figure on this page: these estimates cover platform fees only — obligations such as CAN-SPAM compliance sit outside them."
+        }
+      ]
+    },
+    {
+      "id": "estimate",
+      "title": "Estimate your own bill in four steps",
+      "body": "Do this before you pick a platform. It takes ten minutes and a spreadsheet, or one visit to the calculator.",
+      "items": [
+        {
+          "title": "1. List your contacts and sends",
+          "body": "Write down your current contact count and your typical sends per month. Use the contact count you expect at renewal, not the one you have today — tier breaks, not today's number, set your price."
+        },
+        {
+          "title": "2. Find your tier on each platform",
+          "body": "Place those two numbers against each vendor's published tiers and note the monthly rate for the tier each one puts you in. This is the arithmetic the calculator does for all three platforms at once."
+        },
+        {
+          "title": "3. Add your overage exposure",
+          "body": "Ask for each platform: what happens when I exceed this tier? If the vendor bills per extra contact, price your growth rate into the estimate; if it pauses sending instead, price the risk of stopped campaigns."
+        },
+        {
+          "title": "4. Compare monthly against annual",
+          "body": "Take the tier's monthly rate and its discounted annual rate, and check the annual figure against the tier you expect to be in at the end of the year. Paying annually for a tier you will outgrow can cost more than monthly billing."
+        }
+      ]
+    },
+    {
+      "id": "next-step",
+      "title": "Get your exact numbers",
+      "body": "Bands are for choosing a direction; your bill is set by your exact contact count and send volume. Enter both into the calculator at / and it ranks Mailchimp, Brevo and Klaviyo by real cost, each figure dated and linked to the vendor's own page — the formulas behind every number are on the methodology page. If Mailchimp is your only candidate, the single-platform calculator at /platforms/mailchimp-pricing-calculator/ prices just that one."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How much does email marketing cost per month for 5,000 contacts?",
+      "answer": "It depends on the platform and how often you send, because 5,000 contacts puts you past the free tiers but well inside the paid range. Enter the number into the calculator and it shows the exact monthly figure for each of the three platforms, dated to the day each price was captured."
+    },
+    {
+      "question": "Are free plans good enough?",
+      "answer": "For a hobby list under the free cutoff, yes — every platform's free tier will carry it. For a business list that is growing, no: the free tier is a starting point you will leave, so price the first paid tier from the start."
+    },
+    {
+      "question": "What do overage fees actually add to a bill?",
+      "answer": "Whatever the vendor's pricing page says per unit past your tier — and not all vendors charge them the same way. One of the three platforms here does not bill overages at all and pauses sending instead, which the results flag alongside every quote."
+    },
+    {
+      "question": "Does paying annually really save money?",
+      "answer": "Usually, but only if you stay in the same contact tier for the year. The calculator's 12-month projection lays a tier change out month by month, so you can see whether the annual discount survives your list growth before you commit."
+    }
+  ]
+}
