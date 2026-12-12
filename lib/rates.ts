@@ -351,3 +351,7 @@ export const rateCaptures = [
       "Profile steps read from Klaviyo's pricing page; the $1 first month is a limited-time promotion and is labeled as one.",
   },
 ];
+
+export const PRICING_URLS: Record<string, string> = Object.fromEntries(
+  rateCaptures.map((capture) => [capture.vendor, capture.sourceUrl]),
+);

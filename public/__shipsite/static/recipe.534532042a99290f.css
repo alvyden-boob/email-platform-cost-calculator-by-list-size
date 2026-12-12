@@ -501,6 +501,13 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .receipt__total { display: flex; align-items: baseline; gap: 10px; margin-top: 6px; padding-top: 12px; border-top: 2px dashed var(--paper-line); }
 .receipt__total-figure { margin-left: auto; font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .receipt__total-alt { display: block; font-size: 13px; color: var(--ink-muted); }
+.receipt__savings { margin: 12px 0 0; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--paper-line-strong); background: var(--paper-accent, rgba(20, 90, 60, 0.08)); font-weight: 600; font-size: 0.92rem; line-height: 1.5; }
+.receipt__savings--fit { border-style: solid; }
+.paper .receipt__savings { color: #14453a; border-color: #b8cfb0; background: #eef6e9; }
+.receipt__disclosure { font-size: 0.8rem; color: var(--ink-muted); margin: 10px 0 0; line-height: 1.5; }
+.paper .receipt__disclosure { color: #5a544b; }
+.receipt-row__vendor-link { display: inline-block; margin-top: 6px; font-size: 0.82rem; color: var(--link, #1a5fb4); text-decoration: underline; }
+.paper .receipt-row__vendor-link { color: #144b8f; }
 .receipt__footnotes { margin: 14px 0 0; padding-top: 12px; border-top: 2px dashed var(--paper-line); }
 .receipt__footnotes ul { display: grid; gap: 6px; margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-muted); }
 .receipt__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 14px; }
@@ -622,4 +629,35 @@ main p { max-width: 66ch; }
    so the column takes the middle instead of leaving an empty half. */
 @media (min-width: 1024px) {
   .updates-shell { max-width: 46rem; }
+}
+
+/* Print: the receipt is the document. The chrome, the input column and the
+   on-screen extras stay out of the printed page; the dated receipt (with its
+   savings line and the affiliate disclosure) prints alone. */
+@media print {
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .tool__inputs,
+  .tool__paid,
+  .tool__example,
+  .tool__reset-row,
+  .receipt__actions,
+  .receipt__paid,
+  .receipt__notices,
+  .receipt__method,
+  .receipt__footnotes {
+    display: none !important;
+  }
+
+  .tool,
+  .tool__grid {
+    display: block;
+    padding: 0;
+  }
+
+  .receipt {
+    border: none;
+    box-shadow: none;
+  }
 }

@@ -11,9 +11,12 @@
 //   - security_headers: HSTS, nosniff, frame refusal in production, a CSP
 //     that never blocks what the site itself uses.
 //
-// The /api/* routes are the site's backend (backend/*.mjs): Google sign-in,
-// saved scenarios, the pay contract routes, first-party events and the
-// contact form. They run before the asset layer and are never redirected.
+// The /api/* routes are the site's backend (backend/*.mjs): first-party
+// events and the contact form. They run before the asset layer and are never
+// redirected. Sign-in and the pay routes are dismantled at the dispatch
+// level: /api/auth/* and /api/pay/* answer 404 JSON — nothing to sign in to
+// and nothing to buy (owner decision 2026-12-09: all-free site, affiliate
+// commissions only). Their handlers stay on disk as unreferenced dead code.
 
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
@@ -36,11 +39,7 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
-import { handleAuth } from "./backend/auth.mjs";
-import { handleScenarios } from "./backend/scenarios.mjs";
-import { handlePay } from "./backend/pay.mjs";
 import { handleMisc } from "./backend/misc.mjs";
-import { handleExports } from "./backend/export.mjs";
 import { errorJson } from "./backend/util.mjs";
 
 const cspManifestCache = new WeakMap();
@@ -162,10 +161,10 @@ export function cacheControlFor(pathname, status) {
 }
 
 async function handleApi(request, env, pathname, method) {
-  if (pathname.startsWith("/api/auth/")) return handleAuth(request, env, pathname);
-  if (pathname.startsWith("/api/scenarios")) return handleScenarios(request, env, pathname, method);
-  if (pathname.startsWith("/api/exports/")) return handleExports(request, env, pathname, method);
-  if (pathname.startsWith("/api/pay/")) return handlePay(request, env, pathname, method);
+  // The commerce surface stays dismantled at the dispatch level: /api/auth/*
+  // and /api/pay/* (and the server-backed scenarios/exports routes) answer
+  // 404 JSON — no redirect to Google sign-in, no checkout to enable. Only
+  // the first-party event and contact-form routes run.
   if (pathname.startsWith("/api/_site/")) return handleMisc(request, env, pathname, method);
   return errorJson(404, "not_found");
 }

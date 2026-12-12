@@ -14,16 +14,20 @@
 
 import { useEffect, useRef, useState } from "react";
 import { capabilityContracts, capabilityRunners } from "../../lib/capabilities";
-import { buildQuotes, CAPTURED_ON_LABEL } from "../../lib/rates";
+import { buildQuotes, CAPTURED_ON_LABEL, PRICING_URLS } from "../../lib/rates";
 import { formatMessage, formatPrice, type UiStrings } from "../../lib/ui-strings";
 import { trackEvent } from "../../lib/analytics";
 import {
   ReceiptActions,
   ProjectionSection,
-  SavedScenariosSection,
-  type Entitlements,
-  type ScenarioRow,
-} from "./PaidOutputs.tsx";
+  SavedComparisonsSection,
+  SAVED_KEY,
+  SAVED_LIMIT,
+  downloadCsvFile,
+  receiptCsv,
+  savedRowsCsv,
+  type SavedRow,
+} from "./FreeOutputs.tsx";
 
 const CONTRACT = capabilityContracts.find((contract) => contract.id === "cost-calculator");
 const EXPRESSION: string =
@@ -34,7 +38,6 @@ const YEAR_EXPRESSION = "round(monthly * 12, 2)";
 
 const CONTACTS_MAX = 2_000_000;
 const SENDS_MAX = 500_000;
-const FREE_CALC_LIMIT = 10;
 
 type ReceiptLine = {
   vendor: string;
@@ -94,38 +97,24 @@ export function CostCalculator({
   const [dataState, setDataState] = useState<ToolState>("empty");
   const [error, setError] = useState("");
   const [receipt, setReceipt] = useState<Receipt | null>(null);
-  const [usage, setUsage] = useState(0);
   const [working, setWorking] = useState(false);
   const contactsRef = useRef<HTMLInputElement>(null);
   const sendsRef = useRef<HTMLInputElement>(null);
-  const [entitlements, setEntitlements] = useState<Entitlements>({
-    loading: true,
-    signedIn: false,
-    plan: null,
-    quotaUsed: 0,
-    quotaLimit: 0,
-    scenarios: [],
-  });
+  const [saved, setSaved] = useState<SavedRow[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
   const [saveFormOpen, setSaveFormOpen] = useState(false);
   const [saveName, setSaveName] = useState("");
   const [paidMessage, setPaidMessage] = useState("");
-  const [exportGateOpen, setExportGateOpen] = useState(false);
-  const calcGateFired = useRef(false);
-
-  // paywall_shown fires on the transition into the gated state — once per
-  // occurrence, never on every render. The same rule guards the export gate
-  // (inside its click handler) and the saved-scenarios gate (PaidOutputs).
+  // The saved list is device state (P28): read once on mount, then written
+  // on every change, so a crash or a closed tab cannot lose it.
   useEffect(() => {
-    if (usage > FREE_CALC_LIMIT) {
-      if (!calcGateFired.current) {
-        calcGateFired.current = true;
-        trackEvent("paywall_shown", { tool: "cost-calculator", where: "calc-limit" });
-      }
-    } else {
-      calcGateFired.current = false;
+    try {
+      const stored = window.localStorage.getItem(SAVED_KEY);
+      if (stored) setSaved((JSON.parse(stored) as SavedRow[]).slice(0, SAVED_LIMIT));
+    } catch {
+      // storage may be unavailable; the tool runs without the saved list
     }
-  }, [usage]);
+  }, []);
 
   // The visitor's typed inputs survive anything that remounts or re-renders
   // the tool: they are persisted as they change and restored on mount, so no
@@ -176,19 +165,6 @@ export function CostCalculator({
     }
   }, [contacts, sends, billing, sms]);
 
-  useEffect(() => {
-    try {
-      const month = new Date().toISOString().slice(0, 7);
-      const stored = window.localStorage.getItem("emcc-usage");
-      if (stored) {
-        const parsed = JSON.parse(stored) as { month?: string; used?: number };
-        if (parsed.month === month && typeof parsed.used === "number") setUsage(parsed.used);
-      }
-    } catch {
-      // the usage line is informational only
-    }
-  }, []);
-
   const contactsNumber = parseCount(contacts);
   const sendsNumber = sends.trim() ? parseCount(sends) : null;
   const contactsValid =
@@ -203,199 +179,79 @@ export function CostCalculator({
     else setDataState(contactsValid && sendsValid ? "selected_or_uploaded" : "empty");
   }
 
-  // Paid entitlements (Planner/Pro) come from the site's own Worker
-  // (/api/scenarios). Signed out — every first visitor — the controls below
-  // degrade to an honest gate pointing at /pricing/, never a silent failure.
-  useEffect(() => {
-    let alive = true;
-    const load = async (): Promise<void> => {
-      try {
-        const res = await fetch("/api/scenarios", { headers: { accept: "application/json" } });
-        if (!alive) return;
-        if (!res.ok) {
-          setEntitlements({ loading: false, signedIn: false, plan: null, quotaUsed: 0, quotaLimit: 0, scenarios: [] });
-          return;
-        }
-        const data = (await res.json()) as {
-          plan?: string;
-          quota?: { used?: number; limit?: number };
-          scenarios?: ScenarioRow[];
-        };
-        setEntitlements({
-          loading: false,
-          signedIn: true,
-          plan: data.plan ?? null,
-          quotaUsed: data.quota?.used ?? 0,
-          quotaLimit: data.quota?.limit ?? 0,
-          scenarios: data.scenarios ?? [],
-        });
-      } catch {
-        if (alive) setEntitlements({ loading: false, signedIn: false, plan: null, quotaUsed: 0, quotaLimit: 0, scenarios: [] });
-      }
-    };
-    load();
-    return () => {
-      alive = false;
-    };
-  }, []);
-
-  async function refreshScenarios(): Promise<void> {
-    const res = await fetch("/api/scenarios", { headers: { accept: "application/json" } });
-    if (res.ok) {
-      const data = (await res.json()) as {
-        plan?: string;
-        quota?: { used?: number; limit?: number };
-        scenarios?: ScenarioRow[];
-      };
-      setEntitlements({
-        loading: false,
-        signedIn: true,
-        plan: data.plan ?? null,
-        quotaUsed: data.quota?.used ?? 0,
-        quotaLimit: data.quota?.limit ?? 0,
-        scenarios: data.scenarios ?? [],
-      });
-    }
-  }
-
-  function serverMessage(status: number, body: { message?: string } | null): string {
-    if (body?.message) return body.message;
-    if (status === 401) return t.authRequiredNote;
-    return t.saveError;
-  }
-
-  async function saveScenario(): Promise<void> {
-    if (!receipt || busy) return;
-    setBusy("save");
-    setPaidMessage("");
+  // The saved list is device state: written on every change (save, load,
+  // delete, import) so a crash or a closed tab cannot lose it (P28).
+  function persistSaved(next: SavedRow[]): void {
+    setSaved(next);
     try {
-      const res = await fetch("/api/scenarios", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          name: saveName.trim() || null,
-          contacts: contactsNumber,
-          sends: sendsNumber,
-          billing_period: billing,
-          platforms: ["Mailchimp", "Brevo", "Klaviyo"],
-          inputs: { contacts: contactsNumber, sends: sendsNumber, billing, sms },
-          result: receipt,
-        }),
-      });
-      if (res.status === 201) {
-        const data = (await res.json()) as { quota?: { used?: number; limit?: number } };
-        await refreshScenarios();
-        setSaveName("");
-        setSaveFormOpen(false);
-        setPaidMessage(formatMessage(t.scenarioSaved, { used: data.quota?.used ?? 0, limit: data.quota?.limit ?? 0 }));
-      } else {
-        const data = (await res.json().catch(() => null)) as { message?: string } | null;
-        setPaidMessage(serverMessage(res.status, data));
-      }
+      window.localStorage.setItem(SAVED_KEY, JSON.stringify(next));
     } catch {
-      setPaidMessage(t.saveError);
-    } finally {
-      setBusy(null);
+      // storage may be unavailable; the in-page list is unaffected
     }
   }
 
-  async function exportComparisons(payload: Record<string, unknown>, kind: "csv" | "pdf"): Promise<void> {
-    setBusy(kind);
-    setPaidMessage("");
-    try {
-      const res = await fetch(`/api/exports/${kind}`, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      if (res.ok) {
-        const blob = await res.blob();
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = kind === "csv" ? "cost-comparisons.csv" : "cost-comparison.pdf";
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        URL.revokeObjectURL(url);
-        const used = Number(res.headers.get("x-exports-used"));
-        const limit = Number(res.headers.get("x-exports-limit"));
-        setPaidMessage(
-          formatMessage(kind === "csv" ? t.exportReadyCsv : t.exportReadyPdf, {
-            used: Number.isFinite(used) ? used : 0,
-            limit: Number.isFinite(limit) ? limit : "—",
-          }),
-        );
-        setExportGateOpen(false);
-      } else {
-        const data = (await res.json().catch(() => null)) as { message?: string } | null;
-        // The export gate is reached (signed out, not Planner, or out of
-        // quota): report the paywall once, at the moment it becomes visible,
-        // and surface the inline upgrade notice beside the honest message.
-        const gated = res.status === 401 || res.status === 403 || res.status === 429;
-        if (gated) {
-          if (!exportGateOpen) {
-            // once per gate occurrence: the transition into the gated state
-            setExportGateOpen(true);
-            trackEvent("paywall_shown", { tool: "cost-calculator", where: "export" });
-          }
-        } else {
-          setExportGateOpen(false);
-        }
-        setPaidMessage(
-          data?.message ??
-          (res.status === 401 ? t.exportAuthNote : res.status === 403 ? t.exportProOnly : res.status === 429 ? t.exportQuotaReached : t.exportError),
-        );
-      }
-    } catch {
-      setPaidMessage(t.exportError);
-      setExportGateOpen(false);
-    } finally {
-      setBusy(null);
-    }
-  }
-
-  function exportCurrent(kind: "csv" | "pdf"): void {
+  function saveComparison(): void {
     if (!receipt || busy) return;
-    trackEvent("export", { tool: "cost-calculator", where: "receipt", reason: "export", kind });
-    exportComparisons(
-      {
-        comparison: {
-          name: null,
-          contacts: contactsNumber,
-          sends: sendsNumber,
-          billing,
-          result: receipt,
-        },
-      },
-      kind,
+    const name = saveName.trim();
+    if (!name) {
+      setPaidMessage(t.scenarioNeedsName);
+      return;
+    }
+    const row: SavedRow = {
+      id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
+      name,
+      contacts: contactsNumber ?? 0,
+      sends: sendsNumber,
+      billing,
+      sms,
+      savedAt: new Date().toISOString(),
+      receipt,
+    };
+    persistSaved([row, ...saved].slice(0, SAVED_LIMIT));
+    setSaveName("");
+    setSaveFormOpen(false);
+    setPaidMessage(t.saved);
+  }
+
+  // Exports are computed in the browser: the CSV from the receipt in state,
+  // the PDF as a print-styled print of the receipt. No /api call.
+  function downloadReceiptCsv(): void {
+    if (!receipt || busy) return;
+    trackEvent("export", { tool: "cost-calculator", where: "receipt", reason: "export", kind: "csv" });
+    downloadCsvFile(
+      receiptCsv(receipt, { contacts: contactsNumber ?? 0, sends: sendsNumber }),
+      "cost-comparison.csv",
     );
+    setPaidMessage(t.savesExported);
   }
 
-  function exportScenarioRow(row: ScenarioRow): void {
+  function printReceipt(): void {
+    if (!receipt || busy) return;
+    trackEvent("export", { tool: "cost-calculator", where: "receipt", reason: "export", kind: "pdf" });
+    window.print();
+  }
+
+  function exportScenarioRow(row: SavedRow): void {
     if (busy) return;
-    exportComparisons({ scenario_id: row.id }, "csv");
+    downloadCsvFile(savedRowsCsv([row]), `saved-comparison-${row.name.replace(/[^\w.-]+/g, "-")}.csv`);
   }
 
   function exportAllCsv(): void {
     if (busy) return;
-    exportComparisons({ all: true }, "csv");
+    downloadCsvFile(savedRowsCsv(saved), "saved-comparisons.csv");
+    setPaidMessage(t.savesExported);
+  }
+
+  function importSaved(rows: SavedRow[]): void {
+    if (!rows.length) return;
+    persistSaved([...rows, ...saved].slice(0, SAVED_LIMIT));
+    setPaidMessage(formatMessage(t.imported, { count: rows.length }));
   }
 
   function deleteScenario(id: string): void {
     if (busy) return;
-    setPaidMessage("");
-    fetch(`/api/scenarios/${encodeURIComponent(id)}`, { method: "DELETE" })
-      .then(async (res) => {
-        if (res.ok) {
-          setPaidMessage(t.scenarioDeleted);
-          await refreshScenarios();
-        } else {
-          const data = (await res.json().catch(() => null)) as { message?: string } | null;
-          setPaidMessage(serverMessage(res.status, data));
-        }
-      })
-      .catch(() => setPaidMessage(t.saveError));
+    persistSaved(saved.filter((row) => row.id !== id));
+    setPaidMessage(t.scenarioDeleted);
   }
 
   // The two number inputs are uncontrolled: the visitor's typed values live in
@@ -415,18 +271,39 @@ export function CostCalculator({
     setSends(nextSends);
   }
 
-  function loadScenario(row: ScenarioRow): void {
-    if (row.inputs && typeof row.inputs === "object") {
-      if (typeof row.inputs.contacts === "number") setInputs(String(row.inputs.contacts), currentInputs().sends);
-      if (typeof row.inputs.sends === "number") setInputs(currentInputs().contacts, String(row.inputs.sends));
-      if (row.inputs.billing === "monthly" || row.inputs.billing === "yearly") setBilling(row.inputs.billing);
-      if (typeof row.inputs.sms === "boolean") setSms(row.inputs.sms);
-    } else {
-      setInputs(String(row.contacts), row.sends !== null ? String(row.sends) : currentInputs().sends);
-    }
+  function loadScenario(row: SavedRow): void {
+    setInputs(String(row.contacts), row.sends !== null ? String(row.sends) : "");
+    setBilling(row.billing);
+    setSms(row.sms);
     setPaidMessage("");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
+
+  // The savings highlight (free-first monetization): the free-fit note when a
+  // line is $0, otherwise the yearly switch saving between the cheapest and
+  // the dearest paid line, when that spread is $5 a month or more.
+  function savingsNote(r: Receipt): { free: boolean; text: string } | null {
+    const freeLine = r.lines.find((line) => line.monthly === 0);
+    if (freeLine) {
+      return { free: true, text: formatMessage(t.freeFitLine, { vendor: freeLine.vendor, plan: freeLine.plan }) };
+    }
+    const paid = r.lines.filter((line) => line.monthly > 0);
+    if (paid.length < 2) return null;
+    const cheapest = paid.reduce((a, b) => (a.monthly <= b.monthly ? a : b));
+    const priciest = paid.reduce((a, b) => (a.monthly >= b.monthly ? a : b));
+    const diff = priciest.monthly - cheapest.monthly;
+    if (diff < 5) return null;
+    return {
+      free: false,
+      text: formatMessage(t.switchSavingLine, {
+        from: priciest.vendor,
+        to: cheapest.vendor,
+        amount: Math.round(diff * 12),
+      }),
+    };
+  }
+
+  const savings = receipt ? savingsNote(receipt) : null;
 
   async function calculate(override?: { contacts?: string; sends?: string }): Promise<void> {
     const fromForm = currentInputs();
@@ -496,14 +373,6 @@ export function CostCalculator({
       });
       setDataState("success");
       trackEvent("task_complete", { tool: "cost-calculator", contacts: contactCount });
-      try {
-        const month = new Date().toISOString().slice(0, 7);
-        const next = usage + 1;
-        setUsage(next);
-        window.localStorage.setItem("emcc-usage", JSON.stringify({ month, used: next }));
-      } catch {
-        // storage may be unavailable; the receipt is unaffected
-      }
     } catch {
       setReceipt(null);
       setDataState("runtime_error");
@@ -671,6 +540,14 @@ export function CostCalculator({
                       {line.warning ? (
                         <span className="receipt-row__warn">{line.warning}</span>
                       ) : null}
+                      <a
+                        className="receipt-row__vendor-link"
+                        href={PRICING_URLS[line.vendor] ?? "#"}
+                        rel="nofollow sponsored noopener"
+                        target="_blank"
+                      >
+                        {formatMessage(t.vendorPricingCta, { vendor: line.vendor })}
+                      </a>
                     </div>
                     <span className="receipt-row__leader" aria-hidden="true" />
                     <div className="receipt-row__figures">
@@ -716,6 +593,15 @@ export function CostCalculator({
                     : formatMessage(t.totalMonthly, {}) + ": " + formatPrice(receipt.totalMonthly, "USD", language)}
                 </span>
               </div>
+              {savings ? (
+                <p
+                  className={savings.free ? "receipt__savings receipt__savings--fit" : "receipt__savings"}
+                  data-jtbd-output="savings-highlight"
+                >
+                  {savings.text}
+                </p>
+              ) : null}
+              <p className="receipt__disclosure">{t.affiliateDisclosure}</p>
               {receipt.notices.length ? (
                 <ul className="receipt__notices" aria-label={t.noticesLabel}>
                   {receipt.notices.map((notice) => (
@@ -747,29 +633,10 @@ export function CostCalculator({
                   setPaidMessage("");
                 }}
                 onSaveName={setSaveName}
-                onSave={saveScenario}
-                onExportCsv={() => exportCurrent("csv")}
-                onExportPdf={() => exportCurrent("pdf")}
+                onSave={saveComparison}
+                onExportCsv={downloadReceiptCsv}
+                onExportPdf={printReceipt}
               />
-              {usage > FREE_CALC_LIMIT ? (
-                <>
-                  <p className="receipt__usage">{t.usageOver}</p>
-                  <p className="tool__upgrade">
-                    {t.usageOverUpgrade}{" "}
-                    <a className="quiet-link" href="/pricing/">{t.projectionGateCta}</a>
-                  </p>
-                </>
-              ) : (
-                <p className="receipt__usage">
-                  {formatMessage(t.usageLine, { used: usage })}
-                </p>
-              )}
-              {exportGateOpen ? (
-                <p className="tool__upgrade">
-                  {t.exportUpgrade}{" "}
-                  <a className="quiet-link" href="/pricing/">{t.projectionGateCta}</a>
-                </p>
-              ) : null}
             </div>
           </div>
         ) : (
@@ -786,14 +653,14 @@ export function CostCalculator({
       </div>
       <div className="tool__paid">
         <ProjectionSection t={t} receipt={receipt} />
-        <SavedScenariosSection
+        <SavedComparisonsSection
           t={t}
-          entitlements={entitlements}
-          busy={busy}
+          saved={saved}
           onLoad={loadScenario}
           onDelete={deleteScenario}
           onExportRow={exportScenarioRow}
           onExportAll={exportAllCsv}
+          onImport={importSaved}
         />
       </div>
     </section>
