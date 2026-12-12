@@ -122,7 +122,7 @@
     },
     {
      "title": "Re-price your list elsewhere",
-     "body": "Run those numbers through the [email marketing cost calculator](/) and the [Mailchimp pricing calculator](/platforms/mailchimp-pricing-calculator/) to see what the same list costs on each platform's current pricing tiers."
+     "body": "Run those numbers through the [email marketing cost calculator](/) and the [mailchimp pricing calculator](/platforms/mailchimp-pricing-calculator/) to see what the same list costs on each platform's current pricing tiers."
     },
     {
      "title": "Ask about annual billing",
@@ -170,6 +170,7 @@
   "mainEntityOfPage": "https://emailmarketingcostcalculator.com/updates/"
  },
  "intro": [
-  "New to the whole subject? The [email marketing cost guide](/how-much-does-email-marketing-cost/) explains what drives the bill before any vendor letter does."
+  "New to the whole subject? The [email marketing cost](/how-much-does-email-marketing-cost/) guide explains what drives the bill before any vendor letter does.",
+  "Deciding between vendors? The [email marketing cost comparison](/email-marketing-cost-comparison/) lays the five dated bills out side by side at one list size."
  ]
 }

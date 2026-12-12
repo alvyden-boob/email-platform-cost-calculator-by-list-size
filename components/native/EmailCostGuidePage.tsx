@@ -14,6 +14,7 @@ import { siteConfig as config } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { renderRich } from "../site/richText";
+import { buildQuotes, CAPTURED_ON_HEAD_LABEL } from "../../lib/rates";
 
 const t = uiStringsFor(config.language);
 
@@ -23,6 +24,7 @@ type PageSection = {
   title?: string;
   body?: string;
   items?: SectionItem[];
+  table?: { rates?: boolean };
 };
 type FaqItem = { question: string; answer: string };
 type PageCta = { label: string; href: string };
@@ -38,6 +40,25 @@ const content = pageContent as unknown as GuideContent;
 const sections = content.sections ?? [];
 const primaryCta = (content.ctas ?? [])[0];
 const secondaryCta = (content.ctas ?? [])[1];
+
+/* The tier table: every cell is computed from the same captured rate dataset
+   the calculator uses (lib/rates.ts) — no number on this page is written by
+   hand — and each column is stamped with the capture date. */
+const TIER_CONTACTS = [500, 2_500, 10_000];
+const tierColumns = TIER_CONTACTS.map((contacts) => ({
+  contacts,
+  quotes: buildQuotes(contacts, null, { sms: false }).lines,
+}));
+const tierRows = Array.from(new Set(tierColumns[0].quotes.map((q) => q.vendor)))
+  .map((vendor) => ({
+    vendor,
+    cells: tierColumns.map(({ quotes }) => quotes.find((q) => q.vendor === vendor)),
+  }))
+  .sort(
+    (a, b) => (a.cells[0]?.monthly ?? Infinity) - (b.cells[0]?.monthly ?? Infinity),
+  );
+const fmtMonthly = (value: number) =>
+  `$${value.toLocaleString("en-US", { maximumFractionDigits: value % 1 ? 2 : 0 })}`;
 
 // Phrases the copy itself names, mapped to the pages they point at. Exact,
 // case-sensitive, longest first, so no word of the approved copy changes.
@@ -107,6 +128,58 @@ export default function EmailCostGuidePage() {
             <section className="section" id={section.id} key={section.id}>
               <h2 className="panel-title">{section.title}</h2>
               {section.body ? <p className="muted">{linkify(section.body)}</p> : null}
+              {section.table?.rates ? (
+                <div className="grid grid--2">
+                  <div>
+                    <div className="table-scroll">
+                      <table className="data-table">
+                        <caption>
+                          The cheapest published plan that fits each contact count, computed
+                          from prices captured {CAPTURED_ON_HEAD_LABEL} from each vendor&apos;s
+                          own pricing page.
+                        </caption>
+                        <thead>
+                          <tr>
+                            <th scope="col">Platform</th>
+                            {tierColumns.map(({ contacts }) => (
+                              <th scope="col" key={contacts}>
+                                {contacts.toLocaleString("en-US")} contacts
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {tierRows.map((row) => (
+                            <tr key={row.vendor}>
+                              <th scope="row">{row.vendor}</th>
+                              {row.cells.map((cell, index) => (
+                                <td key={tierColumns[index].contacts}>
+                                  {cell ? `${fmtMonthly(cell.monthly)}/mo` : "—"}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                    <p className="muted receipt__spread">
+                      Estimates for planning — confirm the price at the vendor&apos;s own
+                      checkout. It never changes your price or this site&apos;s numbers.
+                    </p>
+                  </div>
+                  <div className="card">
+                    <h3>Price your own list — free</h3>
+                    <p className="muted">
+                      Type your contact count into the free email marketing cost calculator
+                      on the homepage for a ranked, dated monthly estimate at your exact
+                      size — no account, nothing leaves your browser.
+                    </p>
+                    <Link className="btn btn--primary" href="/">
+                      Price my list now
+                    </Link>
+                  </div>
+                </div>
+              ) : null}
               {section.items?.length ? (
                 <div className="grid grid--3">
                   {section.items.map((item) => (
