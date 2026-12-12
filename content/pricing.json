@@ -1,7 +1,7 @@
 {
-  "title": "Pricing – Email Marketing Cost Calculator",
+  "title": "Why everything here is free – Email Marketing Cost Calculator",
   "description": "Nothing on this site costs money: the calculator, the 12-month projection, the exports and saved comparisons are all free. How the site is funded by affiliate commissions instead.",
-  "h1": "Pricing and funding",
+  "h1": "Why everything here is free",
   "heroText": "There is nothing to buy on this site. The calculator, the projection, the exports and the saved comparisons are free to use as often as you like — no account, no quota, no upgrade — and the site pays its way with affiliate commissions that never change your price or the numbers.",
   "ctas": [
     {
@@ -30,7 +30,7 @@
         },
         {
           "title": "Saved comparisons",
-          "body": "Name and keep comparisons in your own browser, list them on the saved-comparisons page, export the whole list as CSV and import it on another device."
+          "body": "Name and keep comparisons in your own browser, list them under the calculator, export the whole list as CSV and import it on another device."
         }
       ]
     },
@@ -113,7 +113,7 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Pricing and funding",
-    "dateModified": "2026-12-11"
+    "name": "Why everything here is free",
+    "dateModified": "2026-12-12"
   }
 }

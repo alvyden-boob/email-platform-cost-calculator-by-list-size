@@ -194,6 +194,11 @@ const primary = {
     savesLoadNote: "Loading puts the saved numbers back into the calculator and opens it.",
     savesPersistNote: "Saved here in this browser as you change them — export the CSV before you clear this site's data.",
     sendsPlaceholder: "e.g. 10,000",
+    freeFitLine: "Your list fits {vendor} {plan} — $0 a month.",
+    switchSavingLine: "Switching from {from} to {to} saves about ${amount} a year.",
+    vendorPricingCta: "See {vendor}'s official pricing page",
+    affiliateDisclosure:
+      "We may earn a commission when you sign up through links on this site — it never changes your price and never changes the numbers here.",
     spreadLine: "The spread between the cheapest and the dearest line: {spread} a month.",
     startOver: "Start over",
     toolLabel: "Email platform cost calculator",
