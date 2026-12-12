@@ -226,7 +226,7 @@
     },
     {
       "path": "/platforms/mailchimp-pricing-calculator/",
-      "contentKey": "platforms-mailchimp-pricing-calculator",
+      "contentKey": "mailchimp-pricing-calculator",
       "role": "tool_variant",
       "title": "Mailchimp Pricing Calculator – Cost by Contacts & Sends",
       "description": "Estimate your Mailchimp monthly cost by contacts and send volume, with tiers, contact-based billing, overages and add-ons explained with dated, sourced figures.",

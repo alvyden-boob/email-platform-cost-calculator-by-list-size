@@ -236,10 +236,6 @@
       "body": "Platform prices change without much announcement, and a comparison built on last year's page misleads. Every figure in the calculator carries the date it was read from the vendor's own page — the capture date — and when a platform's price or a free-plan cutoff moves, the change is logged on the [price-changes page](/updates/) before the calculator's dataset is updated.",
       "items": [
         {
-          "title": "Dated and linked",
-          "body": "Each result row names the vendor page it came from and the day it was read. Two clicks take you from a cost estimate to the source."
-        },
-        {
           "title": "Change log",
           "body": "When a vendor moves a price or a free-plan cutoff, the [price change log](/updates/) records what changed and when, so a comparison you saved stays honest."
         },

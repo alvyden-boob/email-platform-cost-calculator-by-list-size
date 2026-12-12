@@ -173,7 +173,7 @@
     {
       "id": "worked-example",
       "title": "Worked example",
-      "body": "A store with 1,200 contacts sending two campaigns a month plus automation: on Mailchimp the contact count places you above the free tier, so the Standard plan applies; the calculator shows the tier, the estimated bill with the current figures above, and the per-contact rate so you can hold it against Brevo's $9 Starter and Klaviyo's $20 Email tier at the same size.",
+      "body": "A store with 1,200 contacts sending two campaigns a month plus automation: on Mailchimp the contact count places you above the free tier, so the Standard plan applies; the calculator shows the tier, the estimated bill with the current figures above, and the per-contact rate so you can hold it against Brevo's $9 Starter and Klaviyo's $20 Email tier at the same size. For the same math side by side, the [email marketing cost comparison](/email-marketing-cost-comparison/) prices Mailchimp, Brevo and Klaviyo at one list size, each figure dated.",
       "steps": [
         {
           "title": "Enter your contact count",

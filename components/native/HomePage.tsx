@@ -112,7 +112,7 @@ function CaptureTable({ table }: { table: HomeTable }) {
   return (
     <figure className="figure table-figure">
       <div className="ss-scroll">
-        <table>
+        <table className="data-table">
           {table.caption ? <caption>{table.caption}</caption> : null}
           <thead>
             <tr>
@@ -192,10 +192,10 @@ export default function HomePage() {
               <Link href="/updates/">price-change log</Link>.
             </p>
             <section className="home-tool" id="calculator">
+              <CostCalculator strings={t} language={config.language} />
               {calculator?.body ? (
                 <p className="muted prose-measure">{renderRich(calculator.body)}</p>
               ) : null}
-              <CostCalculator strings={t} language={config.language} />
             </section>
             {heroRest ? <p className="muted home-hero-rest">{renderRich(heroRest)}</p> : null}
           </div>
