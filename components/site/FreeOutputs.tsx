@@ -264,7 +264,13 @@ export function SavedComparisonsSection({
   }
 
   return (
-    <div className="panel paper saved-scenarios" role="region" aria-label={t.savedComparisonsTitle}>
+    <div
+      className={
+        saved.length === 0 ? "saved-scenarios saved-scenarios--idle" : "panel paper saved-scenarios"
+      }
+      role="region"
+      aria-label={t.savedComparisonsTitle}
+    >
       <h3 className="entitlements__title">{t.savedComparisonsTitle}</h3>
       {saved.length === 0 ? (
         <p className="entitlements__gate">{t.savedComparisonsEmpty}</p>
