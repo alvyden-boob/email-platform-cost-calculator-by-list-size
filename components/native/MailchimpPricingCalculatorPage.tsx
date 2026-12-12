@@ -222,15 +222,6 @@ export default function MailchimpPricingCalculatorPage() {
           {sections.map((section) => (
             <Fragment key={section.id}>
               <ReadingSection section={section} />
-              {section.id === "cost-per-contact" ? (
-                <p className="muted prose-measure">
-                  To see the same three platforms side by side at your own list size, the{" "}
-                  <Link href="/email-marketing-cost-comparison/">
-                    email marketing cost comparison
-                  </Link>{" "}
-                  prices Mailchimp, Brevo and Klaviyo together, each figure dated.
-                </p>
-              ) : null}
             </Fragment>
           ))}
 
