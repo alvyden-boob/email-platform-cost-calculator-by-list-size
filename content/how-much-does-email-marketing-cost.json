@@ -114,7 +114,7 @@
     {
       "id": "estimate",
       "title": "Estimate your own bill in four steps",
-      "body": "Do this before you pick a platform. It takes ten minutes and a spreadsheet, or one visit to the calculator.",
+      "body": "Do this before you pick a platform. It takes ten minutes and a spreadsheet, or one visit to the calculator. That visit costs nothing, like everything else on the site — [see full pricing](/pricing/) for exactly what is free and how the site is funded instead.",
       "items": [
         {
           "title": "1. List your contacts and sends",
@@ -137,7 +137,7 @@
     {
       "id": "next-step",
       "title": "Get your exact numbers",
-      "body": "Bands are for choosing a direction; your bill is set by your exact contact count and send volume. Enter both into the calculator at / and it ranks Mailchimp, Brevo and Klaviyo by real cost, each figure dated and linked to the vendor's own page — the formulas behind every number are on the methodology page. If Mailchimp is your only candidate, the single-platform calculator at /platforms/mailchimp-pricing-calculator/ prices just that one. For the same three platforms ranked cheapest at your exact list size, the [dated cross-platform view](/email-marketing-cost-comparison/) puts the bills side by side."
+      "body": "Bands are for choosing a direction; your bill is set by your exact contact count and send volume. Enter both into the calculator at / and it ranks Mailchimp, Brevo and Klaviyo by real cost, each figure dated and linked to the vendor's own page — the formulas behind every number are on the methodology page. If Mailchimp is your only candidate, the [Mailchimp pricing calculator](/platforms/mailchimp-pricing-calculator/) prices just that one. To [compare email marketing costs](/email-marketing-cost-comparison/) side by side at your exact list size, the dated cross-platform view puts the three bills next to each other."
     }
   ],
   "faq": [

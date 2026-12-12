@@ -294,6 +294,14 @@
     {
       "question": "Can I compare a projection for next year?",
       "answer": "Yes — the projection is free. Every receipt includes a 12-month projection at today's captured rates, side by side for Mailchimp, Brevo and Klaviyo, so you can see which platform becomes expensive first. Where a platform sells annual billing, the projection charges the year up front in month 1, the way the vendor actually bills it. Save the comparison in your browser and re-run it whenever your list changes."
+    },
+    {
+      "question": "Why does email marketing pricing vary so much between businesses?",
+      "answer": "Because vendors bill in tiers set by your contact count, and every tier has a different plan limit. Two businesses with the same audience can pay very different amounts once one crosses into the next tier, or sends more emails than its plan allows. The [email marketing pricing](/how-much-does-email-marketing-cost/) guide walks through the vendor-neutral math by list size and sending volume, with each vendor's own published limits."
+    },
+    {
+      "question": "How do I read the calculator's price output?",
+      "answer": "Each receipt lists the plan each vendor would put you on at your contact count and monthly sends, cheapest first, with the date the figure was captured. Where a vendor's free tier covers your size, the receipt shows $0 and the free limit you sit under; past that limit it shows the smallest paid plan and the tier it lands in. Nothing here is a quote — it is the vendor's published rate at your numbers, and the [free email marketing cost calculator](/#calculator) re-runs it whenever you change the inputs."
     }
   ],
   "schema": {
