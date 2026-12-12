@@ -203,7 +203,7 @@
     {
       "id": "peak-contact-billing",
       "title": "How Mailchimp counts contacts (peak contact billing)",
-      "body": "Mailchimp pricing by contact count works in ranges, not exact numbers: every plan tier covers a band of stored contacts, and your bill follows the band your list lands in. Mailchimp's monthly plans are billed on what is often called peak contact billing — the highest stored contact count you reach in the billing period sets the bill, so an import or a seasonal push that crosses into a dearer band mid-cycle lifts the whole cycle, and deleting subscribers afterwards does not rewind a cycle that has already stepped up. This mailchimp cost calculator prices your list the way the vendor does, at your exact stored count, with every tier figure dated to its source page (captured 3 December 2026)."
+      "body": "Mailchimp pricing by contact count works in ranges, not exact numbers: every plan tier covers a band of stored contacts, and your bill follows the band your list lands in. Mailchimp's monthly plans run on Mailchimp peak contact billing: the highest stored contact count you reach in the billing period sets the bill, so an import or a seasonal push that crosses into a dearer band mid-cycle lifts the whole cycle, and deleting subscribers afterwards does not rewind a cycle that has already stepped up. This Mailchimp cost calculator prices your list the way the vendor does, at your exact stored count, with every tier figure dated to its source page (captured 3 December 2026)."
     },
     {
       "id": "over-contact-limit",
