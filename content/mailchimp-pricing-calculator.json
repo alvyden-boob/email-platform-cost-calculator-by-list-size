@@ -199,6 +199,72 @@
         "credit": "Tiger Lily via Pexels",
         "sourceUrl": "https://www.pexels.com/photo/two-people-holding-documents-7109240/"
       }
+    },
+    {
+      "id": "peak-contact-billing",
+      "title": "How Mailchimp counts contacts (peak contact billing)",
+      "body": "Mailchimp pricing by contact count works in ranges, not exact numbers: every plan tier covers a band of stored contacts, and your bill follows the band your list lands in. Mailchimp's monthly plans are billed on what is often called peak contact billing — the highest stored contact count you reach in the billing period sets the bill, so an import or a seasonal push that crosses into a dearer band mid-cycle lifts the whole cycle, and deleting subscribers afterwards does not rewind a cycle that has already stepped up. This mailchimp cost calculator prices your list the way the vendor does, at your exact stored count, with every tier figure dated to its source page (captured 3 December 2026)."
+    },
+    {
+      "id": "over-contact-limit",
+      "title": "What happens when you go over your contact limit",
+      "body": "It depends on the plan, and the two halves behave differently. On the Free tier, going over the contact limit pauses sending until you upgrade or clean the list — a stopped campaign, not an invoice, as stated on Mailchimp's own pricing page on 3 December 2026. On a paid monthly plan, crossing into the next contact band raises the bill onto that band's rate, so the cost arrives as money rather than a pause. Either way the trigger is stored contacts, not sends: culling unengaged subscribers before a cycle starts is the cheapest fix.",
+      "items": [
+        {
+          "title": "Free plan: sending pauses",
+          "body": "Over the Free tier's contact limit (250 contacts as captured 3 December 2026), Mailchimp stops sending rather than billing. Campaigns resume when you upgrade or bring the audience back under the limit."
+        },
+        {
+          "title": "Paid plans: the band steps up",
+          "body": "A stored count that crosses into the next band moves the account onto that band's rate for the billing that follows it, per Mailchimp's own billing pages at the 3 December 2026 check — confirm the exact step at checkout. The calculator's table shows each band's dated price, so a boundary crossing is never a surprise."
+        },
+        {
+          "title": "The cheap fix is subtraction",
+          "body": "Contacts are counted whether they open anything or not, so removing bounced and unengaged addresses before renewal lowers the count the bill is set on — and it costs nothing."
+        }
+      ]
+    },
+    {
+      "id": "surprise-bills",
+      "title": "Surprise bills people keep reporting — and how to avoid them",
+      "body": "The pattern behind most Mailchimp billing complaints is the same: the list, not the campaign, moved the number. Three recurring ones, and the check that catches each. New to the whole subject? The guide to [email marketing cost](/how-much-does-email-marketing-cost/) explains what drives any platform's monthly bill.",
+      "items": [
+        {
+          "title": "The peak you forgot",
+          "body": "An import, a merged audience or a seasonal push lifts the stored count into a dearer band mid-cycle, and peak contact billing sets the bill from that high point. Check the audience counter before renewal, not after."
+        },
+        {
+          "title": "The promo that stepped back",
+          "body": "Promotional rates — the 12-month discounts on Standard and Premium shown in the table above — end and the regular rate returns, exactly as the dated table states. Budget from the regular rate, not the intro price."
+        },
+        {
+          "title": "The tier that stopped fitting",
+          "body": "Paying annually locks a tier in for a year; a list that outgrows it mid-year pays peak-contact prices on top of the commitment. Run the 12-month view in the calculator before committing either way."
+        }
+      ]
+    },
+    {
+      "id": "mailchimp-cost-faq",
+      "title": "Mailchimp cost FAQ: overages, downgrades, cancellation",
+      "body": "Short answers to the billing questions this page is asked most, each checked against Mailchimp's own pricing and billing pages on 3 December 2026 — confirm on the vendor's page before you rely on any of them. For the wider five-platform picture, the [email marketing cost comparison](/email-marketing-cost-comparison/) lays the dated bills side by side at one list size.",
+      "items": [
+        {
+          "title": "Does Mailchimp charge overage fees?",
+          "body": "Not as a per-unit surcharge line: a paid plan that crosses into a bigger contact band moves onto that band's rate, and the Free tier pauses instead of billing. There is no separate overage line in the tiers captured on 3 December 2026."
+        },
+        {
+          "title": "When does a downgrade take effect?",
+          "body": "A smaller contact band applies at the start of the next billing cycle per Mailchimp's billing pages at the 3 December 2026 check — so a cull you make today lowers the next bill, not the current one."
+        },
+        {
+          "title": "How do I cancel or stop the billing?",
+          "body": "Cancellation is handled in the account's billing settings; the paid period already bought runs to its end and is not refunded pro rata at the check date. Downgrade to Free first if you want sending to continue on the free terms."
+        },
+        {
+          "title": "How much does Mailchimp cost in 2026?",
+          "body": "How much does mailchimp cost is answered per list, not per vendor: enter your stored contact count and monthly sends into the calculator above and it returns the dated figure for each tier, free tier included."
+        }
+      ]
     }
   ],
   "faq": [
