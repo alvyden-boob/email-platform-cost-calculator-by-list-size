@@ -16,8 +16,8 @@
 //   are anchored to two independent August-2026 reviews and every Kit paid
 //   quote carries the estimate stamp.
 import { brevoPick, type BrevoQuoteData } from "./brevo-catalog";
-import { mailerlitePick, type MailerLiteQuoteData } from "./mailerlite-catalog";
-import { kitPick, type KitQuoteData } from "./kit-catalog";
+import { mailerlitePick, MAILERLITE_FREE, type MailerLiteQuoteData } from "./mailerlite-catalog";
+import { kitPick, KIT_FREE, type KitQuoteData } from "./kit-catalog";
 
 export const MAILCHIMP = "Mailchimp";
 export const BREVO = "Brevo";
@@ -314,7 +314,7 @@ function mailerliteLine(data: MailerLiteQuoteData): QuoteLine {
       annualCaptured: true,
       approximate: false,
       beyondCapture: false,
-      freeContactCap: ML_FREE_CONTACTS,
+      freeContactCap: MAILERLITE_FREE.maxSubscribers,
       stamps: ["free tier", CHECKED_STAMP_SECOND],
       notes: [`${data.detail} Catalog checked 9 December 2026.`],
       capturedOn: CAPTURED_ON_LABEL_SECOND,
@@ -353,7 +353,7 @@ function kitLine(data: KitQuoteData): QuoteLine {
     annualCaptured: false,
     approximate: !data.free,
     beyondCapture: data.beyondCapture,
-    freeContactCap: data.free ? KIT_FREE_CONTACTS : undefined,
+    freeContactCap: data.free ? KIT_FREE.maxSubscribers : undefined,
     stamps: data.free
       ? ["free tier", CHECKED_STAMP_SECOND]
       : data.beyondCapture

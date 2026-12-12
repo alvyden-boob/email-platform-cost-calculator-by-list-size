@@ -48,6 +48,7 @@ type ReceiptLine = {
   stamps: string[];
   warning?: string;
   note: string;
+  freeContactCap?: number;
 };
 
 type Receipt = {
