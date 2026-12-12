@@ -1,4 +1,4 @@
-// Dated pricing model for the three launch platforms. Every figure traces to
+// Dated pricing model for the five covered platforms. Every figure traces to
 // the vendor's own published pricing page:
 // - Mailchimp: mailchimp.com/pricing/ captured 2 December 2026; the free
 //   limit was re-checked against the live page on 3 December 2026 and
@@ -7,17 +7,35 @@
 //   (generated 29 September 2026), fetched 3 December 2026 — brevo-catalog.ts.
 // - Klaviyo: klaviyo.com/pricing, checked 3 December 2026. Its $1 first
 //   month is a limited-time promotion and is always labeled as one.
+// - MailerLite: mailerlite.com/pricing.md, MailerLite's own machine-readable
+//   catalog (updated 8 September 2026), checked 9 December 2026 —
+//   mailerlite-catalog.ts. Plans were renamed 16 June 2026 (Growing
+//   Business → Comfort, Advanced → Power).
+// - Kit: kit.com/pricing, checked 9 December 2026 — kit-catalog.ts. Kit's
+//   page renders tier prices in a JavaScript slider, so its dollar figures
+//   are anchored to two independent August-2026 reviews and every Kit paid
+//   quote carries the estimate stamp.
 import { brevoPick, type BrevoQuoteData } from "./brevo-catalog";
+import { mailerlitePick, type MailerLiteQuoteData } from "./mailerlite-catalog";
+import { kitPick, type KitQuoteData } from "./kit-catalog";
 
 export const MAILCHIMP = "Mailchimp";
 export const BREVO = "Brevo";
 export const KLAVIYO = "Klaviyo";
+export const MAILERLITE = "MailerLite";
+export const KIT = "Kit";
 
 /** The capture sweep the capture table cites (baseline 2 Dec, re-checked). */
 export const CAPTURED_AT = "2026-12-03";
+/** The second capture sweep: MailerLite and Kit, checked 9 Dec 2026. */
+export const CAPTURED_AT_SECOND = "2026-12-09";
 /** The date the receipt head prints. */
 export const CAPTURED_ON_LABEL = "3 Dec 2026";
+export const CAPTURED_ON_LABEL_SECOND = "9 Dec 2026";
+/** The receipt head covers both sweeps. */
+export const CAPTURED_ON_HEAD_LABEL = "3 & 9 Dec 2026";
 const CHECKED_STAMP = "checked 3 Dec";
+const CHECKED_STAMP_SECOND = "checked 9 Dec";
 
 export const CONTACTS_MAX = 2_000_000;
 export const SENDS_MAX = 500_000;
@@ -35,6 +53,8 @@ export type QuoteLine = {
   notes: string[];
   capturedOn: string;
   basis: string;
+  /** Published subscriber/contact cap when this line is a free tier (drives the free-fit tip). */
+  freeContactCap?: number;
 };
 
 export type Receipt = {
@@ -60,6 +80,7 @@ export function mailchimpQuote(contacts: number, sends: number, sms: boolean): Q
     const sendHeadroom = MC_FREE_SENDS - sends;
     return {
       vendor: MAILCHIMP,
+      freeContactCap: MC_FREE_CONTACTS,
       plan: "Free",
       monthly: 0,
       yearly: 0,
@@ -216,6 +237,7 @@ export function klaviyoQuote(contacts: number, sends: number, sms: boolean): Quo
     return {
       vendor: KLAVIYO,
       plan: "Free",
+      freeContactCap: KV_FREE_PROFILES,
       monthly: 0,
       yearly: 0,
       annualCaptured: true,
@@ -280,6 +302,74 @@ export function klaviyoQuote(contacts: number, sends: number, sms: boolean): Quo
   };
 }
 
+/* ---------- MailerLite ---------- */
+
+function mailerliteLine(data: MailerLiteQuoteData): QuoteLine {
+  if (data.free) {
+    return {
+      vendor: MAILERLITE,
+      plan: data.plan,
+      monthly: 0,
+      yearly: 0,
+      annualCaptured: true,
+      approximate: false,
+      beyondCapture: false,
+      freeContactCap: ML_FREE_CONTACTS,
+      stamps: ["free tier", CHECKED_STAMP_SECOND],
+      notes: [`${data.detail} Catalog checked 9 December 2026.`],
+      capturedOn: CAPTURED_ON_LABEL_SECOND,
+      basis: "contacts and sends",
+    };
+  }
+  const comfort = data.plan.startsWith("Comfort");
+  return {
+    vendor: MAILERLITE,
+    plan: data.plan,
+    monthly: data.monthly,
+    yearly: data.yearly,
+    annualCaptured: comfort,
+    approximate: false,
+    beyondCapture: data.beyondCapture,
+    stamps: data.beyondCapture ? ["confirm at checkout", CHECKED_STAMP_SECOND] : [CHECKED_STAMP_SECOND],
+    warning: data.beyondCapture
+      ? "Past the catalog's 100,000-contact ceiling; MailerLite prices bigger tiers at checkout — this captured figure is the floor."
+      : undefined,
+    notes: [`${data.detail} Catalog checked 9 December 2026.`],
+    capturedOn: CAPTURED_ON_LABEL_SECOND,
+    basis: "contacts and sends",
+  };
+}
+
+/* ---------- Kit ---------- */
+
+function kitLine(data: KitQuoteData): QuoteLine {
+  const yearlyNote =
+    "Kit advertises about two months free on annual billing, so the yearly figure printed is the no-discount floor (monthly × 12).";
+  return {
+    vendor: KIT,
+    plan: data.plan,
+    monthly: data.monthly,
+    yearly: data.yearly,
+    annualCaptured: false,
+    approximate: !data.free,
+    beyondCapture: data.beyondCapture,
+    freeContactCap: data.free ? KIT_FREE_CONTACTS : undefined,
+    stamps: data.free
+      ? ["free tier", CHECKED_STAMP_SECOND]
+      : data.beyondCapture
+        ? ["estimate", "confirm at checkout", CHECKED_STAMP_SECOND]
+        : ["estimate", CHECKED_STAMP_SECOND],
+    warning: data.beyondCapture
+      ? "Past the captured 25,000-subscriber step; Kit prices bigger steps at checkout — this captured figure is the floor."
+      : undefined,
+    notes: data.free
+      ? [`${data.detail} Pricing page checked 9 December 2026.`]
+      : [`${data.detail} Pricing page checked 9 December 2026. ${yearlyNote}`],
+    capturedOn: CAPTURED_ON_LABEL_SECOND,
+    basis: "contacts (sends never capped)",
+  };
+}
+
 /* ---------- the receipt ---------- */
 
 export function buildQuotes(contacts: number | null, sends: number | null, options?: { sms?: boolean }): Receipt {
@@ -290,6 +380,8 @@ export function buildQuotes(contacts: number | null, sends: number | null, optio
     mailchimpQuote(c, s, sms),
     brevoLine(brevoPick(c, s), sms, s),
     klaviyoQuote(c, s, sms),
+    mailerliteLine(mailerlitePick(c, s)),
+    kitLine(kitPick(c, s)),
   ];
   const totalMonthly = lines.reduce((sum, line) => sum + line.monthly, 0);
   const totalYearly = lines.reduce((sum, line) => sum + line.yearly, 0);
@@ -307,7 +399,7 @@ export function buildQuotes(contacts: number | null, sends: number | null, optio
     "Estimates cover platform fees only — sending rules such as CAN-SPAM compliance are the sender's own obligation, not a line item.",
     'Yearly figures stamped "estimate" are monthly × 12 where the vendor publishes no annual price.',
   ];
-  const method = `Each vendor is placed in its own captured tier for ${c.toLocaleString("en-US")} contacts and ${s.toLocaleString("en-US")} emails a month${sms ? ", with each vendor's published SMS terms applied or noted" : ""}. Mailchimp: free under 250 contacts and 500 emails, then the Essentials/Standard entry steps. Brevo: contact caps per email-volume tier from the vendor's catalog (base price + credit band). Klaviyo: profile steps, straight line between captured points. Totals are the sum of the three plans; sources checked 3 December 2026.`;
+  const method = `Each vendor is placed in its own captured tier for ${c.toLocaleString("en-US")} contacts and ${s.toLocaleString("en-US")} emails a month${sms ? ", with each vendor's published SMS terms applied or noted" : ""}. Mailchimp: free under 250 contacts and 500 emails, then the Essentials/Standard entry steps. Brevo: contact caps per email-volume tier from the vendor's catalog (base price + credit band). Klaviyo: profile steps, straight line between captured points. MailerLite: the cheapest Comfort tier covering both the contacts and the sends (Comfort includes 10× its tier's contact ceiling in emails a month, and its annual billing takes 10% off); when no Comfort tier covers the sends, the smallest Power tier covering the contacts — MailerLite's Power plan sends without a monthly cap, subject to its fair-use policy, and the vendor auto-bumps the tier rather than billing overage. Kit: a straight line between the captured Creator steps — Kit never caps sends on any plan, and its tier figures are anchored to reported prices, so checkout confirms the exact step. Totals are the sum of the five plans; sources checked 3 and 9 December 2026.`;
   return { lines, totalMonthly, totalYearly, footnotes, method, notices };
 }
 
@@ -326,6 +418,13 @@ export const CAPTURE_TABLE = [
   { vendor: KLAVIYO, item: "Free — 250 profiles, 500 emails a month", monthly: "$0", yearly: "$0" },
   { vendor: KLAVIYO, item: "Email — 500 profiles", monthly: "$20.00", yearly: "$240 (monthly × 12)" },
   { vendor: KLAVIYO, item: "Marketing — 500 profiles ($1 first month, limited time)", monthly: "$25.00", yearly: "$300 (monthly × 12)" },
+  { vendor: MAILERLITE, item: "Free — 250 contacts, 2,500 emails a month, 2 seats", monthly: "$0", yearly: "$0" },
+  { vendor: MAILERLITE, item: "Comfort — 15,000-contact tier (150,000 emails included)", monthly: "$129.00", yearly: "$1,393 (annual, 10% off)" },
+  { vendor: MAILERLITE, item: "Comfort — 100,000-contact tier (1,000,000 emails included)", monthly: "$439.00", yearly: "$4,741 (annual, 10% off)" },
+  { vendor: MAILERLITE, item: "Power — 10,000-contact tier (no monthly send cap)", monthly: "$129.00", yearly: "$1,548 (monthly × 12)" },
+  { vendor: KIT, item: "Free (Newsletter) — 10,000 subscribers, sends uncapped", monthly: "$0", yearly: "$0" },
+  { vendor: KIT, item: "Creator — 10,000-subscriber step", monthly: "$139.00", yearly: "$1,668 (monthly × 12)" },
+  { vendor: KIT, item: "Creator — 25,000-subscriber step", monthly: "$199.00", yearly: "$2,388 (monthly × 12)" },
 ];
 
 export const rateCaptures = [
@@ -349,6 +448,20 @@ export const rateCaptures = [
     checkedOn: CAPTURED_AT,
     blurb:
       "Profile steps read from Klaviyo's pricing page; the $1 first month is a limited-time promotion and is labeled as one.",
+  },
+  {
+    vendor: MAILERLITE,
+    sourceUrl: "https://www.mailerlite.com/pricing",
+    checkedOn: CAPTURED_AT_SECOND,
+    blurb:
+      "Read from MailerLite's own machine-readable catalog (mailerlite.com/pricing.md, updated 8 September 2026), with MailerLite's June 2026 plan rename applied (Growing Business → Comfort, Advanced → Power).",
+  },
+  {
+    vendor: KIT,
+    sourceUrl: "https://kit.com/pricing",
+    checkedOn: CAPTURED_AT_SECOND,
+    blurb:
+      "Plan structure from Kit's pricing page; tier dollar figures are anchored to two independent August-2026 reviews because Kit's page renders prices in a JavaScript slider — checkout confirms the exact step.",
   },
 ];
 

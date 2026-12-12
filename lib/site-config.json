@@ -842,7 +842,7 @@
       "states": {
         "idle": "Empty inputs, no result rows drawn; the button reads 'Calculate my email costs'",
         "working": "Not applicable: arithmetic completes instantly in the browser; the receipt rows",
-        "success": "Three platform rows print as line items with monthly and yearly figures and each",
+        "success": "Five platform rows print as line items with monthly and yearly figures and each",
         "error": "A non-numeric or out-of-range contact count warns inline under the field while the last valid receipt stays on screen.",
         "empty": "The result well stays blank until the visitor's own input produces a figure; the worked example sits beside the tool, no"
       },

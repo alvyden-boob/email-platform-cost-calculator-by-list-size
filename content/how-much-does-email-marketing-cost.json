@@ -91,7 +91,7 @@
     {
       "id": "platforms",
       "title": "What each platform looks like",
-      "body": "The calculator covers three platforms, so that is what this guide prices. Each figure is date-stamped and checked against the vendor's own pricing page monthly, with changes logged on /updates/.",
+      "body": "The calculator covers five platforms, so that is what this guide prices. Each figure is date-stamped and checked against the vendor's own pricing page monthly, with changes logged on /updates/.",
       "items": [
         {
           "title": "Mailchimp",
@@ -122,7 +122,7 @@
         },
         {
           "title": "2. Find your tier on each platform",
-          "body": "Place those two numbers against each vendor's published tiers and note the monthly rate for the tier each one puts you in. This is the arithmetic the calculator does for all three platforms at once."
+          "body": "Place those two numbers against each vendor's published tiers and note the monthly rate for the tier each one puts you in. This is the arithmetic the calculator does for all five platforms at once."
         },
         {
           "title": "3. Add your overage exposure",
@@ -137,13 +137,13 @@
     {
       "id": "next-step",
       "title": "Get your exact numbers",
-      "body": "Bands are for choosing a direction; your bill is set by your exact contact count and send volume. Enter both into the calculator at / and it ranks Mailchimp, Brevo and Klaviyo by real cost, each figure dated and linked to the vendor's own page — the formulas behind every number are on the methodology page. If Mailchimp is your only candidate, the [Mailchimp pricing calculator](/platforms/mailchimp-pricing-calculator/) prices just that one. The [email marketing cost comparison](/email-marketing-cost-comparison/) puts the three dated bills side by side at your exact list size."
+      "body": "Bands are for choosing a direction; your bill is set by your exact contact count and send volume. Enter both into the calculator at / and it ranks Mailchimp, Brevo, Klaviyo, MailerLite and Kit by real cost, each figure dated and linked to the vendor's own page — the formulas behind every number are on the methodology page. If Mailchimp is your only candidate, the [Mailchimp pricing calculator](/platforms/mailchimp-pricing-calculator/) prices just that one. The [email marketing cost comparison](/email-marketing-cost-comparison/) puts the five dated bills side by side at your exact list size."
     }
   ],
   "faq": [
     {
       "question": "How much does email marketing cost per month for 5,000 contacts?",
-      "answer": "It depends on the platform and how often you send, because 5,000 contacts puts you past the free tiers but well inside the paid range. Enter the number into the calculator and it shows the exact monthly figure for each of the three platforms, dated to the day each price was captured."
+      "answer": "It depends on the platform and how often you send, because 5,000 contacts puts you past the free tiers but well inside the paid range. Enter the number into the calculator and it shows the exact monthly figure for each of the five platforms, dated to the day each price was captured."
     },
     {
       "question": "Are free plans good enough?",
@@ -151,7 +151,7 @@
     },
     {
       "question": "What do overage fees actually add to a bill?",
-      "answer": "Whatever the vendor's pricing page says per unit past your tier — and not all vendors charge them the same way. One of the three platforms here does not bill overages at all and pauses sending instead, which the results flag alongside every quote."
+      "answer": "Whatever the vendor's pricing page says per unit past your tier — and not all vendors charge them the same way. One of the five platforms here does not bill overages at all and pauses sending instead, which the results flag alongside every quote."
     },
     {
       "question": "Does paying annually really save money?",

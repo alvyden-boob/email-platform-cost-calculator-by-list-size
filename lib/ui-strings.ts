@@ -67,8 +67,8 @@ const primary = {
   capturesStatus: "{shown} of {total} captures shown",
   capturesEmpty: "No capture matches that search.",
   // media
-  mediaAlt: "A business owner at a desk comparing three platforms' pricing pages on paper.",
-  mediaCaption: "The desk where each vendor's pricing page was checked and dated on 3 December 2026.",
+  mediaAlt: "A business owner at a desk comparing five platforms' pricing pages on paper.",
+  mediaCaption: "The desk where each vendor's pricing page was checked and dated on 3 and 9 December 2026.",
   // contact form
   contactNameLabel: "Your name",
   contactNamePlaceholder: "Alex Rivera",
@@ -129,7 +129,7 @@ const primary = {
   // side-by-side 12-month projection (Planner and Pro)
   projectionTitle: "Side-by-side 12-month projection",
   projectionIncluded: "From the same captured rates as your receipt",
-  projectionGate: "The 12-month, three-platform view is included free with every result.",
+  projectionGate: "The 12-month, five-platform view is included free with every result.",
   projectionGateCta: "See what's included",
   projectionMonth: "Month",
   projectionCharge: "charge",
@@ -195,6 +195,7 @@ const primary = {
     savesPersistNote: "Saved here in this browser as you change them — export the CSV before you clear this site's data.",
     sendsPlaceholder: "e.g. 10,000",
     freeFitLine: "Your list fits {vendor} {plan} — $0 a month.",
+    freeFitOthers: "— other free tiers fit too",
     switchSavingLine: "Switching from {from} to {to} saves about ${amount} a year.",
     vendorPricingCta: "See {vendor}'s official pricing page",
     affiliateDisclosure:
