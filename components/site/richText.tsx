@@ -20,7 +20,7 @@ export function renderRich(text: string): ReactNode[] {
       <a
         key={key++}
         href={href}
-        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        {...(external ? { target: "_blank", rel: "nofollow sponsored noopener" } : {})}
       >
         {label}
       </a>,

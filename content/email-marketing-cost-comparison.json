@@ -69,7 +69,7 @@
     {
       "id": "prices-we-verified",
       "title": "Every price here is verified — and dated",
-      "body": "This comparison covers Mailchimp, Brevo and Klaviyo, and nothing else. Each figure on the page carries its capture date — 11 December 2026 throughout — and a link to that vendor's own pricing page, so you can check the source yourself in one click. The dataset is re-verified monthly under the site's published methodology, which also shows the formula and tier thresholds behind every calculation, so no number here is a black box. No platform appears in this comparison without a verified source, and where a vendor publishes no self-serve price, this site does not invent one."
+      "body": "This comparison covers Mailchimp, Brevo and Klaviyo, and nothing else. Each figure on the page carries its capture date — 11 December 2026 throughout — and a link to that vendor's own pricing page ([Mailchimp pricing](https://mailchimp.com/pricing/), [Brevo pricing](https://www.brevo.com/pricing/), [Klaviyo pricing](https://www.klaviyo.com/pricing)), so you can check the source yourself in one click. The dataset is re-verified monthly under the site's published methodology, which also shows the formula and tier thresholds behind every calculation, so no number here is a black box. No platform appears in this comparison without a verified source, and where a vendor publishes no self-serve price, this site does not invent one."
     },
     {
       "id": "billing-traps",

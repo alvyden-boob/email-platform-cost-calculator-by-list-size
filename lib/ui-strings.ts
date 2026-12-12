@@ -123,7 +123,7 @@ const primary = {
   authRequiredNote: "Saving needs an account, and accounts aren't open yet — your receipt stays on this device.",
   exportAuthNote: "Exports need a paid plan, and accounts aren't open yet — your comparison stays on this device.",
   exportUpgrade: "CSV and print exports are free — use the export buttons on your result.",
-  usageOverUpgrade: "There is no usage limit: the calculator is free and unlimited.",
+  usageOverUpgrade: "There is no usage limit: the calculator runs free, on your device.",
   noPlanNote: "Your account has no paid plan yet — the plans page lists what saving and exporting include.",
   quotaReachedNote: "This plan keeps {limit} scenarios; upgrading raises the cap.",
   // side-by-side 12-month projection (Planner and Pro)
