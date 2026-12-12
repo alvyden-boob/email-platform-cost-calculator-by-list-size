@@ -1,7 +1,9 @@
-// The home page: the dated receipt calculator first, then the four questions
-// a stranger asks in order (how it works, where the numbers come from, free
-// vs paid, the fees disclaimer), the FAQ, and one action back to the tool.
+// The home page: the dated receipt calculator first, then every content
+// section in the order the content file sets them. The renderer below is
+// generic on purpose: any section the content adds (body, steps, cards,
+// capture table) is rendered, so no approved copy can silently go missing.
 
+import { Fragment } from "react";
 import homeContent from "../../content/home.json";
 import Link from "next/link";
 import { siteConfig as config } from "../../lib/site-config";
@@ -9,16 +11,31 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import { CAPTURED_AT } from "../../lib/rates";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { CostCalculator } from "../site/CostCalculator";
-import { renderRich, splitSentences } from "../site/richText";
+import { renderRich } from "../site/richText";
 
 const t = uiStringsFor(config.language);
 
+type HomeStep = { title?: string; body?: string };
+type HomeItem = { title?: string; body?: string };
+type HomeTableRow = {
+  cells: string[];
+  recordKey?: string;
+  evidenceRefs?: string[];
+  observedAt?: string;
+  sourceUrl?: string;
+};
+type HomeTable = {
+  caption?: string;
+  columns?: string[];
+  rows?: HomeTableRow[];
+};
 type HomeSection = {
   id: string;
   title?: string;
   body?: string;
-  items?: { title?: string; body?: string }[];
-  figure?: { src: string; alt: string; caption: string };
+  steps?: HomeStep[];
+  items?: HomeItem[];
+  table?: HomeTable;
 };
 type FaqItem = { question: string; answer: string };
 type HomeCta = { label: string; href: string; primary?: boolean };
@@ -33,13 +50,21 @@ type HomeContent = {
 };
 
 const content = homeContent as unknown as HomeContent;
+const sections = content.sections ?? [];
 const sectionById = (id: string): HomeSection | undefined =>
-  (content.sections ?? []).find((section) => section.id === id);
+  sections.find((section) => section.id === id);
 
+const calculator = sectionById("calculator");
 const howItWorks = sectionById("how-it-works");
 const whereNumbers = sectionById("where-numbers-come-from");
-const freeVsPaid = sectionById("free-vs-paid");
-const feesNote = sectionById("fees-note");
+const closing = sectionById("closing");
+const genericSections = sections.filter(
+  (section) =>
+    section.id !== "calculator" &&
+    section.id !== "how-it-works" &&
+    section.id !== "where-numbers-come-from" &&
+    section.id !== "closing"
+);
 const ctas = content.ctas ?? [];
 const primaryCta = ctas.find((cta) => cta.primary);
 const quietCtas = ctas.filter((cta) => !cta.primary);
@@ -51,6 +76,107 @@ const heroText = content.heroText ?? "";
 const heroLedeEnd = heroText.indexOf(". ");
 const heroLede = heroLedeEnd === -1 ? heroText : heroText.slice(0, heroLedeEnd + 1);
 const heroRest = heroLedeEnd === -1 ? "" : heroText.slice(heroLedeEnd + 2);
+
+function Cards({ items }: { items: HomeItem[] }) {
+  return (
+    <div className="grid grid--2 free-paid-cards">
+      {items.map((item, index) => (
+        <div className="card" key={item.title ?? index}>
+          <h3>{item.title}</h3>
+          <p className="muted">{renderRich(item.body ?? "")}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Steps({ items }: { items: HomeStep[] }) {
+  return (
+    <ol className="steps">
+      {items.map((item, index) => (
+        <li key={item.title ?? index}>
+          <span className="step-num" aria-hidden="true">
+            {index + 1}
+          </span>
+          <div>
+            <h3>{item.title}</h3>
+            <p className="muted">{renderRich(item.body ?? "")}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function CaptureTable({ table }: { table: HomeTable }) {
+  return (
+    <figure className="figure table-figure">
+      <div className="ss-scroll">
+        <table>
+          {table.caption ? <caption>{table.caption}</caption> : null}
+          <thead>
+            <tr>
+              {(table.columns ?? []).map((column) => (
+                <th key={column} scope="col">
+                  {column}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {(table.rows ?? []).map((row) => (
+              <tr key={row.recordKey ?? row.cells.join("|")}>
+                {row.cells.map((cell, index) => (
+                  <td key={index}>
+                    {index === 0 && row.sourceUrl ? (
+                      <a
+                        href={row.sourceUrl}
+                        target="_blank"
+                        rel="nofollow sponsored noopener"
+                      >
+                        {cell}
+                      </a>
+                    ) : (
+                      cell
+                    )}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <figcaption className="muted">
+        {rowDateNote(table)}
+      </figcaption>
+    </figure>
+  );
+}
+
+function rowDateNote(table: HomeTable): string {
+  const dates = (table.rows ?? [])
+    .map((row) => row.observedAt)
+    .filter((date): date is string => Boolean(date));
+  const day = dates.length > 0 ? dates[0] : "";
+  const unique = new Set(dates);
+  return unique.size <= 1
+    ? `Each price was read on the vendor's own pricing page${day ? ` on ${day}` : ""}; the platform name in the first column links to it.`
+    : "Each price was read on the vendor's own pricing page; the platform name in the first column links to it.";
+}
+
+// Every section other than the calculator, the how-it-works/where-numbers duo
+// and the closing (which render in their own layout) in content order.
+function GenericSection({ section }: { section: HomeSection }) {
+  return (
+    <section className="section" id={section.id}>
+      <h2 className="panel-title">{section.title}</h2>
+      {section.body ? <p className="muted prose-measure">{renderRich(section.body)}</p> : null}
+      {section.steps && section.steps.length > 0 ? <Steps items={section.steps} /> : null}
+      {section.items && section.items.length > 0 ? <Cards items={section.items} /> : null}
+      {section.table ? <CaptureTable table={section.table} /> : null}
+    </section>
+  );
+}
 
 export default function HomePage() {
   return (
@@ -66,42 +192,35 @@ export default function HomePage() {
               <Link href="/updates/">price-change log</Link>.
             </p>
             <section className="home-tool" id="calculator">
+              {calculator?.body ? (
+                <p className="muted prose-measure">{renderRich(calculator.body)}</p>
+              ) : null}
               <CostCalculator strings={t} language={config.language} />
             </section>
             {heroRest ? <p className="muted home-hero-rest">{renderRich(heroRest)}</p> : null}
           </div>
 
-          {howItWorks && whereNumbers ? (
+          {/* How it works renders alone; the capture-date section slots into
+              the reading flow after "Which platforms and prices it covers" so
+              the promised section order holds. */}
+          {howItWorks ? (
             <section className="section section--flush-top">
-              <div className="home-duo">
-                <section id="how-it-works">
-                  <h2 className="panel-title">{howItWorks.title}</h2>
-                  {howItWorks.body ? <p className="muted">{renderRich(howItWorks.body)}</p> : null}
-                  <ol className="steps">
-                    {(howItWorks.items ?? []).map((item, index) => (
-                      <li key={item.title}>
-                        <span className="step-num" aria-hidden="true">
-                          {index + 1}
-                        </span>
-                        <div>
-                          <h3>{item.title}</h3>
-                          <p className="muted">{renderRich(item.body ?? "")}</p>
-                        </div>
-                      </li>
-                    ))}
-                  </ol>
-                </section>
-                <section id="where-numbers-come-from">
+              <section id="how-it-works">
+                <h2 className="panel-title">{howItWorks.title}</h2>
+                {howItWorks.body ? <p className="muted">{renderRich(howItWorks.body)}</p> : null}
+                {howItWorks.steps ? <Steps items={howItWorks.steps} /> : null}
+              </section>
+            </section>
+          ) : null}
+
+          {genericSections.map((section) => (
+            <Fragment key={section.id}>
+              <GenericSection section={section} />
+              {section.id === "platforms-covered" && whereNumbers ? (
+                <section className="section" id="where-numbers-come-from">
                   <h2 className="panel-title">{whereNumbers.title}</h2>
                   {whereNumbers.body ? <p>{renderRich(whereNumbers.body)}</p> : null}
-                  <div className="vendor-items">
-                    {(whereNumbers.items ?? []).map((item) => (
-                      <p key={item.title}>
-                        <span className="vendor-name">{item.title}</span>{" "}
-                        {renderRich(item.body ?? "")}
-                      </p>
-                    ))}
-                  </div>
+                  {whereNumbers.items ? <Cards items={whereNumbers.items} /> : null}
                   <figure className="figure media-figure">
                     <img
                       className="duotone"
@@ -114,42 +233,9 @@ export default function HomePage() {
                     <figcaption>{t.mediaCaption}</figcaption>
                   </figure>
                 </section>
-              </div>
-            </section>
-          ) : null}
-
-          {freeVsPaid ? (
-            <section className="section section--band">
-              <div className="grid grid--8-4">
-                <section id="free-vs-paid">
-                  <h2 className="panel-title">{freeVsPaid.title}</h2>
-                  {freeVsPaid.body ? <p className="muted">{renderRich(freeVsPaid.body)}</p> : null}
-                  <div className="grid grid--2 free-paid-cards">
-                    {(freeVsPaid.items ?? []).map((item) => (
-                      <div className="card" key={item.title}>
-                        <h3>{item.title}</h3>
-                        <p>{renderRich(item.body ?? "")}</p>
-                      </div>
-                    ))}
-                  </div>
-                  {freeVsPaid.figure ? (
-                    <figure className="figure media-figure">
-                      <img src={freeVsPaid.figure.src} alt={freeVsPaid.figure.alt} loading="lazy" />
-                      <figcaption>{freeVsPaid.figure.caption}</figcaption>
-                    </figure>
-                  ) : null}
-                </section>
-                {feesNote ? (
-                  <section id="fees-note" className="notice notice--warn fees-note">
-                    <h2 className="panel-title">{feesNote.title}</h2>
-                    {splitSentences(feesNote.body ?? "").map((sentence, index) => (
-                      <p key={index}>{renderRich(sentence)}</p>
-                    ))}
-                  </section>
-                ) : null}
-              </div>
-            </section>
-          ) : null}
+              ) : null}
+            </Fragment>
+          ))}
 
           {content.faq && content.faq.length > 0 ? (
             <section className="section">
@@ -166,7 +252,9 @@ export default function HomePage() {
           ) : null}
 
           <section className="section section--tight">
-            <h2 className="panel-title">{t.closingTitle}</h2>
+            <h2 className="panel-title">{closing?.title ?? t.closingTitle}</h2>
+            {closing?.body ? <p className="muted prose-measure">{renderRich(closing.body)}</p> : null}
+            {closing?.items ? <Cards items={closing.items} /> : null}
             <div className="closing">
               {primaryCta ? (
                 <a className="btn btn--primary btn--big" href="#calculator">
@@ -184,6 +272,11 @@ export default function HomePage() {
                 <li>
                   <Link className="quiet-link" href="/platforms/mailchimp-pricing-calculator/">
                     Mailchimp pricing calculator
+                  </Link>
+                </li>
+                <li>
+                  <Link className="quiet-link" href="/email-marketing-cost-comparison/">
+                    Email marketing cost comparison
                   </Link>
                 </li>
               </ul>

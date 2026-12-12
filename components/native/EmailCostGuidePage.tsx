@@ -43,9 +43,14 @@ const secondaryCta = (content.ctas ?? [])[1];
 // case-sensitive, longest first, so no word of the approved copy changes.
 const LINK_PHRASES: { phrase: string; href: string }[] = [
   {
-    phrase: "/platforms/mailchimp-pricing-calculator/",
+    phrase: "Mailchimp pricing calculator",
     href: "/platforms/mailchimp-pricing-calculator/",
   },
+  {
+    phrase: "email marketing cost comparison",
+    href: "/email-marketing-cost-comparison/",
+  },
+  { phrase: "see full pricing", href: "/pricing/" },
   { phrase: "methodology page", href: "/updates/" },
   { phrase: "/updates/", href: "/updates/" },
   { phrase: "the calculator", href: "/" },

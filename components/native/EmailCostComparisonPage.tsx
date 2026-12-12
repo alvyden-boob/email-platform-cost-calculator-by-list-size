@@ -50,7 +50,6 @@ const LINK_PHRASES: { phrase: string; href: string }[] = [
     href: "/how-much-does-email-marketing-cost/",
   },
   { phrase: "the calculator", href: "/" },
-  { phrase: "/", href: "/" },
 ];
 
 function linkify(text: string): ReactNode[] {
