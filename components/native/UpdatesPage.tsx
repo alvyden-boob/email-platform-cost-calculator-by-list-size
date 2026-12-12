@@ -65,7 +65,7 @@ export default function UpdatesPage() {
             {content.lede ? <p className="lead updates-measure">{content.lede}</p> : null}
             {(content.intro ?? []).map((paragraph) => (
               <p className="muted updates-measure" key={paragraph.slice(0, 24)}>
-                {paragraph}
+                {renderCopy(paragraph)}
               </p>
             ))}
           </header>
@@ -122,7 +122,7 @@ export default function UpdatesPage() {
             <section className="updates-how prose-split">
               <div>
                 <h2 className="panel-title">{content.howWeTrack.heading}</h2>
-                <p className="updates-measure">{content.howWeTrack.body}</p>
+                <p className="updates-measure">{renderCopy(content.howWeTrack.body)}</p>
                 <p className="updates-measure muted">
                   The calculator prints these figures on every receipt:{" "}
                   <a href="/">open the cost calculator</a>. Mailchimp only? The{" "}

@@ -463,6 +463,13 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .tool__example { margin-top: 12px; }
 .tool__reset-row { margin-top: 12px; }
 .btn--big { min-height: 52px; font-size: 1.05rem; }
+/* The billing period and the SMS add-on are settings, not the core input:
+   they fold behind one "More options" toggle so the first screen keeps only
+   the two numbers and the calculate button. */
+.tool-more { margin-top: 2px; }
+.tool-more summary { cursor: pointer; color: var(--muted); min-height: 44px; display: flex; align-items: center; }
+.tool-more[open] summary { margin-bottom: 10px; }
+.tool-more .field + .field { margin-top: 12px; }
 .seg__options { display: inline-flex; flex-wrap: wrap; gap: 10px 24px; }
 .seg__option { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; }
 .seg__option input { width: 18px; height: 18px; accent-color: var(--accent); }
