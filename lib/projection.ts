@@ -2,7 +2,7 @@
 // "Side-by-side 12-month projections" — Planner and Pro). Every figure here
 // derives from the dated rates the cost-calculator capability's runner
 // already printed on the receipt — nothing new is estimated, the projection
-// only lays the same captures out month by month so the three platforms can
+// only lays the same captures out month by month so the five platforms can
 // be compared over a year: a platform's monthly rate repeats month to
 // month, and where a platform was captured selling an annual plan its
 // captured yearly price is charged up front in month 1 (that is how annual

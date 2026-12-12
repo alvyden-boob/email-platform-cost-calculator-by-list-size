@@ -14,7 +14,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { capabilityContracts, capabilityRunners } from "../../lib/capabilities";
-import { buildQuotes, CAPTURED_ON_LABEL, PRICING_URLS } from "../../lib/rates";
+import { buildQuotes, CAPTURED_ON_LABEL, CAPTURED_ON_HEAD_LABEL, PRICING_URLS } from "../../lib/rates";
 import { formatMessage, formatPrice, type UiStrings } from "../../lib/ui-strings";
 import { trackEvent } from "../../lib/analytics";
 import {
@@ -48,6 +48,7 @@ type ReceiptLine = {
   stamps: string[];
   warning?: string;
   note: string;
+  freeContactCap?: number;
 };
 
 type Receipt = {
@@ -283,9 +284,13 @@ export function CostCalculator({
   // line is $0, otherwise the yearly switch saving between the cheapest and
   // the dearest paid line, when that spread is $5 a month or more.
   function savingsNote(r: Receipt): { free: boolean; text: string } | null {
-    const freeLine = r.lines.find((line) => line.monthly === 0);
-    if (freeLine) {
-      return { free: true, text: formatMessage(t.freeFitLine, { vendor: freeLine.vendor, plan: freeLine.plan }) };
+    const freeLines = r.lines.filter((line) => line.monthly === 0);
+    if (freeLines.length > 0) {
+      // Name the most generous free tier that fits (largest contact cap),
+      // not the first found, and say plainly when other free tiers fit too.
+      const best = freeLines.reduce((a, b) => ((b.freeContactCap ?? 0) > (a.freeContactCap ?? 0) ? b : a));
+      const suffix = freeLines.length > 1 ? t.freeFitOthers : "";
+      return { free: true, text: formatMessage(t.freeFitLine, { vendor: best.vendor, plan: best.plan }) + suffix };
     }
     const paid = r.lines.filter((line) => line.monthly > 0);
     if (paid.length < 2) return null;
@@ -524,7 +529,7 @@ export function CostCalculator({
           <div className="receipt paper" role="region" aria-label={t.resultRegionLabel} data-jtbd-output="receipt">
             <div className="receipt__head">
               <p className="receipt__title">{t.receiptTitle}</p>
-              <p className="receipt__checked">{formatMessage(t.checkedLine, { date: CAPTURED_ON_LABEL })}</p>
+              <p className="receipt__checked">{formatMessage(t.checkedLine, { date: CAPTURED_ON_HEAD_LABEL })}</p>
             </div>
             <div className="receipt__body" aria-live="polite">
               <ol className="receipt__rows">

@@ -2,10 +2,10 @@
   "title": "Email Marketing Cost Comparison (Verified Prices)",
   "description": "Compare email marketing costs side by side at your exact list size, with date-stamped verified prices, real first-year totals and the billing traps sticker pages hide.",
   "h1": "Email Marketing Cost Comparison at Your List Size",
-  "heroText": "You are not looking for another sticker-price table — you want to know which platform is cheapest for YOUR contact count and send volume, and whether the bill hides extras. The honest answer is that the ranking changes with your numbers: a platform that wins at 1,000 contacts can lose at 15,000. This page compares Mailchimp, Brevo and Klaviyo the only way that holds up — each price a dated capture of the vendor's own page, each total computed for real list sizes, and every trap the sticker price hides stated out loud.",
+  "heroText": "You are not looking for another sticker-price table — you want to know which platform is cheapest for YOUR contact count and send volume, and whether the bill hides extras. The honest answer is that the ranking changes with your numbers: a platform that wins at 1,000 contacts can lose at 15,000. This page compares Mailchimp, Brevo, Klaviyo, MailerLite and Kit the only way that holds up — each price a dated capture of the vendor's own page, each total computed for real list sizes, and every trap the sticker price hides stated out loud.",
   "ctas": [
     {
-      "label": "Compare my three platforms now",
+      "label": "Compare my five platforms now",
       "href": "/",
       "primary": true
     },
@@ -18,7 +18,7 @@
     {
       "id": "cheapest-at-your-list-size",
       "title": "The cheapest platform is a question about your numbers, not a list",
-      "body": "There is no single cheapest email marketing platform — there is only the cheapest one at your contact count and send volume. The ranking flips as lists grow, because Mailchimp and Klaviyo price by contact tier while Brevo prices by monthly send volume, so the two billing models punish different habits. That is why this comparison covers exactly three platforms — Mailchimp, Brevo and Klaviyo — and no others: those are the ones this site's calculator genuinely supports, each priced from its own dated vendor-page capture. If a platform appears here, its figures are verified; if it does not, it is not quoted, at any list size.",
+      "body": "There is no single cheapest email marketing platform — there is only the cheapest one at your contact count and send volume. The ranking flips as lists grow, because Mailchimp and Klaviyo price by contact tier while Brevo prices by monthly send volume, so the two billing models punish different habits. That is why this comparison covers exactly five platforms — Mailchimp, Brevo, Klaviyo, MailerLite and Kit — and no others: those are the ones this site's calculator genuinely supports, each priced from its own dated vendor-page capture. If a platform appears here, its figures are verified; if it does not, it is not quoted, at any list size.",
       "items": [
         {
           "title": "Mailchimp",
@@ -31,6 +31,14 @@
         {
           "title": "Klaviyo",
           "body": "Contact-tiered plans aimed at shops, with regular rates that scale with list size up the published range as captured on 11 December 2026. Cheap only when its per-contact math beats the others at your exact count — which the calculator checks."
+        },
+        {
+          "title": "MailerLite",
+          "body": "Comfort tiers price by subscriber count and include 10× the ceiling in monthly emails, with 10% off annual billing; when no Comfort tier covers your sends, the Power plan prices by subscribers alone with no monthly send cap, subject to its fair-use policy. Captured from the vendor's own pricing catalog on 9 December 2026."
+        },
+        {
+          "title": "Kit",
+          "body": "Creator tiers step by subscriber count and sends are never capped; Kit renders its tier prices in a slider, so the figures are anchored to reported prices and checkout confirms the exact step. Captured 9 December 2026."
         }
       ]
     },
@@ -69,7 +77,7 @@
     {
       "id": "prices-we-verified",
       "title": "Every price here is verified — and dated",
-      "body": "This comparison covers Mailchimp, Brevo and Klaviyo, and nothing else. Each figure on the page carries its capture date — 11 December 2026 throughout — and a link to that vendor's own pricing page ([Mailchimp pricing](https://mailchimp.com/pricing/), [Brevo pricing](https://www.brevo.com/pricing/), [Klaviyo pricing](https://www.klaviyo.com/pricing)), so you can check the source yourself in one click. The dataset is re-verified monthly under the site's published methodology, which also shows the formula and tier thresholds behind every calculation, so no number here is a black box. No platform appears in this comparison without a verified source, and where a vendor publishes no self-serve price, this site does not invent one."
+      "body": "This comparison covers Mailchimp, Brevo, Klaviyo, MailerLite and Kit, and nothing else. Each figure on the page carries its capture date — 11 December 2026 throughout — and a link to that vendor's own pricing page ([Mailchimp pricing](https://mailchimp.com/pricing/), [Brevo pricing](https://www.brevo.com/pricing/), [Klaviyo pricing](https://www.klaviyo.com/pricing)), so you can check the source yourself in one click. The dataset is re-verified monthly under the site's published methodology, which also shows the formula and tier thresholds behind every calculation, so no number here is a black box. No platform appears in this comparison without a verified source, and where a vendor publishes no self-serve price, this site does not invent one."
     },
     {
       "id": "billing-traps",
@@ -82,7 +90,7 @@
         },
         {
           "title": "Free-plan contact limits end early",
-          "body": "The free plans on all three platforms end at roughly 250 contacts as captured on 11 December 2026. Lists grow faster than owners expect, so the free plan is usually a trial, not a cost basis — plan from the paid tiers."
+          "body": "The free plans on Mailchimp, Klaviyo and MailerLite all end at roughly 250 contacts, Kit's free Newsletter plan runs to 10,000 subscribers, and Brevo's free plan caps sends rather than contacts (captured 11 and 9 December 2026). Lists grow faster than owners expect, so the free plan is usually a trial, not a cost basis — plan from the paid tiers."
         },
         {
           "title": "Klaviyo's promotional first month expires",
@@ -97,17 +105,17 @@
     {
       "id": "run-your-own-numbers",
       "title": "Run your own comparison in the calculator",
-      "body": "The comparison above explains why the ranking moves; the calculator tells you where it lands for you. Enter your contact count and monthly sends, and it ranks Mailchimp, Brevo and Klaviyo by real cost, with a monthly and an annual figure per platform and a date stamp on every number, all computed in your browser. There is no paywall on this page and no upgrade to buy to see the answer — enter two numbers, read three platforms. If Mailchimp is your only candidate, the single-platform calculator at /platforms/mailchimp-pricing-calculator/ prices just that one."
+      "body": "The comparison above explains why the ranking moves; the calculator tells you where it lands for you. Enter your contact count and monthly sends, and it ranks Mailchimp, Brevo, Klaviyo, MailerLite and Kit by real cost, with a monthly and an annual figure per platform and a date stamp on every number, all computed in your browser. There is no paywall on this page and no upgrade to buy to see the answer — enter two numbers, read five platforms. If Mailchimp is your only candidate, the single-platform calculator at /platforms/mailchimp-pricing-calculator/ prices just that one."
     }
   ],
   "faq": [
     {
       "question": "How is this email marketing cost comparison different from the big \"21 best platforms\" rankings?",
-      "answer": "Those pages compare 21–59 platforms using borrowed or undated figures, which is exactly why their prices go stale. This comparison honestly covers fewer platforms — three — but every figure is verified against the vendor's own page, date-stamped and re-checked monthly. Less coverage, more trustworthy numbers, and a calculator that prices your actual list instead of a generic one."
+      "answer": "Those pages compare 21–59 platforms using borrowed or undated figures, which is exactly why their prices go stale. This comparison honestly covers fewer platforms — five — but every figure is verified against the vendor's own page, date-stamped and re-checked monthly. Less coverage, more trustworthy numbers, and a calculator that prices your actual list instead of a generic one."
     },
     {
-      "question": "Why doesn't this comparison include ConvertKit, Constant Contact, ActiveCampaign or other platforms I've heard of?",
-      "answer": "Because their pricing is not verified in this site's dataset, and a comparison is only as good as its sources. The site compares only platforms it can price from the vendor's own published page with a capture date — Mailchimp, Brevo and Klaviyo. If verification for another platform is added, it will appear here; until then, quoting it would be guessing."
+      "question": "Why doesn't this comparison include Constant Contact, ActiveCampaign or other platforms I've heard of?",
+      "answer": "Because their pricing is not verified in this site's dataset, and a comparison is only as good as its sources. The site compares only platforms it can price from the vendor's own published page with a capture date — Mailchimp, Brevo, Klaviyo, MailerLite and Kit (Kit is ConvertKit's current name). If verification for another platform is added, it will appear here; until then, quoting it would be guessing."
     },
     {
       "question": "Which platform should I actually pick?",

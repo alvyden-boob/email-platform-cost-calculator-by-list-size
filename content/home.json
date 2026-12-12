@@ -1,8 +1,8 @@
 {
   "title": "Email Marketing Cost Calculator – Pricing by Platform & List Size",
-  "description": "Free email marketing cost calculator pricing for Mailchimp, Brevo and Klaviyo. Enter your contact count and send volume, compare monthly costs, with dated sources.",
+  "description": "Free email marketing cost calculator pricing for Mailchimp, Brevo, Klaviyo, MailerLite and Kit. Enter your contact count and send volume, compare monthly costs, with dated sources.",
   "h1": "Email marketing cost calculator",
-  "heroText": "Enter your contact count and monthly email volume and see what Mailchimp, Brevo and Klaviyo would charge you each month. The email marketing cost calculator is free, needs no account, and shows every figure with the vendor page and the date it was read.",
+  "heroText": "Enter your contact count and monthly email volume and see what Mailchimp, Brevo, Klaviyo, MailerLite and Kit would charge you each month. The email marketing cost calculator is free, needs no account, and shows every figure with the vendor page and the date it was read.",
   "ctas": [
     {
       "label": "Calculate my monthly cost",
@@ -66,9 +66,9 @@
     {
       "id": "platforms-covered",
       "title": "Which platforms and prices it covers",
-      "body": "This email marketing pricing calculator covers Mailchimp, Brevo and Klaviyo — the three platforms the site tracks in its pricing dataset. Where a platform charges by exact contact count the calculator gives you the number at your size; the rows below are each vendor's published entry points, read from the vendor's own pricing page on 2 December 2026. When a vendor moves a price or a free-plan cutoff, the correction is dated in the [price-change log](/updates/) before the calculator's dataset is updated.",
+      "body": "This email marketing pricing calculator covers Mailchimp, Brevo, Klaviyo, MailerLite and Kit — the five platforms the site tracks in its pricing dataset. Where a platform charges by exact contact count the calculator gives you the number at your size; the rows below are each vendor's published entry points, read from the vendor's own pricing page on 2 December 2026 (Mailchimp, Brevo, Klaviyo) and 9 December 2026 (MailerLite, Kit). When a vendor moves a price or a free-plan cutoff, the correction is dated in the [price-change log](/updates/) before the calculator's dataset is updated.",
       "table": {
-        "caption": "Entry-level monthly prices as published, read 2 December 2026",
+        "caption": "Entry-level monthly prices as published, read 2 and 9 December 2026",
         "columns": [
           "Platform",
           "Plan",
@@ -225,9 +225,57 @@
             ],
             "observedAt": "2026-12-02",
             "sourceUrl": "https://www.klaviyo.com/pricing"
+          },
+          {
+            "cells": [
+              "MailerLite",
+              "Free",
+              "$0",
+              "250 subscribers, 2,500 emails/mo, 2 seats; sending locks past the cap"
+            ],
+            "status": "working",
+            "recordKey": "mailerlite-free",
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://www.mailerlite.com/pricing"
+          },
+          {
+            "cells": [
+              "MailerLite",
+              "Comfort",
+              "from $12/mo (500-contact tier); 10% off annual",
+              "5,000 emails/mo included at entry (10× the ceiling); tiers step by subscribers"
+            ],
+            "status": "working",
+            "recordKey": "mailerlite-comfort",
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://www.mailerlite.com/pricing"
+          },
+          {
+            "cells": [
+              "Kit",
+              "Free (Newsletter)",
+              "$0",
+              "10,000 subscribers; sends uncapped; Kit branding shown"
+            ],
+            "status": "working",
+            "recordKey": "kit-free",
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://kit.com/pricing"
+          },
+          {
+            "cells": [
+              "Kit",
+              "Creator",
+              "from $39/mo (1,000-subscriber step)",
+              "tiers step by subscribers; slider-rendered prices confirmed at checkout"
+            ],
+            "status": "working",
+            "recordKey": "kit-creator",
+            "observedAt": "2026-12-09",
+            "sourceUrl": "https://kit.com/pricing"
           }
         ],
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-09"
       }
     },
     {
@@ -317,7 +365,7 @@
     },
     {
       "question": "Can I compare a projection for next year?",
-      "answer": "Yes — the projection is free. Every receipt includes a 12-month projection at today's captured rates, side by side for Mailchimp, Brevo and Klaviyo, so you can see which platform becomes expensive first. Where a platform sells annual billing, the projection charges the year up front in month 1, the way the vendor actually bills it. Save the comparison in your browser and re-run it whenever your list changes."
+      "answer": "Yes — the projection is free. Every receipt includes a 12-month projection at today's captured rates, side by side for Mailchimp, Brevo, Klaviyo, MailerLite and Kit, so you can see which platform becomes expensive first. Where a platform sells annual billing, the projection charges the year up front in month 1, the way the vendor actually bills it. Save the comparison in your browser and re-run it whenever your list changes."
     },
     {
       "question": "Why does email marketing pricing vary so much between businesses?",
@@ -337,7 +385,7 @@
         "applicationCategory": "FinanceApplication",
         "operatingSystem": "Web",
         "url": "https://emailmarketingcostcalculator.com/",
-        "description": "Calculates monthly email marketing cost by contact count and send volume across Mailchimp, Brevo and Klaviyo, with dated citations to each vendor's pricing page.",
+        "description": "Calculates monthly email marketing cost by contact count and send volume across Mailchimp, Brevo, Klaviyo, MailerLite and Kit, with dated citations to each vendor's pricing page.",
         "offers": [
           {
             "@type": "Offer",
