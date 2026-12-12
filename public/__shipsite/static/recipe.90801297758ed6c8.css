@@ -267,9 +267,6 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .capture-stub p { font-size: 0.95rem; color: var(--ink); margin-bottom: 8px; }
 .capture-source { font-size: 0.85rem; }
 .table-scroll { overflow-x: auto; }
-/* Narrow screens scroll the table inside its own box instead of crushing the
-   column heads into one word a line. */
-.table-scroll .data-table { min-width: 640px; }
 .data-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 .data-table caption { text-align: left; color: var(--muted); font-size: 0.9rem; padding-bottom: 10px; }
 .data-table th { text-align: left; font-family: var(--font-display); font-size: 0.9rem; padding: 10px 14px; }

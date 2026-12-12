@@ -1,6 +1,6 @@
 {
   "title": "Email Marketing Cost Calculator – Pricing by Platform & List Size",
-  "description": "Free email marketing cost calculator pricing for Mailchimp, Brevo, Klaviyo, MailerLite and Kit. Enter your contact count and send volume, compare monthly costs, with dated sources.",
+  "description": "Free email marketing cost calculator for Mailchimp, Brevo, Klaviyo, MailerLite and Kit. Compare monthly costs by contacts and sends, with dated sources.",
   "h1": "Email marketing cost calculator",
   "heroText": "Enter your contact count and monthly email volume and see what Mailchimp, Brevo, Klaviyo, MailerLite and Kit would charge you each month. The email marketing cost calculator is free, needs no account, and shows every figure with the vendor page and the date it was read.",
   "ctas": [
@@ -55,7 +55,7 @@
         },
         {
           "title": "Your data stays with you",
-          "body": "The calculation runs in your browser, and comparisons you save are kept in your own browser's storage, not on a server."
+          "body": "The calculation runs in your browser — the result appears the moment you type, with no round trip to a server."
         },
         {
           "title": "How the site earns",
@@ -328,7 +328,7 @@
     {
       "id": "plans",
       "title": "Keep the comparison",
-      "body": "The calculation is free and stays free: no account, no plan, and no limit on how many comparisons you run. Comparisons you save stay in your own browser, the CSV export and the print version are free, and every receipt includes a 12-month projection at today's captured rates. The site is funded by affiliate commissions: sign up with a platform through a link here and that platform pays the site a commission. It never changes your price, and it never changes these numbers — every figure links to the vendor's own pricing page so you can check it. How the commission works, and what else it covers: [how the site is funded](/pricing/)."
+      "body": "The calculation is free and stays free: no account, no plan, and no limit on how many comparisons you run, with the CSV export, the print version and every receipt's 12-month projection at today's captured rates included. Details: [how the site is funded](/pricing/)."
     },
     {
       "id": "closing",
@@ -361,7 +361,7 @@
     },
     {
       "question": "What happens to the numbers I enter?",
-      "answer": "The calculation runs in your browser, and your inputs are not sent anywhere to produce a result. Comparisons you save are kept in your own browser's storage, not on a server; what the site stores is listed in the [privacy policy](/privacy/). Nothing is required to run a free comparison: no account, no card, no email address."
+      "answer": "Comparisons you save are kept in your own browser's storage, not on a server; what the site stores is listed in the [privacy policy](/privacy/). Nothing is required to run a free comparison: no account, no card, no email address."
     },
     {
       "question": "Can I compare a projection for next year?",

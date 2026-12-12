@@ -16,9 +16,19 @@
       "body": "A subscription you start with an email platform is between you and that platform, even if you found it through a link from this site. Cancel it or ask about a refund in the platform's own billing settings; this site cannot cancel or refund another company's charge. The dated figures in the calculator are estimates to plan with, not quotes, so the platform's own page decides what you are actually charged."
     },
     {
+      "id": "cancelling",
+      "title": "Cancelling",
+      "body": "There is no plan or subscription on this site to cancel: the calculator runs free with no account, and the site never asks for a card. To cancel a subscription with an email platform you signed up with — even one you reached through a link from here — use that platform's own billing settings, as described above."
+    },
+    {
+      "id": "refunds",
+      "title": "When we refund",
+      "body": "This site takes no payment, so there is normally no refund of ours to make. The one case that applies here is a charge taken by this site in error, and that is refunded in full to the original payment method — see the section below. Money you spend with an email platform is refunded, if at all, by that platform under its own rules."
+    },
+    {
       "id": "mistaken-charges",
       "title": "If you believe this site charged you",
-      "body": "This site has no way to take a payment, so a charge attributed to it would be an error in someone else's records. Write through the [contact form](/contact/) with the amount, the date and the merchant name exactly as it appears on the statement, and we will help you trace it. If a charge turns out to have been taken by this site in error, it is refunded in full to the original payment method. There is no subscription to cancel here, because none exists."
+      "body": "This site has no way to take a payment, so a charge attributed to it would be an error in someone else's records. Write through the [contact form](/contact/) with the amount, the date and the merchant name exactly as it appears on the statement, and we will help you trace it to whoever took it."
     }
   ],
   "schema": {
