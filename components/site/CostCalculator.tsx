@@ -595,7 +595,9 @@ export function CostCalculator({
               }}
             />
           </div>
-          <fieldset className="field seg">
+          <details className="tool-more">
+            <summary>{t.moreOptionsLabel}</summary>
+            <fieldset className="field seg">
             <legend className="field-label">{t.billingLabel}</legend>
             <div className="seg__options">
               <label className="seg__option">
@@ -631,6 +633,7 @@ export function CostCalculator({
             </label>
             {t.smsAddOnHint ? <p className="field-hint">{t.smsAddOnHint}</p> : null}
           </div>
+          </details>
           <button type="submit" id="calculate-run" className="btn btn--primary btn--big" data-jtbd-action="calculate">
             {working ? t.calculating : t.calculate}
           </button>

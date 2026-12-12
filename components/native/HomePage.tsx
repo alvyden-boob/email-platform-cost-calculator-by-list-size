@@ -166,10 +166,16 @@ function rowDateNote(table: HomeTable): string {
 
 // Every section other than the calculator, the how-it-works/where-numbers duo
 // and the closing (which render in their own layout) in content order.
-function GenericSection({ section }: { section: HomeSection }) {
+function GenericSection({
+  section,
+  anchorId,
+}: {
+  section: HomeSection;
+  anchorId?: string;
+}) {
   return (
     <section className="section" id={section.id}>
-      <h2 className="panel-title">{section.title}</h2>
+      <h2 className="panel-title" id={anchorId}>{section.title}</h2>
       {section.body ? <p className="muted prose-measure">{renderRich(section.body)}</p> : null}
       {section.steps && section.steps.length > 0 ? <Steps items={section.steps} /> : null}
       {section.items && section.items.length > 0 ? <Cards items={section.items} /> : null}
@@ -188,15 +194,15 @@ export default function HomePage() {
             <h1 className="home-title">{content.h1}</h1>
             <p className="lead home-lede">{renderRich(heroLede)}</p>
             <p className="muted home-updated">
-              Last updated <time dateTime={CAPTURED_AT}>3 December 2026</time> — rates re-checked monthly against each vendor's pricing page. Every price move is dated in the{" "}
-              <Link href="/updates/">price-change log</Link>.
+              Last updated <time dateTime={CAPTURED_AT}>3 December 2026</time> — rates
+              re-checked monthly against each vendor's pricing page.
             </p>
             <section className="home-tool" id="calculator">
               <CostCalculator strings={t} language={config.language} />
-              {calculator?.body ? (
-                <p className="muted prose-measure">{renderRich(calculator.body)}</p>
-              ) : null}
             </section>
+            {calculator?.body ? (
+              <p className="muted prose-measure">{renderRich(calculator.body)}</p>
+            ) : null}
             {heroRest ? <p className="muted home-hero-rest">{renderRich(heroRest)}</p> : null}
           </div>
 
@@ -215,10 +221,13 @@ export default function HomePage() {
 
           {genericSections.map((section) => (
             <Fragment key={section.id}>
-              <GenericSection section={section} />
+              <GenericSection
+                section={section}
+                anchorId={section.id === "platforms-covered" ? "platform-costs" : undefined}
+              />
               {section.id === "platforms-covered" && whereNumbers ? (
                 <section className="section" id="where-numbers-come-from">
-                  <h2 className="panel-title">{whereNumbers.title}</h2>
+                  <h2 className="panel-title" id="why-dated">{whereNumbers.title}</h2>
                   {whereNumbers.body ? <p>{renderRich(whereNumbers.body)}</p> : null}
                   {whereNumbers.items ? <Cards items={whereNumbers.items} /> : null}
                   <figure className="figure media-figure">
@@ -251,7 +260,7 @@ export default function HomePage() {
             </section>
           ) : null}
 
-          <section className="section section--tight">
+          <section className="section section--tight" id="closing">
             <h2 className="panel-title">{closing?.title ?? t.closingTitle}</h2>
             {closing?.body ? <p className="muted prose-measure">{renderRich(closing.body)}</p> : null}
             {closing?.items ? <Cards items={closing.items} /> : null}
