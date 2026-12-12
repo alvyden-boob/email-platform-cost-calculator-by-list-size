@@ -201,7 +201,7 @@ export default function HomePage() {
               <CostCalculator strings={t} language={config.language} />
             </section>
             {calculator?.body ? (
-              <p className="muted prose-measure">{renderRich(calculator.body)}</p>
+              <p className="muted prose-measure home-calculator-note">{renderRich(calculator.body)}</p>
             ) : null}
             {heroRest ? <p className="muted home-hero-rest">{renderRich(heroRest)}</p> : null}
           </div>
