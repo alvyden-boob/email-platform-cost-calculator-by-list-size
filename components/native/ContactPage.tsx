@@ -17,6 +17,7 @@ type ContactContent = {
   h1: string;
   description?: string;
   heroText?: string;
+  lastUpdated?: string;
   ctas?: { label: string; href: string; primary?: boolean }[];
   sections: ContactSection[];
   schema?: unknown;
@@ -35,6 +36,19 @@ export default function ContactPage() {
           <header className="contact-hero">
             <h1>{content.h1}</h1>
             {content.heroText ? <p className="lead">{renderRich(content.heroText)}</p> : null}
+            {content.lastUpdated ? (
+              <p className="muted">
+                Last updated{" "}
+                <time dateTime={content.lastUpdated}>
+                  {new Date(`${content.lastUpdated}T00:00:00Z`).toLocaleDateString("en-GB", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                    timeZone: "UTC",
+                  })}
+                </time>
+              </p>
+            ) : null}
           </header>
           <div className="contact-grid">
             <ContactForm strings={t} />

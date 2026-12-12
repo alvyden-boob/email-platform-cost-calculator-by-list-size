@@ -10,6 +10,7 @@ import PricingPage from "./PricingPage.tsx";
 import PrivacyPage from "./PrivacyPage.tsx";
 import CookiesPage from "./CookiesPage.tsx";
 import RefundPolicyPage from "./RefundPolicyPage.tsx";
+import RefundPage from "./RefundPage.tsx";
 import TermsPage from "./TermsPage.tsx";
 import UpdatesPage from "./UpdatesPage.tsx";
 import MailchimpPricingCalculatorPage from "./MailchimpPricingCalculatorPage.tsx";
@@ -32,10 +33,10 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/refund-policy/": RefundPolicyPage,
-  // /refund/ is the required legal alias of /refund-policy/ (free-first site:
-  // one document, same content, canonical stays /refund-policy/); /cookies/ is
-  // the cookie policy /privacy/ promises. Both render the same LegalDoc.
-  "/refund/": RefundPolicyPage,
+  // /cookies/ is the cookie policy /privacy/ promises; both legal pages render
+  // the same LegalDoc. /refund/ renders its own frozen document
+  // (content/refund.json) so its #refund and #non-affiliation anchors exist.
+  "/refund/": RefundPage,
   "/cookies/": CookiesPage,
   "/terms/": TermsPage,
   "/updates/": UpdatesPage,

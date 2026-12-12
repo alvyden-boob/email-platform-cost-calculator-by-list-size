@@ -3,6 +3,7 @@
   "description": "Write to Email Marketing Cost Calculator: report a wrong result, flag a platform price change, or ask a billing or privacy question.",
   "h1": "Contact Email Marketing Cost Calculator",
   "heroText": "This is an independent site run by its owner. Write through the form on this page and you reach the person who maintains the calculator and the price data behind it.",
+  "lastUpdated": "2026-12-11",
   "ctas": [
     {
       "label": "Back to the calculator",
@@ -39,5 +40,11 @@
       "title": "What this site cannot help with",
       "body": "This site estimates platform costs; it is not affiliated with Mailchimp, Brevo, Klaviyo or any platform, and cannot change your subscription on another company's service, recover another platform's account, or advise on deliverability problems inside your sending tool. Take those to the platform's own support. Spam-compliance questions are covered by the FTC's [CAN-SPAM guide](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business)."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact Email Marketing Cost Calculator",
+    "dateModified": "2026-12-11"
+  }
 }
