@@ -128,6 +128,16 @@ a:hover { color: #a5ded2; }
 /* Desktop: the nav sits grouped on the far side of the bar; a phone keeps it
    right after the brand on its own wrapped line. */
 @media (min-width: 701px) { .site-header__inner .main-nav { margin-left: auto; } }
+/* A phone keeps the header to one short row: the links share the brand's line
+   and scroll sideways instead of stacking rows under it. */
+@media (max-width: 700px) {
+  .site-header__inner { flex-wrap: nowrap; gap: 8px; padding-block: 8px; }
+  /* The brand keeps its full name on one line; the nav takes what is left
+     and scrolls sideways, so the bar stays one short row. */
+  .site-header__inner .brand { flex: 0 0 auto; font-size: 0.95rem; }
+  .site-header__inner .main-nav { flex: 0 1 auto; min-width: 0; flex-wrap: nowrap; overflow-x: auto; margin-left: auto; }
+  .nav-link { padding: 8px 10px; font-size: 0.9rem; white-space: nowrap; }
+}
 
 .site-footer { background: var(--bg-deep); padding-block: clamp(40px, 6vw, 64px) 28px; }
 .footer-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 48px); }
@@ -273,7 +283,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .capture-stub p { font-size: 0.95rem; color: var(--ink); margin-bottom: 8px; }
 .capture-source { font-size: 0.85rem; }
 .table-scroll { overflow-x: auto; }
-.data-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.data-table { width: 100%; min-width: 44rem; border-collapse: collapse; font-size: 0.95rem; }
 .data-table caption { text-align: left; color: var(--muted); font-size: 0.9rem; padding-bottom: 10px; }
 .data-table th { text-align: left; font-family: var(--font-display); font-size: 0.9rem; padding: 10px 14px; }
 .data-table td { padding: 10px 14px; font-variant-numeric: tabular-nums; }
@@ -281,6 +291,9 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .data-table tbody tr { background: var(--surface); }
 .data-table tbody tr:nth-child(even) { background: #16383f; }
 .data-table thead th { color: var(--muted); }
+/* A column head keeps room for its words even on a phone; the table the
+   min-width sits on already scrolls inside its own wrapper. */
+.data-table thead th { min-width: 9rem; }
 .data-table a { color: var(--teal); }
 .paper .data-table tbody tr, .paper .data-table tbody tr:nth-child(even) { background: var(--paper-soft); }
 .paper .data-table thead th { color: var(--ink-muted); }
@@ -437,6 +450,13 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
   .home-lede { order: 1; }
   .home-tool { order: 2; }
   .home-hero-rest { order: 3; }
+  .home-calculator-note { order: 4; }
+}
+/* On a phone the first screen reads headline, then the tool: the hero keeps a
+   short row of small gaps and the lede is set one step smaller. */
+@media (max-width: 700px) {
+  .home-top { gap: 12px; }
+  .home-lede { font-size: 1rem; }
 }
 @media (min-width: 1024px) {
   .home-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(32px, 4vw, 64px); row-gap: 10px; }
@@ -462,7 +482,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 /* ===== Calculator: bind the tool's class names to the receipt look ===== */
 .tool__grid { display: grid; gap: clamp(24px, 4vw, 40px); align-items: start; }
 @media (max-width: 980px) { .tool__grid { grid-template-columns: minmax(0, 1fr); } }
-@media (min-width: 981px) { .tool__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 480px); align-items: stretch; } }
+@media (min-width: 981px) { .tool__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; } }
 .tool__example { margin-top: 12px; }
 .tool__reset-row { margin-top: 12px; }
 .btn--big { min-height: 52px; font-size: 1.05rem; }
