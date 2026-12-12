@@ -112,9 +112,9 @@ export default function UpdatesPage() {
               Mailchimp pricing calculator
             </a>{" "}
             runs the same dated figures preset to that one platform. Pricing
-            your first list? The{" "}
+            your first list? The guide to{" "}
             <a href="/how-much-does-email-marketing-cost/">
-              plain email marketing cost guide
+              email marketing cost
             </a>{" "}
             starts from your list size, not from any one vendor.
           </p>
@@ -130,9 +130,9 @@ export default function UpdatesPage() {
                     Mailchimp pricing calculator
                   </a>{" "}
                   runs the same dated figures preset to that one platform. Pricing
-                  your first list? The{" "}
+                  your first list? The guide to{" "}
                   <a href="/how-much-does-email-marketing-cost/">
-                    plain email marketing cost guide
+                    email marketing cost
                   </a>{" "}
                   starts from your list size, not from any one vendor.
                 </p>
