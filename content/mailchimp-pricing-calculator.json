@@ -55,7 +55,7 @@
         },
         {
           "title": "Cancellation: the period already bought runs out",
-          "body": "Cancelling stops the next charge; the paid period already bought runs to its end and is not refunded pro rata at the check date. Downgrade to Free first if you want sending to continue on the free terms."
+          "body": "Cancelling stops the next charge only: the billing period you have already paid runs out first, with no pro-rata refund. To keep sending on the free terms, move to the Free plan before the cancellation takes effect."
         }
       ]
     },
