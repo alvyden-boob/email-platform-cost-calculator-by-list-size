@@ -54,6 +54,17 @@ const primaryCta = (content.ctas ?? [])[0];
 const quietCta = (content.ctas ?? [])[1];
 const toolTitle = primaryCta?.label ?? "Estimate your Mailchimp cost";
 
+// The frozen copy declares these section ids for this page; the rendered
+// sections carry their own ids. Each frozen anchor sits on the heading of the
+// section that covers the same ground, so links to the frozen ids land there
+// instead of falling through to the top of the page.
+const ANCHOR_ALIASES: Record<string, string> = {
+  "peak-contact-billing": "how-mailchimp-bills",
+  "contact-tier-costs": "cost-per-contact",
+  calculator: "worked-example",
+  closing: "when-prices-change",
+};
+
 // Phrases the hero copy itself names, mapped to the pages they point at.
 // Exact, case-sensitive, longest first, so no word of the approved copy changes.
 const LINK_PHRASES: { phrase: string; href: string; external?: boolean }[] = [
@@ -191,7 +202,7 @@ function SectionCards({ items }: { items: SectionItem[] }) {
 function ReadingSection({ section }: { section: PageSection }) {
   return (
     <section className="section" id={section.id}>
-      <h2 className="panel-title">{section.title}</h2>
+      <h2 className="panel-title" id={ANCHOR_ALIASES[section.id]}>{section.title}</h2>
       {section.body ? <p className="muted prose-measure">{renderRich(section.body)}</p> : null}
       {section.mailchimpTable ? (
         <MailchimpTierTable />
@@ -222,7 +233,7 @@ export default function MailchimpPricingCalculatorPage() {
           </header>
 
           <section className="section" id="calculator">
-            <h2 className="panel-title">{toolTitle}</h2>
+            <h2 className="panel-title" id="worked-example">{toolTitle}</h2>
             <MailchimpQuote />
           </section>
 
@@ -246,7 +257,7 @@ export default function MailchimpPricingCalculatorPage() {
             </section>
           ) : null}
 
-          <section className="section section--tight">
+          <section className="section section--tight" id="when-prices-change">
             {content.closingTitle ? (
               <h2 className="panel-title">{content.closingTitle}</h2>
             ) : null}
