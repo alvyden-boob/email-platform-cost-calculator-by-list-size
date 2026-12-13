@@ -7,6 +7,7 @@
 
 import pageContent from "../../content/mailchimp-pricing-calculator.json";
 import Link from "next/link";
+import { MailchimpTierTable } from "../site/TierRatesTable";
 import { Fragment } from "react";
 import type { ReactNode } from "react";
 import { siteConfig as config } from "../../lib/site-config";
@@ -33,6 +34,7 @@ type PageSection = {
   items?: SectionItem[];
   steps?: SectionStep[];
   table?: CaptureTableData;
+  mailchimpTable?: boolean;
   image?: SectionImage;
 };
 type FaqItem = { question: string; answer: string };
@@ -40,6 +42,7 @@ type PageCta = { label: string; href: string };
 type MailchimpPageContent = {
   h1: string;
   heroText?: string;
+  closingTitle?: string;
   ctas?: PageCta[];
   sections?: PageSection[];
   faq?: FaqItem[];
@@ -190,7 +193,11 @@ function ReadingSection({ section }: { section: PageSection }) {
     <section className="section" id={section.id}>
       <h2 className="panel-title">{section.title}</h2>
       {section.body ? <p className="muted prose-measure">{renderRich(section.body)}</p> : null}
-      {section.table ? <CaptureTable table={section.table} /> : null}
+      {section.mailchimpTable ? (
+        <MailchimpTierTable />
+      ) : section.table ? (
+        <CaptureTable table={section.table} />
+      ) : null}
       {section.items?.length ? <SectionCards items={section.items} /> : null}
       {section.steps?.length ? <SectionSteps steps={section.steps} /> : null}
       {section.image ? (
@@ -240,6 +247,9 @@ export default function MailchimpPricingCalculatorPage() {
           ) : null}
 
           <section className="section section--tight">
+            {content.closingTitle ? (
+              <h2 className="panel-title">{content.closingTitle}</h2>
+            ) : null}
             <div className="closing">
               <a className="btn btn--primary btn--big" href="#calculator">
                 {toolTitle}

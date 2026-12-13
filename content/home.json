@@ -41,6 +41,14 @@
       ]
     },
     {
+      "id": "price-examples",
+      "title": "Real price examples at your contact count",
+      "body": "The three list sizes people ask about most, priced on all five platforms from the same captured dataset the calculator above uses: what 500, 2,500 and 10,000 contacts actually cost each month. Every figure is an estimate read from the vendor's own pricing page, and the table carries the date it was checked.",
+      "table": {
+        "computed": true
+      }
+    },
+    {
       "id": "is-this-free",
       "title": "Is this calculator free?",
       "body": "Yes — and free is the whole product. Is this calculator free at every list size, with every feature turned on? It is: there is no paid tier, no subscription and no usage limit anywhere on this site, and there never will be one asked of you before a result. The site is funded by affiliate commissions instead: if you sign up with a platform through a link in a result, that platform pays the site a commission, and the commission never changes your price and never changes these numbers.",
@@ -321,9 +329,32 @@
       ]
     },
     {
-      "id": "estimate-to-guide",
-      "title": "From estimate to the cost guide and Mailchimp page",
-      "body": "The receipt above is the whole answer for most lists, but the estimate is also a doorway. The [email marketing cost comparison](/email-marketing-cost-comparison/) puts Mailchimp next to Brevo and Klaviyo at your list size, ranked, with the same capture dates on every figure. The [mailchimp pricing calculator](/platforms/mailchimp-pricing-calculator/) takes a single platform in depth: contact tiers, peak contact billing, what happens when you cross a limit. And the [price-change log](/updates/) dates every correction, so an estimate you saved last month can be checked against today's rates before you budget from it."
+      "id": "billing-pitfalls",
+      "title": "Common subscription billing traps",
+      "body": "Subscription billing rewards the vendor when you stop watching the counter. These are the traps that recur on every contact-priced platform — each one has a specific check, and the calculator runs the important one before you renew.",
+      "items": [
+        {
+          "title": "The peak your bill is set on",
+          "body": "Contact-priced plans bill the highest stored count you reach in the cycle: an import or a seasonal push lifts the whole cycle's bill, and deleting those subscribers afterwards does not rewind it. Check the audience counter before renewal, not after."
+        },
+        {
+          "title": "The promo rate that expires",
+          "body": "Introductory rates — Mailchimp's 12-month discounts on Standard and Premium among them — end and the regular rate returns. Budget from the regular rate, never the intro price."
+        },
+        {
+          "title": "The annual lock-in",
+          "body": "Annual billing holds a tier's rate for a year, but the tier still applies: a list that outgrows its band mid-year pays peak-contact prices on top of the commitment. Run the 12-month projection before committing either way."
+        },
+        {
+          "title": "The cancellation that still bills",
+          "body": "A paid period already bought usually runs to its end and is not refunded pro rata. Downgrade to the free tier first if you want sending to continue without another charge."
+        }
+      ]
+    },
+    {
+      "id": "platform-pages",
+      "title": "Where to go next: the platform pages",
+      "body": "The receipt above is the whole answer for most lists, but the estimate is also a doorway. The [email marketing cost comparison](/email-marketing-cost-comparison/) puts Mailchimp next to Brevo and Klaviyo at your list size, ranked, with the same capture dates on every figure. The [mailchimp pricing calculator](/platforms/mailchimp-pricing-calculator/) takes a single platform in depth: contact tiers, peak contact billing, what happens when you cross a limit. The [email marketing cost guide](/how-much-does-email-marketing-cost/) walks the vendor-neutral math behind every bill. And the [price-change log](/updates/) dates every correction, so an estimate you saved last month can be checked against today's rates before you budget from it."
     },
     {
       "id": "plans",
@@ -332,7 +363,7 @@
     },
     {
       "id": "closing",
-      "title": "Run your numbers",
+      "title": "Back to the calculator",
       "body": "Your list size and send volume are all it takes to see the real monthly cost.",
       "items": [
         {
