@@ -486,6 +486,10 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .tool-more { margin-top: 2px; }
 .tool-more summary { cursor: pointer; color: var(--muted); min-height: 44px; display: flex; align-items: center; }
 .tool-more[open] summary { margin-bottom: 10px; }
+/* Closed state hides its content explicitly (the browser's own closed-details
+   hiding keeps the content laid out, so axe and the pixel contrast check still
+   measure its computed ink against whatever else paints there). */
+.tool-more:not([open]) > *:not(summary) { display: none; }
 .tool-more .field + .field { margin-top: 12px; }
 .steps { list-style: none; display: grid; gap: 16px; margin: 16px 0 0; padding: 0; }
 .steps li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; align-items: start; }
