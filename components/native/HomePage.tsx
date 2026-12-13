@@ -12,6 +12,7 @@ import { CAPTURED_AT } from "../../lib/rates";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { CostCalculator } from "../site/CostCalculator";
 import { renderRich } from "../site/richText";
+import { TierRatesTable } from "../site/TierRatesTable";
 
 const t = uiStringsFor(config.language);
 
@@ -25,6 +26,7 @@ type HomeTableRow = {
   sourceUrl?: string;
 };
 type HomeTable = {
+  computed?: boolean;
   caption?: string;
   columns?: string[];
   rows?: HomeTableRow[];
@@ -179,7 +181,13 @@ function GenericSection({
       {section.body ? <p className="muted prose-measure">{renderRich(section.body)}</p> : null}
       {section.steps && section.steps.length > 0 ? <Steps items={section.steps} /> : null}
       {section.items && section.items.length > 0 ? <Cards items={section.items} /> : null}
-      {section.table ? <CaptureTable table={section.table} /> : null}
+      {section.table ? (
+        section.table.computed ? (
+          <TierRatesTable />
+        ) : (
+          <CaptureTable table={section.table} />
+        )
+      ) : null}
     </section>
   );
 }

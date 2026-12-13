@@ -3,6 +3,7 @@
   "description": "Estimate your Mailchimp bill by contact count and monthly email volume, then compare the result with Brevo and Klaviyo at the same list size.",
   "h1": "Mailchimp pricing calculator",
   "heroText": "Mailchimp charges by the number of contacts you store, not by the emails you send. This calculator is set up for Mailchimp: enter your contact count and sending volume and you get the plan Mailchimp's own pricing page puts you in, the estimated monthly cost, and what the same list costs on Brevo and Klaviyo.",
+  "closingTitle": "Put your contact count in the calculator",
   "ctas": [
     {
       "label": "Estimate my Mailchimp cost",
@@ -17,217 +18,20 @@
   ],
   "sections": [
     {
-      "id": "how-mailchimp-bills",
-      "title": "How Mailchimp prices a list",
-      "body": "Mailchimp's marketing plans — Free, Essentials, Standard and Premium — each cover a contact range, and the price rises in steps as your contact count grows. [Mailchimp's pricing page](https://mailchimp.com/pricing/) shows the current tiers and a 15% discount for businesses with 10,000+ contacts on their first 12 months of Standard or Premium.",
-      "items": [
-        {
-          "title": "Contacts, not sends",
-          "body": "You pay for the contacts you store. Deleting inactive subscribers can drop you into a cheaper tier without changing how much you send."
-        },
-        {
-          "title": "Sending limits are generous",
-          "body": "Each tier includes far more emails per month than most small lists send, so the contact count is usually what sets the bill, not the monthly email volume."
-        }
-      ],
-      "table": {
-        "caption": "Observed Mailchimp and competitor figures (2026-12-02)",
-        "columns": [
-          "Platform",
-          "Plan",
-          "Figure observed",
-          "Status"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Mailchimp",
-              "Standard, 12-month promo",
-              "$20/mo for 12 months, then standard rate",
-              "working"
-            ],
-            "recordKey": "mailchimp-standard-promo",
-            "evidenceRefs": [
-              "ev_015"
-            ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://mailchimp.com/pricing/marketing/compare-plans/"
-          },
-          {
-            "cells": [
-              "Mailchimp",
-              "Premium, 12-month promo",
-              "$350/mo for 12 months, then standard rate",
-              "working"
-            ],
-            "recordKey": "mailchimp-premium-promo",
-            "evidenceRefs": [
-              "ev_015"
-            ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://mailchimp.com/pricing/marketing/compare-plans/"
-          },
-          {
-            "cells": [
-              "Mailchimp",
-              "Discount",
-              "15% off Standard or Premium for 10,000+ contacts, first 12 months",
-              "working"
-            ],
-            "recordKey": "mailchimp-15pct",
-            "evidenceRefs": [
-              "ev_013"
-            ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://mailchimp.com/pricing/"
-          },
-          {
-            "cells": [
-              "Mailchimp",
-              "Free plan",
-              "Free tier with limited contacts and sending",
-              "working"
-            ],
-            "recordKey": "mailchimp-free",
-            "evidenceRefs": [
-              "ev_013"
-            ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://mailchimp.com/pricing/"
-          },
-          {
-            "cells": [
-              "Brevo",
-              "Starter",
-              "$9 per month or $97 per year",
-              "working"
-            ],
-            "recordKey": "brevo-starter",
-            "evidenceRefs": [
-              "ev_014"
-            ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://www.brevo.com/pricing/"
-          },
-          {
-            "cells": [
-              "Brevo",
-              "Standard",
-              "$18 per month or $194 per year",
-              "working"
-            ],
-            "recordKey": "brevo-standard",
-            "evidenceRefs": [
-              "ev_014"
-            ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://www.brevo.com/pricing/"
-          },
-          {
-            "cells": [
-              "Klaviyo",
-              "Email, 500 profiles",
-              "$20 per month, 5,000 emails per month",
-              "working"
-            ],
-            "recordKey": "klaviyo-email-500",
-            "evidenceRefs": [
-              "ev_016"
-            ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://www.klaviyo.com/pricing"
-          },
-          {
-            "cells": [
-              "Klaviyo",
-              "Free plan",
-              "Up to 250 active profiles and 500 emails per month",
-              "working"
-            ],
-            "recordKey": "klaviyo-free",
-            "evidenceRefs": [
-              "ev_016"
-            ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://www.klaviyo.com/pricing"
-          }
-        ],
-        "lastCheckedAt": "2026-12-02"
-      }
-    },
-    {
-      "id": "cost-per-contact",
-      "title": "Cost per contact",
-      "body": "Dividing a plan's price by the contacts it covers gives the cost per contact, the number that makes platforms comparable at your list size. A worked example with published figures: Brevo's Standard plan at $18 per month covering the same 500-profile list Klaviyo's Email plan prices at $20 works out to about $0.04 versus $0.04 per contact per month — near parity, which is exactly why the contact ranges, not the headlines, decide the bill.",
-      "items": [
-        {
-          "title": "Brevo pricing counts emails",
-          "body": "[Brevo prices](https://www.brevo.com/pricing/) by monthly email volume: its Starter plan begins at 5,000 emails per month, so a small list that sends often pays more there than the contact count alone suggests."
-        },
-        {
-          "title": "Klaviyo counts active profiles",
-          "body": "[Klaviyo's pricing](https://www.klaviyo.com/pricing) follows active profiles, and its free plan stops at 250 of them, so a growing store crosses into paid tiers quickly."
-        }
-      ]
-    },
-    {
-      "id": "worked-example",
-      "title": "Worked example",
-      "body": "A store with 1,200 contacts sending two campaigns a month plus automation: on Mailchimp the contact count places you above the free tier, so the Standard plan applies; the calculator shows the tier, the estimated bill with the current figures above, and the per-contact rate so you can hold it against Brevo's $9 Starter and Klaviyo's $20 Email tier at the same size. For the same math side by side, the [email marketing cost comparison](/email-marketing-cost-comparison/) prices Mailchimp, Brevo, Klaviyo, MailerLite and Kit at one list size, each figure dated.",
-      "steps": [
-        {
-          "title": "Enter your contact count",
-          "body": "Use the number your current platform reports, not the subscribers who open."
-        },
-        {
-          "title": "Add your monthly email volume",
-          "body": "Campaigns plus automated sends, per month. On Mailchimp this rarely changes the tier; on Brevo it can."
-        },
-        {
-          "title": "Read the comparison",
-          "body": "You get Mailchimp's estimated cost per contact beside Brevo and Klaviyo at the same list size, with each figure linked to the source it came from."
-        }
-      ]
-    },
-    {
-      "id": "when-prices-change",
-      "title": "These figures go stale",
-      "body": "Platform pricing changes several times a year, and Mailchimp has both list-based tiers and periodic promotional pricing like the ones in the table above. Treat every figure here as the number observed on the dated source page, re-check the platform's own page before you buy, and see the [price-change log](/updates/) for what has moved since.",
-      "image": {
-        "src": "/images/budget-review-meeting.png",
-        "alt": "Two people reviewing a budget document together",
-        "credit": "Tiger Lily via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/two-people-holding-documents-7109240/"
-      }
+      "id": "contact-tier-costs",
+      "title": "Mailchimp cost by contact count: 500, 2,500 and 10,000 contacts",
+      "body": "Mailchimp cost by contact count is easiest to read at the three sizes people ask about most. The mailchimp 500 contacts cost lands just past the free tier: 500 stored contacts no longer fit the Free plan's 250-contact cap, so the bill is small but no longer $0. The mailchimp 2,500 contacts cost steps up into a mid band, and the mailchimp 10000 contacts cost reaches the size where Mailchimp's 15% first-12-months discount on Standard and Premium appears. The table is computed from the same captured dataset the calculator uses — no figure is typed by hand — and its caption carries the date each price was verified on Mailchimp's own pricing page. For a list size between these, or for the vendor-neutral math behind the bands, the [email marketing cost guide](/how-much-does-email-marketing-cost/) walks it step by step.",
+      "mailchimpTable": true
     },
     {
       "id": "peak-contact-billing",
-      "title": "How Mailchimp counts contacts (peak contact billing)",
-      "body": "Mailchimp pricing by contact count works in ranges, not exact numbers: every plan tier covers a band of stored contacts, and your bill follows the band your list lands in. Mailchimp's monthly plans run on Mailchimp peak contact billing: the highest stored contact count you reach in the billing period sets the bill, so an import or a seasonal push that crosses into a dearer band mid-cycle lifts the whole cycle, and deleting subscribers afterwards does not rewind a cycle that has already stepped up. This Mailchimp cost calculator prices your list the way the vendor does, at your exact stored count, with every tier figure dated to its source page (captured 3 December 2026)."
+      "title": "Mailchimp peak contact billing: how it works and why it can overcharge you",
+      "body": "Mailchimp pricing by contact count works in ranges, not exact numbers: every plan tier covers a band of stored contacts, and your bill follows the band your list lands in. Mailchimp peak contact billing means the highest stored contact count you reach in the billing period sets the bill, so an import or a seasonal push that crosses into a dearer band mid-cycle lifts the whole cycle, and deleting subscribers afterwards does not rewind a cycle that has already stepped up. This Mailchimp cost calculator prices your list the way the vendor does, at your exact stored count, with every tier figure dated to its source page (captured 3 December 2026)."
     },
     {
-      "id": "over-contact-limit",
-      "title": "What happens when you go over your contact limit",
-      "body": "It depends on the plan, and the two halves behave differently. On the Free tier, going over the contact limit pauses sending until you upgrade or clean the list — a stopped campaign, not an invoice, as stated on Mailchimp's own pricing page on 3 December 2026. On a paid monthly plan, crossing into the next contact band raises the bill onto that band's rate, so the cost arrives as money rather than a pause. Either way the trigger is stored contacts, not sends: culling unengaged subscribers before a cycle starts is the cheapest fix.",
-      "items": [
-        {
-          "title": "Free plan: sending pauses",
-          "body": "Over the Free tier's contact limit (250 contacts as captured 3 December 2026), Mailchimp stops sending rather than billing. Campaigns resume when you upgrade or bring the audience back under the limit."
-        },
-        {
-          "title": "Paid plans: the band steps up",
-          "body": "A stored count that crosses into the next band moves the account onto that band's rate for the billing that follows it, per Mailchimp's own billing pages at the 3 December 2026 check — confirm the exact step at checkout. The calculator's table shows each band's dated price, so a boundary crossing is never a surprise."
-        },
-        {
-          "title": "The cheap fix is subtraction",
-          "body": "Contacts are counted whether they open anything or not, so removing bounced and unengaged addresses before renewal lowers the count the bill is set on — and it costs nothing."
-        }
-      ]
-    },
-    {
-      "id": "surprise-bills",
-      "title": "Surprise bills people keep reporting — and how to avoid them",
-      "body": "The pattern behind most Mailchimp billing complaints is the same: the list, not the campaign, moved the number. Three recurring ones, and the check that catches each. New to the whole subject? The guide to [email marketing cost](/how-much-does-email-marketing-cost/) explains what drives any platform's monthly bill.",
+      "id": "billing-traps",
+      "title": "Over-sending and cancellation: the billing trap checklist",
+      "body": "Most Mailchimp billing complaints share one pattern: the list, not the campaign, moved the number. Run down this checklist before renewal or cancellation — each trap has a specific check that catches it. New to the whole subject? The guide to [email marketing cost](/how-much-does-email-marketing-cost/) explains what drives any platform's monthly bill.",
       "items": [
         {
           "title": "The peak you forgot",
@@ -235,34 +39,61 @@
         },
         {
           "title": "The promo that stepped back",
-          "body": "Promotional rates — the 12-month discounts on Standard and Premium shown in the table above — end and the regular rate returns, exactly as the dated table states. Budget from the regular rate, not the intro price."
+          "body": "Promotional rates — the 12-month discounts on Standard and Premium — end and the regular rate returns. Budget from the regular rate, not the intro price."
         },
         {
           "title": "The tier that stopped fitting",
           "body": "Paying annually locks a tier in for a year; a list that outgrows it mid-year pays peak-contact prices on top of the commitment. Run the 12-month view in the calculator before committing either way."
+        },
+        {
+          "title": "Free plan: sending pauses",
+          "body": "Over the Free tier's contact limit (250 contacts as captured 3 December 2026), Mailchimp stops sending rather than billing. Campaigns resume when you upgrade or bring the audience back under the limit."
+        },
+        {
+          "title": "Paid plans: the band steps up",
+          "body": "A stored count that crosses into the next band moves the account onto that band's rate for the billing that follows it, per Mailchimp's own billing pages at the 3 December 2026 check — confirm the exact step at checkout. The tier table above shows each band's dated price, so a boundary crossing is never a surprise."
+        },
+        {
+          "title": "Cancellation: the period already bought runs out",
+          "body": "Cancelling stops the next charge; the paid period already bought runs to its end and is not refunded pro rata at the check date. Downgrade to Free first if you want sending to continue on the free terms."
         }
       ]
     },
     {
-      "id": "mailchimp-cost-faq",
-      "title": "Mailchimp cost FAQ: overages, downgrades, cancellation",
-      "body": "Short answers to the billing questions this page is asked most, each checked against Mailchimp's own pricing and billing pages on 3 December 2026 — confirm on the vendor's page before you rely on any of them. For the wider five-platform picture, the [email marketing cost comparison](/email-marketing-cost-comparison/) lays the dated bills side by side at one list size.",
+      "id": "save-money",
+      "title": "The switches that lower the bill: annual billing, cleaning dead contacts, downgrade timing",
+      "body": "Three switches move a Mailchimp bill down without changing what you send. None of them needs a support ticket — each is a setting or a list edit you make yourself.",
       "items": [
         {
-          "title": "Does Mailchimp charge overage fees?",
-          "body": "Not as a per-unit surcharge line: a paid plan that crosses into a bigger contact band moves onto that band's rate, and the Free tier pauses instead of billing. There is no separate overage line in the tiers captured on 3 December 2026."
+          "title": "Annual billing and promos, checked not assumed",
+          "body": "Where your size qualifies — the 15% discount on Standard and Premium from 10,000 contacts in the first 12 months, or annual prepay where offered — the monthly figure drops. Budget from the regular rate that follows the promo, and run the 12-month view before committing."
         },
         {
-          "title": "When does a downgrade take effect?",
-          "body": "A smaller contact band applies at the start of the next billing cycle per Mailchimp's billing pages at the 3 December 2026 check — so a cull you make today lowers the next bill, not the current one."
+          "title": "Clean the dead weight",
+          "body": "Contacts are counted whether they open anything or not. Removing bounced and unengaged addresses before a cycle starts lowers the count the bill is set on — and it costs nothing. On a contact-priced plan this is the fastest lever there is."
         },
         {
-          "title": "How do I cancel or stop the billing?",
-          "body": "Cancellation is handled in the account's billing settings; the paid period already bought runs to its end and is not refunded pro rata at the check date. Downgrade to Free first if you want sending to continue on the free terms."
+          "title": "Time the downgrade",
+          "body": "A smaller contact band applies at the start of the next billing cycle per Mailchimp's billing pages at the 3 December 2026 check. Cull the list just before renewal, so the next bill — not the current one — is the lower one."
+        }
+      ]
+    },
+    {
+      "id": "when-to-switch",
+      "title": "When it's worth switching platform",
+      "body": "Peak contact billing punishes growth: every band your list crosses raises the whole bill, whatever you actually send. That makes the switch decision predictable — run your number through the calculator above, then check the same number elsewhere before renewal.",
+      "items": [
+        {
+          "title": "Your list keeps crossing bands",
+          "body": "If every quarter adds another tier step, a platform that prices the same list lower at your real size wins. The [email marketing cost comparison](/email-marketing-cost-comparison/) puts the five dated bills side by side at any list size, ranked."
         },
         {
-          "title": "How much does Mailchimp cost in 2026?",
-          "body": "How much does mailchimp cost is answered per list, not per vendor: enter your stored contact count and monthly sends into the calculator above and it returns the dated figure for each tier, free tier included."
+          "title": "You send far more emails than your list is big",
+          "body": "Brevo bills by monthly email volume and its Starter plan begins at 5,000 emails per month: a small, chatty list can price better there than on any contact band."
+        },
+        {
+          "title": "You are at the size where the discount ends",
+          "body": "A 10,000-contact list riding Mailchimp's first-year 15% discount should be budgeted at the standard rate — and that figure held against Klaviyo's and MailerLite's at the same size before the promo expires."
         }
       ]
     }
@@ -277,12 +108,28 @@
       "answer": "Yes. Mailchimp's Free tier covers a limited number of contacts and monthly sends, and Mailchimp's pricing page also runs 14-day trials of Standard. The free plan is enough to test deliverability with a small list before you commit to a paid tier."
     },
     {
+      "question": "Does Mailchimp charge overage fees?",
+      "answer": "Not as a per-unit surcharge line: a paid plan that crosses into a bigger contact band moves onto that band's rate, and the Free tier pauses instead of billing. There is no separate overage line in the tiers captured on 3 December 2026."
+    },
+    {
+      "question": "When does a downgrade take effect?",
+      "answer": "A smaller contact band applies at the start of the next billing cycle per Mailchimp's billing pages at the 3 December 2026 check — so a cull you make today lowers the next bill, not the current one."
+    },
+    {
+      "question": "How do I cancel or stop the billing?",
+      "answer": "Cancellation is handled in the account's billing settings; the paid period already bought runs to its end and is not refunded pro rata at the check date. Downgrade to Free first if you want sending to continue on the free terms."
+    },
+    {
+      "question": "How much does Mailchimp cost in 2026?",
+      "answer": "How much does mailchimp cost is answered per list, not per vendor: enter your stored contact count and monthly sends into the calculator above and it returns the dated figure for each tier, free tier included."
+    },
+    {
       "question": "How much cheaper is Brevo pricing than Mailchimp?",
       "answer": "It depends on your sending pattern, not a flat answer. Brevo starts at $9 per month (Starter) and bills by monthly email volume, so it wins when your list is small and your sending is light. A list that sends many campaigns per month can cross Brevo's email limits and end up paying more than a Mailchimp contact tier. Run both in the calculator with your real numbers."
     },
     {
       "question": "Do the prices here include the 15% discount?",
-      "answer": "Where the dated source page shows a promotional rate, the figure says so: the $20 Standard and $350 Premium rates in the table are 12-month promo prices for new annual commitments, with the standard rate applying afterwards. Regular tier prices are shown without any promotion, so the comparison stays honest."
+      "answer": "Where the dated source page shows a promotional rate, the figure says so: Mailchimp's $20 Standard and $350 Premium rates are 12-month promo prices for new annual commitments, marked as promos on Mailchimp's pricing page at the 3 December 2026 check, with the standard rate applying afterwards. Regular tier prices are shown without any promotion, so the comparison stays honest."
     }
   ],
   "schema": {
