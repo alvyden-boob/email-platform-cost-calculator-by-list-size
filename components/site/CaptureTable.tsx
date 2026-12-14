@@ -35,56 +35,78 @@ export function CaptureTable({
   strings: UiStrings;
   sources?: { label: string; href: string }[];
 }) {
+  // The table settles synchronously from the published dataset: the rows are
+  // already on the page, so the first render is the success state with every
+  // capture shown — no post-mount round trip before the tool is usable.
   const [query, setQuery] = useState("");
-  const [table, setTable] = useState<FilteredTable | null>(null);
-  const [status, setStatus] = useState("");
-  const [dataState, setDataState] = useState("empty");
+  const [table, setTable] = useState<FilteredTable | null>(() => ({
+    columns: dataset.columns,
+    rows: dataset.rows.map((cells) => ({ cells })),
+    total: dataset.rows.length,
+  }));
+  const [status, setStatus] = useState(() =>
+    formatMessage(t.capturesStatus, {
+      shown: dataset.rows.length,
+      total: dataset.rows.length,
+    }),
+  );
+  const [dataState, setDataState] = useState("success");
 
   useEffect(() => {
-    let live = true;
-    void (async () => {
-      const result = await capabilityRunners["pricing-captures"](
-        { query },
-        {
-          params: CONTRACT && CONTRACT.params ? CONTRACT.params : { pageSize: 50 },
-          dataset: {
-            columns: dataset.columns,
-            rows: dataset.rows.map((cells) => ({ cells })),
-            lastCheckedAt: dataset.lastCheckedAt,
-          },
-        },
-      );
-      if (!live) return;
-      if (result.status === "success" && result.table) {
-        setTable(result.table);
-        setStatus(
-          formatMessage(t.capturesStatus, {
-            shown: result.table.rows.length,
-            total: result.table.total,
-          }),
-        );
-        setDataState("success");
-      } else if (query.trim() === "") {
-        setTable({
-          columns: dataset.columns,
-          rows: dataset.rows.map((cells) => ({ cells })),
+    // An empty search settles immediately from the published dataset; the
+    // runner is only invoked for a non-empty query, after a short debounce,
+    // and an in-flight result is cancelled when the query changes again.
+    if (query.trim() === "") {
+      setTable({
+        columns: dataset.columns,
+        rows: dataset.rows.map((cells) => ({ cells })),
+        total: dataset.rows.length,
+      });
+      setStatus(
+        formatMessage(t.capturesStatus, {
+          shown: dataset.rows.length,
           total: dataset.rows.length,
-        });
-        setStatus(
-          formatMessage(t.capturesStatus, {
-            shown: dataset.rows.length,
-            total: dataset.rows.length,
-          }),
+        }),
+      );
+      setDataState("success");
+      return;
+    }
+    let live = true;
+    const timer = setTimeout(() => {
+      void (async () => {
+        const result = await capabilityRunners["pricing-captures"](
+          { query },
+          {
+            params: CONTRACT && CONTRACT.params ? CONTRACT.params : { pageSize: 50 },
+            dataset: {
+              columns: dataset.columns,
+              rows: dataset.rows.map((cells) => ({ cells })),
+              lastCheckedAt: dataset.lastCheckedAt,
+            },
+          },
         );
-        setDataState("success");
-      } else {
-        setTable(null);
-        setStatus(t.capturesEmpty);
-        setDataState("error");
-      }
-    })();
+        if (!live) return;
+        // Table, status and data-state land in the same settled tick; the
+        // data-state is only ever left on a settled value, never transient.
+        if (result.status === "success" && result.table) {
+          setTable(result.table);
+          setStatus(
+            formatMessage(t.capturesStatus, {
+              shown: result.table.rows.length,
+              total: result.table.total,
+            }),
+          );
+          setDataState("success");
+        } else {
+          setTable(null);
+          setStatus(t.capturesEmpty);
+          setDataState("error");
+        }
+      })();
+    }, 200);
     return () => {
       live = false;
+      clearTimeout(timer);
     };
   }, [query, dataset, t]);
 

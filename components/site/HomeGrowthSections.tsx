@@ -62,18 +62,14 @@ function paidEntry(vendor: string): string {
 /** One dated clause for the direct-answer paragraph, from the captured data. */
 function datedClause(capture: (typeof rateCaptures)[number]): string {
   const entry = paidEntry(capture.vendor).replace(" · ", " at ");
+  // The read date is said once, in the table's "Read on" column below —
+  // the same section carries the proof, so the list does not repeat it.
   return `${capture.vendor}'s free plan stops at ${freeCutoff(
     capture.vendor,
-  )}, with paid entry at ${entry} (read ${checkedLabel(capture.checkedOn)})`;
+  )}, with paid entry at ${entry}`;
 }
 
 export function DirectAnswer() {
-  const byDate = new Map<string, string[]>();
-  for (const capture of rateCaptures) {
-    const label = checkedLabel(capture.checkedOn);
-    byDate.set(label, [...(byDate.get(label) ?? []), capture.vendor]);
-  }
-  const dateParts = [...byDate.entries()].map(([date, vendors]) => `${vendors.join(", ")} on ${date}`);
   return (
     <div>
       <div className="grid grid--2 direct-answer-grid">
@@ -88,9 +84,9 @@ export function DirectAnswer() {
         <aside className="panel">
           <h3>Why two read dates</h3>
           <p className="muted">
-            Vendors publish at different speeds: {dateParts.join("; ")}. The
-            table's "Read on" column shows the date behind each row, so an
-            older line is easy to spot before you quote it in a budget.
+            Vendors publish at different speeds, so every row carries its own
+            read date. The table's "Read on" column shows it, so an older line
+            is easy to spot before you quote it in a budget.
           </p>
         </aside>
       </div>
