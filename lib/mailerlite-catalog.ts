@@ -71,6 +71,8 @@ function comfortYearly(monthly: number): number {
 }
 
 /** The cheapest plan and tier that covers both the contacts and the sends. */
+export const MAILERLITE_COMFORT_TIERS = comfortTiers;
+
 export function mailerlitePick(contacts: number, sends: number): MailerLiteQuoteData {
   if (contacts <= MAILERLITE_FREE.maxSubscribers && sends <= MAILERLITE_FREE.maxSends) {
     return {
