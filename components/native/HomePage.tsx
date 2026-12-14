@@ -192,7 +192,7 @@ function GenericSection({
         ) : section.table.computed === "direct-answer" ? (
           <DirectAnswer />
         ) : section.table.computed === "worked-receipt" ? (
-          <WorkedReceiptTable disclosure={t.affiliateDisclosure} />
+          <WorkedReceiptTable />
         ) : section.table.computed === "verify-sources" ? (
           <VerifySources />
         ) : (

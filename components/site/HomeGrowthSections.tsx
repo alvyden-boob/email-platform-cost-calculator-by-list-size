@@ -68,7 +68,12 @@ function datedClause(capture: (typeof rateCaptures)[number]): string {
 }
 
 export function DirectAnswer() {
-  const readDates = [...new Set(rateCaptures.map((c) => checkedLabel(c.checkedOn)))];
+  const byDate = new Map<string, string[]>();
+  for (const capture of rateCaptures) {
+    const label = checkedLabel(capture.checkedOn);
+    byDate.set(label, [...(byDate.get(label) ?? []), capture.vendor]);
+  }
+  const dateParts = [...byDate.entries()].map(([date, vendors]) => `${vendors.join(", ")} on ${date}`);
   return (
     <div>
       <div className="grid grid--2 direct-answer-grid">
@@ -81,11 +86,11 @@ export function DirectAnswer() {
           </ul>
         </div>
         <aside className="panel">
-          <h3>Every figure carries its read date</h3>
+          <h3>Why two read dates</h3>
           <p className="muted">
-            Read on {readDates.join(" and ")}, each line straight from the
-            vendor's own pricing page — the source links for every row are in
-            "How to verify any figure here" below.
+            Vendors publish at different speeds: {dateParts.join("; ")}. The
+            table's "Read on" column shows the date behind each row, so an
+            older line is easy to spot before you quote it in a budget.
           </p>
         </aside>
       </div>
@@ -114,9 +119,11 @@ export function DirectAnswer() {
         </table>
       </div>
       <figcaption className="muted">
-        Every figure was read on the vendor's own pricing page on the date shown; source links
-        are in "How to verify any figure here" below, and the paid entry tier is each vendor's
-        smallest published paid step.
+        Two rows rest on more than one page read: Mailchimp's free limit was
+        corrected to 250 contacts against its live page on 3 December 2026,
+        and Kit's paid steps are anchored to independent reviews because its
+        pricing page renders the numbers in a JavaScript slider — checkout
+        confirms the exact step.
       </figcaption>
       </figure>
     </div>
@@ -161,7 +168,7 @@ function coverage(line: QuoteLine): string {
   return `Billed by ${line.basis}`;
 }
 
-export function WorkedReceiptTable({ disclosure }: { disclosure: string }) {
+export function WorkedReceiptTable() {
   const receipt = buildQuotes(WORKED_CONTACTS, WORKED_SENDS);
   const lines = [...receipt.lines].sort((a, b) => a.monthly - b.monthly);
   const spread = lines[lines.length - 1].monthly - lines[0].monthly;
@@ -216,8 +223,9 @@ export function WorkedReceiptTable({ disclosure }: { disclosure: string }) {
       </div>
       <figcaption className="muted">
         Computed from the same captured dataset the calculator above uses; at this list size the
-        spread between the cheapest and the dearest platform is {usd(spread)} a month. Vendor-page
-        links are affiliate links — {disclosure}
+        spread between the cheapest and the dearest platform is {usd(spread)} a month. Rows are
+        the monthly bill; Brevo, MailerLite and Kit also publish cheaper annual terms — the
+        billing-period switch in the calculator re-prices every row for them.
       </figcaption>
     </figure>
   );
