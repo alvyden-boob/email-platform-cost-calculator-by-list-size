@@ -51,7 +51,7 @@
     {
       "id": "direct-answer",
       "title": "The direct answer: what the five covered platforms charge this month",
-      "body": "One dated paragraph, five platforms: each vendor's free-plan cutoff and its smallest published paid step, read from the vendor's own pricing page. It is the same captured dataset this email marketing pricing calculator computes with, so the answer and the tool cannot drift apart.",
+      "body": "Five dated lines, one per platform: each vendor's free-plan cutoff and its smallest published paid step, read from the vendor's own pricing page. It is the same captured dataset this email marketing pricing calculator computes with, so the answer and the tool cannot drift apart.",
       "table": { "computed": "direct-answer" }
     },
     {
@@ -63,7 +63,25 @@
     {
       "id": "verify-pricing",
       "title": "How to verify any figure here on the vendor's own pricing page",
-      "body": "Every figure on this page traces to one of the five vendor pricing pages linked below, and re-checking any line takes about a minute: open the vendor's page, enter your contact count or email volume in its tier picker or slider, and compare the monthly figure it shows with the matching row here. Vendors move prices, so each figure carries the date it was read — if a vendor has changed a price since that date, its own page wins, and the correction is dated in the [price-change log](/updates/) before this calculator's dataset changes. When a figure is more than a month old, treat it as due for a fresh look.",
+      "body": "Every figure on this page traces to one of the five vendor pricing pages linked below, and re-checking any line takes about a minute.",
+      "steps": [
+        {
+          "title": "Open the vendor's page",
+          "body": "Use a link in the table below — each one is the official pricing page the figure was read from."
+        },
+        {
+          "title": "Enter your numbers",
+          "body": "Type your contact count or email volume into the vendor's tier picker or slider."
+        },
+        {
+          "title": "Compare the monthly figure",
+          "body": "Match what the vendor's page shows against the same row here."
+        },
+        {
+          "title": "Mind the read date",
+          "body": "Vendors move prices, so each figure carries the date it was read — if a vendor has changed a price since that date, its own page wins, and the correction is dated in the [price-change log](/updates/) before this calculator's dataset changes. A figure more than a month old is due for a fresh look."
+        }
+      ],
       "table": { "computed": "verify-sources" }
     },
     {
@@ -361,7 +379,7 @@
         },
         {
           "title": "The annual lock-in",
-          "body": "Annual billing holds a tier's rate for a year, but the tier still applies: a list that outgrows its band mid-year pays peak-contact prices on top of the commitment. Run the 12-month projection before committing either way."
+          "body": "Annual billing holds a tier's rate for a year, but the tier still applies: a list that outgrows its band mid-year pays peak-contact prices on top of the commitment. Run the free projection before committing either way."
         },
         {
           "title": "The cancellation that still bills",
