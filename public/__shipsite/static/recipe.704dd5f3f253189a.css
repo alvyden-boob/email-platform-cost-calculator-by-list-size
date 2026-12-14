@@ -290,8 +290,10 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .data-table tbody tr:nth-child(even) { background: #16383f; }
 .data-table thead th { color: var(--muted); }
 /* A column head keeps room for its words even on a phone; the table the
-   min-width sits on already scrolls inside its own wrapper. */
-.data-table thead th { min-width: 9rem; }
+   min-width sits on already scrolls inside its own wrapper. The head term
+   stays on one line so a two-word label like "Extra-charge line" never
+   squeezes onto two lines in its 144px column. */
+.data-table thead th { min-width: 9rem; white-space: nowrap; }
 .data-table a { color: var(--teal); }
 .paper .data-table tbody tr, .paper .data-table tbody tr:nth-child(even) { background: var(--paper-soft); }
 .paper .data-table thead th { color: var(--ink-muted); }
