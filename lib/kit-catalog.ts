@@ -28,6 +28,8 @@ const creatorTiers: KitTier[] = [
   { maxSubscribers: 25_000, creatorMonthly: 199, proMonthly: 279 },
 ];
 
+export const KIT_CREATOR_TIERS = creatorTiers;
+
 export type KitQuoteData = {
   free: boolean;
   plan: string;

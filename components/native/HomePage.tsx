@@ -13,6 +13,11 @@ import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { CostCalculator } from "../site/CostCalculator";
 import { renderRich } from "../site/richText";
 import { TierRatesTable } from "../site/TierRatesTable";
+import {
+  DirectAnswer,
+  WorkedReceiptTable,
+  VerifySources,
+} from "../site/HomeGrowthSections";
 
 const t = uiStringsFor(config.language);
 
@@ -26,7 +31,7 @@ type HomeTableRow = {
   sourceUrl?: string;
 };
 type HomeTable = {
-  computed?: boolean;
+  computed?: boolean | string;
   caption?: string;
   columns?: string[];
   rows?: HomeTableRow[];
@@ -182,8 +187,14 @@ function GenericSection({
       {section.steps && section.steps.length > 0 ? <Steps items={section.steps} /> : null}
       {section.items && section.items.length > 0 ? <Cards items={section.items} /> : null}
       {section.table ? (
-        section.table.computed ? (
+        section.table.computed === true ? (
           <TierRatesTable />
+        ) : section.table.computed === "direct-answer" ? (
+          <DirectAnswer />
+        ) : section.table.computed === "worked-receipt" ? (
+          <WorkedReceiptTable disclosure={t.affiliateDisclosure} />
+        ) : section.table.computed === "verify-sources" ? (
+          <VerifySources disclosure={t.affiliateDisclosure} />
         ) : (
           <CaptureTable table={section.table} />
         )
