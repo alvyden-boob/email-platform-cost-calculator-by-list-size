@@ -357,7 +357,7 @@
         },
         {
           "title": "The promo rate that expires",
-          "body": "Introductory rates — Mailchimp's 12-month discounts on Standard and Premium among them — end and the regular rate returns. Budget from the regular rate, never the intro price."
+          "body": "Introductory rates — Mailchimp's first-year discounts on Standard and Premium among them — end and the regular rate returns. Budget from the regular rate, never the intro price."
         },
         {
           "title": "The annual lock-in",
@@ -377,7 +377,7 @@
     {
       "id": "plans",
       "title": "Keep the comparison",
-      "body": "The calculation is free and stays free: no account, no plan, and no limit on how many comparisons you run, with the CSV export, the print version and every receipt's 12-month projection at today's captured rates included. Details: [how the site is funded](/pricing/)."
+      "body": "The calculation is free and stays free: no account, no plan, and no limit on how many comparisons you run, with the CSV export and the print version included. Details: [how the site is funded](/pricing/)."
     },
     {
       "id": "closing",
