@@ -194,7 +194,7 @@ function GenericSection({
         ) : section.table.computed === "worked-receipt" ? (
           <WorkedReceiptTable disclosure={t.affiliateDisclosure} />
         ) : section.table.computed === "verify-sources" ? (
-          <VerifySources disclosure={t.affiliateDisclosure} />
+          <VerifySources />
         ) : (
           <CaptureTable table={section.table} />
         )

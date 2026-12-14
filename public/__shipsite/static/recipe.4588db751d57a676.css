@@ -215,10 +215,14 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
   display: inline-flex; align-items: center; justify-content: center; min-height: 38px;
   padding: 6px 18px; border-radius: 7px; font-weight: 700; font-size: 0.95rem; color: var(--muted); cursor: pointer;
 }
-.seg input:checked + span { background: var(--accent); color: var(--accent-ink); }
+.seg input:checked + span {
+  background: var(--amber-dark-bg); color: var(--amber-dark-text);
+}
 .seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
 .field-error { color: var(--bad); font-size: 0.9rem; margin-top: 7px; }
 .paper .field-error { color: #8f3d31; }
+
+.direct-answer-grid { align-items: start; }
 
 /* ---------- panels, cards, notices ---------- */
 .panel { background: var(--surface); border-radius: var(--radius-card); padding: clamp(20px, 3vw, 28px); }

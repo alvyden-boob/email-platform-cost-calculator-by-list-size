@@ -68,15 +68,27 @@ function datedClause(capture: (typeof rateCaptures)[number]): string {
 }
 
 export function DirectAnswer() {
+  const readDates = [...new Set(rateCaptures.map((c) => checkedLabel(c.checkedOn)))];
   return (
     <div>
-      <p className="muted prose-measure">
-        The short answer, checked this month:{" "}
-        {rateCaptures.map(datedClause).join("; ")}. For a figure at your own list
-        size, put your contact count and monthly email volume into the free
-        email marketing cost calculator above — it prices all five platforms
-        from this same captured dataset.
-      </p>
+      <div className="grid grid--2 direct-answer-grid">
+        <div>
+          <p className="muted">The short answer, checked this month:</p>
+          <ul className="muted">
+            {rateCaptures.map((capture) => (
+              <li key={capture.vendor}>{datedClause(capture)}.</li>
+            ))}
+          </ul>
+        </div>
+        <aside className="panel">
+          <h3>Every figure carries its read date</h3>
+          <p className="muted">
+            Read on {readDates.join(" and ")}, each line straight from the
+            vendor's own pricing page — the source links for every row are in
+            "How to verify any figure here" below.
+          </p>
+        </aside>
+      </div>
       <figure className="figure table-figure">
       <div className="ss-scroll">
         <table className="data-table">
@@ -213,7 +225,7 @@ export function WorkedReceiptTable({ disclosure }: { disclosure: string }) {
 
 /* ---------- Section 3: verify on the vendor's own page ---------- */
 
-export function VerifySources({ disclosure }: { disclosure: string }) {
+export function VerifySources() {
   return (
     <figure className="figure table-figure">
       <div className="ss-scroll">
@@ -245,7 +257,10 @@ export function VerifySources({ disclosure }: { disclosure: string }) {
           </tbody>
         </table>
       </div>
-      <figcaption className="muted">Affiliate links — {disclosure}</figcaption>
+      <figcaption className="muted">
+        All five links go to the vendors' own official pricing pages, opened in
+        a new tab.
+      </figcaption>
     </figure>
   );
 }
