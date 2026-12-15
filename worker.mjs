@@ -10,6 +10,15 @@
 //     X-Robots-Tag: noindex, nofollow (production says neither).
 //   - security_headers: HSTS, nosniff, frame refusal in production, a CSP
 //     that never blocks what the site itself uses.
+//   - canonical_host: in production the retired workers.dev address 301s to
+//     NEXT_PUBLIC_SITE_URL (same path and query, every path — the platform
+//     transport rule); the canonical host's own www/apex alias 301s on
+//     static public pages only (publicHostRedirect, placed after the /api/
+//     dispatch) — API, payment, auth and the preview never host-redirect.
+//   - retained_style: a production 404 for a public hashed stylesheet is
+//     answered with the exact CSS cached from an earlier deploy
+//     (retainedStyle), so a propagation gap never strips a page's styling.
+//     Every response keeps the full security-header set below.
 //
 // The /api/* routes are the site's backend (backend/*.mjs): first-party
 // events and the contact form. They run before the asset layer and are never
@@ -131,6 +140,12 @@ export function permanentRedirectStatus(status) {
 //   redirects, a host already on the canonical origin never redirects, and
 //   local hosts are left alone. GET/HEAD move with 301, anything else with
 //   308 so a webhook or form POST keeps its method and body.
+//   Only the workers.dev address redirects here: that is the host the
+//   platform transport rule names. Every other non-canonical host (the
+//   canonical host's own www/apex alias, or a domain that is not ours) is an
+//   uncertain rule — the alias moves through publicHostRedirect below,
+//   static public pages only, and an unrelated host is served, not guessed
+//   at.
 export function canonicalHostRedirectFor(requestUrl, env) {
   if (env?.SHIPSITE_ENVIRONMENT !== "production") return null;
   const target = String(env.NEXT_PUBLIC_SITE_URL ?? "").trim();
@@ -146,8 +161,68 @@ export function canonicalHostRedirectFor(requestUrl, env) {
   const host = url.hostname.toLowerCase();
   const targetHost = targetUrl.hostname.toLowerCase();
   if (!targetHost || host === targetHost) return null;
+  if (host !== "workers.dev" && !host.endsWith(".workers.dev")) return null;
   if (host === "localhost" || host.endsWith(".localhost") || /^[\d.]+$/.test(host) || host.startsWith("[")) return null;
   return `${targetUrl.origin}${url.pathname}${url.search}`;
+}
+
+// - The configured canonical host's own alias (www. of the apex, or the
+//   apex behind a www. canonical URL) moves to the canonical origin — but
+//   only what a visitor reads: static public pages and the two search files.
+//   It runs after the /api/ dispatch, so an API, payment, auth, checkout,
+//   account or webhook path is answered in place and never host-redirected;
+//   GET/HEAD only, production only, https only, and no redirect when the
+//   request carries an auth code, token, state or session id. Anything the
+//   rule cannot verify — a port, a non-https scheme, a bare hostname with no
+//   dot, another platform's host, the preview — returns null and the request
+//   is served where it arrived. Must stay behavior-identical to nothing: it
+//   is this Worker's own rule, layered under canonicalHostRedirectFor.
+export function publicHostRedirect(request, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || !["GET", "HEAD"].includes(request.method)) return null;
+  const url = new URL(request.url);
+  let site;
+  try { site = new URL(env.NEXT_PUBLIC_SITE_URL); } catch { return null; }
+  if (site.protocol !== "https:" || site.port || site.pathname !== "/" || url.port || url.protocol !== "https:" ||
+      !site.hostname.includes(".") || /(?:^|\.)(?:workers\.dev|pages\.dev|localhost)$/.test(site.hostname)) return null;
+  const twin = site.hostname.startsWith("www.") ? site.hostname.slice(4) : "www." + site.hostname;
+  if (url.hostname !== twin || !/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$|^\/(?:robots\.txt|sitemap\.xml)$/i.test(url.pathname) ||
+      /\/(?:api|auth|oauth|callback|login|logout|sign-?in|sign-?up|account|billing|checkout|pay|payment|webhook|admin)(?:\/|$)/i.test(url.pathname) ||
+      /(?:^|[?&])(?:code|token|state|session_id)=/i.test(url.search)) return null;
+  url.hostname = site.hostname;
+  return url.href;
+}
+
+// - A hashed public stylesheet never changes under its name, so if a fresh
+//   deploy's asset manifest has not propagated and the asset layer answers
+//   404 for one, the exact CSS cached from an earlier deploy is served in
+//   its place (production GET, no query, no Authorization or Range). The
+//   cached copy is only ever restored, never guessed: it must have been
+//   stored here by this Worker, marked X-Shipsite-Style: 1 and text/css.
+//   A 200 stylesheet is put into that cache in the background (ctx), so the
+//   visitor's response is never delayed. Cache availability never blocks
+//   asset delivery, and every returned response keeps the full
+//   security-header set applied afterwards.
+export async function retainedStyle(request, response, env, ctx) {
+  const url = new URL(request.url);
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || request.method !== "GET" || url.search ||
+      request.headers.has("Authorization") || request.headers.has("Range") ||
+      !/^\/(?:_next\/static\/(?:chunks|css)|__shipsite\/static)\/(?:recipe\.)?[a-z0-9_-]{8,}\.css$/i.test(url.pathname)) return response;
+  try {
+    const cache = globalThis.caches?.default;
+    if (!cache) return response;
+    if (response.status === 404) {
+      const old = await cache.match(url.href);
+      if (old?.status === 200 && old.headers.get("X-Shipsite-Style") === "1" && /^text\/css\b/i.test(old.headers.get("Content-Type"))) return old;
+    }
+    if (ctx?.waitUntil && response.status === 200 && /^text\/css\b/i.test(response.headers.get("Content-Type")) &&
+        !response.headers.has("Set-Cookie") && !/private|no-store/i.test(response.headers.get("Cache-Control"))) {
+      const copy = new Response(response.clone().body, { headers: {
+        "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=2592000, immutable", "X-Shipsite-Style": "1",
+      } });
+      ctx.waitUntil(cache.put(url.href, copy).catch(() => {}));
+    }
+  } catch { /* Cache availability never blocks asset delivery. */ }
+  return response;
 }
 
 // - Next's hashed build output (/_next/static/), and the platform files
@@ -184,7 +259,7 @@ function applySecurityHeaders(headers, env, request) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) {
       const redirectHeaders = new Headers({ Location: secureUrl, "Cache-Control": "public, max-age=3600" });
@@ -217,7 +292,21 @@ export default {
         headers: apiHeaders,
       });
     }
-    const response = await env.ASSETS.fetch(request);
+    // The canonical host's own alias (www/apex) moves to the canonical
+    // origin here — after the /api/ dispatch, so API, payment, auth and
+    // webhook paths are answered in place and never host-redirected, and
+    // only for the static public pages publicHostRedirect verifies. The
+    // preview and the workers.dev address never reach this rule.
+    const aliasRedirect = publicHostRedirect(request, env);
+    if (aliasRedirect) {
+      const redirectHeaders = new Headers({ Location: aliasRedirect, "Cache-Control": "public, max-age=3600" });
+      return new Response(null, { status: 301, headers: redirectHeaders });
+    }
+    // Await retainedStyle before any header work: it may substitute the
+    // exact cached stylesheet for a production 404, and every header below
+    // (cache control, CSP, security set) must land on the response that is
+    // actually delivered.
+    const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
