@@ -129,14 +129,14 @@ export default function UpdatesPage() {
         <div className="container updates-shell">
           <header className="pricing-hero">
             <h1>{content.h1}</h1>
-            {content.heroText ? (
-              <p className="lead updates-measure">{renderRich(content.heroText)}</p>
-            ) : null}
           </header>
           <section className="section section--tight">
             <h2 className="panel-title">The dated captures behind every receipt</h2>
             <CaptureTable dataset={captureDataset} strings={t} sources={captureSources} />
           </section>
+          {content.heroText ? (
+            <p className="lead updates-measure">{renderRich(content.heroText)}</p>
+          ) : null}
           {sections.map((section) => (
             <section key={section.id} id={section.id} className="section section--tight">
               {section.title ? <h2 className="panel-title">{section.title}</h2> : null}
