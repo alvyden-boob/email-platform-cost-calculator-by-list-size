@@ -2,13 +2,13 @@
  "title": "Email Platform Price Changes – Updates",
  "description": "What Mailchimp, Brevo, Klaviyo, MailerLite and Kit charge as of December 2026: current offers, how often email platform prices move, and how to react before your renewal.",
  "h1": "Email platform price changes",
- "heroText": "Platform prices rarely stand still for a full year. This page records what we last observed the major platforms charging and when, so you can compare a renewal quote against a dated figure instead of a memory. Every price below was read from the platform's own pricing page — 2 December 2026 for Mailchimp, Brevo and Klaviyo, 9 December 2026 for MailerLite and Kit.",
+ "heroText": "Compare a renewal quote against a dated figure: every price below was read from the platform's own pricing page.",
  "ctas": [],
  "sections": [
   {
    "id": "observed",
    "title": "Observed this check",
-   "body": "Each row comes from the platform's own pricing page on the date shown. Offers change without notice, so treat a row as evidence of what the platform charged that day, not a quote.",
+   "body": "Each row was read from the platform's own pricing page on the date shown — evidence of that day, not a quote.",
    "table": {
     "caption": "Published platform prices, observed 2 and 9 December 2026",
     "columns": [

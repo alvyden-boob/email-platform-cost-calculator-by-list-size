@@ -133,10 +133,10 @@ export default function UpdatesPage() {
           <section className="section section--tight">
             <h2 className="panel-title">The dated captures behind every receipt</h2>
             <CaptureTable dataset={captureDataset} strings={t} sources={captureSources} />
+            {content.heroText ? (
+              <p className="lead updates-measure">{renderRich(content.heroText)}</p>
+            ) : null}
           </section>
-          {content.heroText ? (
-            <p className="lead updates-measure">{renderRich(content.heroText)}</p>
-          ) : null}
           {sections.map((section) => (
             <section key={section.id} id={section.id} className="section section--tight">
               {section.title ? <h2 className="panel-title">{section.title}</h2> : null}
