@@ -481,7 +481,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .fees-note h2 { margin-top: 0; }
 .fees-note p { margin: 0 0 10px; }
 .fees-note p:last-child { margin-bottom: 0; }
-.home-hero-rest { max-width: 72ch; }
+.home-hero-rest { max-width: 700px; }
 @media (min-width: 1024px) { .home-hero-rest { grid-column: 1 / -1; } }
 .closing { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
 .closing-links { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0; padding: 0; }
@@ -566,7 +566,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .receipt__method-label { font-weight: 700; color: var(--ink); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.72rem; }
 .field--check .check { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; min-height: 44px; padding-top: 2px; }
 .field--check input[type="checkbox"] { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); flex: none; }
-.pricing-hero .lead, .most-popular p, .faq p, .section > .muted { max-width: 68ch; }
+.pricing-hero .lead, .most-popular p, .faq p, .section > .muted { max-width: 700px; }
 .updates-hero { padding-bottom: 8px; }
 .updates-log { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 16px; }
 .updates-entry { background: var(--paper); color: var(--ink); border: 1px solid var(--paper-line-strong); border-radius: 12px; padding: 18px 20px; }
@@ -647,7 +647,15 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
    blocks stop jumping between measures (page-order probe). Rules with a class
    still win where a narrower column is deliberate. */
 main h2 { max-width: 66ch; }
-main p { max-width: 66ch; }
+main p { max-width: 700px; }
+/* A list of long points reads as its own points: room between the items
+   (reading-rhythm probe). */
+.direct-answer-grid ul.muted { display: grid; gap: 0.55em; margin: 1.2em 0 0; }
+.step-points { margin: 8px 0 0; padding: 0 0 0 18px; color: var(--ink-muted); font-size: 0.97rem; display: grid; gap: 0.55em; }
+.stat-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.stat-list li { display: grid; gap: 2px; }
+.stat-list strong { font-size: 1.3rem; color: var(--accent); }
+.stat-list span { color: var(--ink-muted); font-size: 0.9rem; }
 /* Prose beside a figure: text left, a quiet duotone picture right, so a long
    reading stretch keeps something the eye can land on. */
 .prose-split { display: grid; gap: clamp(20px, 3vw, 32px); align-items: start; }
