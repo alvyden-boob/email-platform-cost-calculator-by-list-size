@@ -21,8 +21,10 @@ import {
 
 const t = uiStringsFor(config.language);
 
-type HomeStep = { title?: string; body?: string };
+type HomeStep = { title?: string; body?: string; points?: string[] };
 type HomeItem = { title?: string; body?: string };
+type HomeAsidePoint = { lead: string; rest: string };
+type HomeAside = { title?: string; body?: string; points?: HomeAsidePoint[] };
 type HomeTableRow = {
   cells: string[];
   recordKey?: string;
@@ -35,6 +37,7 @@ type HomeTable = {
   caption?: string;
   columns?: string[];
   rows?: HomeTableRow[];
+  note?: string;
 };
 type HomeSection = {
   id: string;
@@ -43,6 +46,7 @@ type HomeSection = {
   steps?: HomeStep[];
   items?: HomeItem[];
   table?: HomeTable;
+  aside?: HomeAside;
 };
 type FaqItem = { question: string; answer: string };
 type HomeCta = { label: string; href: string; primary?: boolean };
@@ -107,7 +111,14 @@ function Steps({ items }: { items: HomeStep[] }) {
           </span>
           <div>
             <h3>{item.title}</h3>
-            <p className="muted">{renderRich(item.body ?? "")}</p>
+            {item.body ? <p className="muted">{renderRich(item.body)}</p> : null}
+            {item.points && item.points.length > 0 ? (
+              <ul className="step-points">
+                {item.points.map((point) => (
+                  <li key={point}>{renderRich(point)}</li>
+                ))}
+              </ul>
+            ) : null}
           </div>
         </li>
       ))}
@@ -160,6 +171,60 @@ function CaptureTable({ table }: { table: HomeTable }) {
   );
 }
 
+// A table whose rows are not dated vendor captures: no vendor links and no
+// "read on" note — the content file carries any note it wants.
+function PlainTable({ table }: { table: HomeTable }) {
+  return (
+    <figure className="figure table-figure">
+      <div className="ss-scroll">
+        <table className="data-table">
+          {table.caption ? <caption>{table.caption}</caption> : null}
+          <thead>
+            <tr>
+              {(table.columns ?? []).map((column) => (
+                <th key={column} scope="col">
+                  {column}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {(table.rows ?? []).map((row) => (
+              <tr key={row.cells.join("|")}>
+                {row.cells.map((cell, index) => (
+                  <td key={index}>{renderRich(cell)}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {table.note ? <figcaption className="muted">{table.note}</figcaption> : null}
+    </figure>
+  );
+}
+
+// The key-numbers panel that sits beside a long prose or steps column, so the
+// section never leaves an empty half on desktop.
+function SidePanel({ aside }: { aside: HomeAside }) {
+  return (
+    <aside className="panel">
+      {aside.title ? <h3>{aside.title}</h3> : null}
+      {aside.body ? <p className="muted">{renderRich(aside.body)}</p> : null}
+      {aside.points && aside.points.length > 0 ? (
+        <ul className="stat-list">
+          {aside.points.map((point) => (
+            <li key={point.lead}>
+              <strong>{point.lead}</strong>
+              <span>{point.rest}</span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </aside>
+  );
+}
+
 function rowDateNote(table: HomeTable): string {
   const dates = (table.rows ?? [])
     .map((row) => row.observedAt)
@@ -184,8 +249,20 @@ function GenericSection({
     <section className="section" id={section.id}>
       <h2 className="panel-title" id={anchorId}>{section.title}</h2>
       {section.body ? <p className="muted prose-measure">{renderRich(section.body)}</p> : null}
-      {section.steps && section.steps.length > 0 ? <Steps items={section.steps} /> : null}
-      {section.items && section.items.length > 0 ? <Cards items={section.items} /> : null}
+      {section.aside ? (
+        <div className="grid grid--2">
+          <div>
+            {section.steps && section.steps.length > 0 ? <Steps items={section.steps} /> : null}
+            {section.items && section.items.length > 0 ? <Cards items={section.items} /> : null}
+          </div>
+          <SidePanel aside={section.aside} />
+        </div>
+      ) : (
+        <>
+          {section.steps && section.steps.length > 0 ? <Steps items={section.steps} /> : null}
+          {section.items && section.items.length > 0 ? <Cards items={section.items} /> : null}
+        </>
+      )}
       {section.table ? (
         section.table.computed === true ? (
           <TierRatesTable />
@@ -195,8 +272,12 @@ function GenericSection({
           <WorkedReceiptTable />
         ) : section.table.computed === "verify-sources" ? (
           <VerifySources />
-        ) : (
+        ) : (section.table.rows ?? []).some(
+            (row) => row.sourceUrl || row.observedAt,
+          ) ? (
           <CaptureTable table={section.table} />
+        ) : (
+          <PlainTable table={section.table} />
         )
       ) : null}
     </section>
@@ -232,8 +313,15 @@ export default function HomePage() {
             <section className="section section--flush-top">
               <section id="how-it-works">
                 <h2 className="panel-title">{howItWorks.title}</h2>
-                {howItWorks.body ? <p className="muted">{renderRich(howItWorks.body)}</p> : null}
-                {howItWorks.steps ? <Steps items={howItWorks.steps} /> : null}
+                <div className="grid grid--2">
+                  <div>
+                    {howItWorks.body ? (
+                      <p className="muted">{renderRich(howItWorks.body)}</p>
+                    ) : null}
+                    {howItWorks.steps ? <Steps items={howItWorks.steps} /> : null}
+                  </div>
+                  {howItWorks.aside ? <SidePanel aside={howItWorks.aside} /> : null}
+                </div>
               </section>
             </section>
           ) : null}
