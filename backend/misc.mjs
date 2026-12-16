@@ -4,7 +4,13 @@
 
 import { json, errorJson, hexId, visitorKey, rateLimit } from "./util.mjs";
 
-const RESERVED_EVENTS = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+// trial_task is the settlement record of a server-side logical job (one row
+// per job in shipsite_events, written by the server only, with a
+// deterministic INSERT OR IGNORE id). No such job exists on this site — the
+// calculator is entirely client-side — and a browser may never write one:
+// reserving the name here keeps the events endpoint from accepting a forged
+// or spurious trial_task row alongside the server's own settlement records.
+const RESERVED_EVENTS = new Set(["purchase", "refund", "checkout_started", "checkout_completed", "trial_task"]);
 const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
 
 async function handleEvents(request, env) {
