@@ -20,18 +20,48 @@
     {
       "id": "contact-tier-costs",
       "title": "Mailchimp cost by contact count: 500, 2,500 and 10,000 contacts",
-      "body": "Mailchimp cost by contact count is easiest to read at the three sizes people ask about most. The mailchimp 500 contacts cost lands just past the free tier: 500 stored contacts no longer fit the Free plan's 250-contact cap, so the bill is small but no longer $0. The mailchimp 2,500 contacts cost steps up into a mid band, and the mailchimp 10000 contacts cost reaches the size where Mailchimp's 15% first-12-months discount on Standard and Premium appears. The table is computed from the same captured dataset the calculator uses — no figure is typed by hand — and its caption carries the date each price was verified on Mailchimp's own pricing page. For a list size between these, or for the vendor-neutral math behind the bands, the [email marketing cost guide](/how-much-does-email-marketing-cost/) walks it step by step.",
-      "mailchimpTable": true
+      "body": "Mailchimp cost by contact count is easiest to read at the three sizes people ask about most. The table is computed from the same captured dataset the calculator uses — no figure is typed by hand — and its caption carries the date each price was verified on Mailchimp's own pricing page. For a list size between these, or for the vendor-neutral math behind the bands, the [email marketing cost guide](/how-much-does-email-marketing-cost/) walks it step by step.",
+      "mailchimpTable": true,
+      "steps": [
+        {
+          "title": "500 contacts — just past free",
+          "body": "500 stored contacts no longer fit the Free plan's 250-contact cap, so the mailchimp 500 contacts cost is small but no longer $0."
+        },
+        {
+          "title": "2,500 contacts — a mid band",
+          "body": "The mailchimp 2,500 contacts cost steps up into a mid band."
+        },
+        {
+          "title": "10,000 contacts — where the discount appears",
+          "body": "The mailchimp 10000 contacts cost reaches the size where Mailchimp's 15% first-12-months discount on Standard and Premium appears."
+        }
+      ]
     },
     {
       "id": "peak-contact-billing",
       "title": "Mailchimp peak contact billing: how it works and why it can overcharge you",
-      "body": "Mailchimp pricing by contact count works in ranges, not exact numbers: every plan tier covers a band of stored contacts, and your bill follows the band your list lands in. Mailchimp peak contact billing means the highest stored contact count you reach in the billing period sets the bill, so an import or a seasonal push that crosses into a dearer band mid-cycle lifts the whole cycle, and deleting subscribers afterwards does not rewind a cycle that has already stepped up. This Mailchimp cost calculator prices your list the way the vendor does, at your exact stored count, with every tier figure dated to its source page (captured 3 December 2026)."
+      "body": "Mailchimp pricing by contact count works in ranges, not exact numbers: every plan tier covers a band of stored contacts, and your bill follows the band your list lands in. This Mailchimp cost calculator prices your list the way the vendor does, at your exact stored count, with every tier figure dated to its source page (captured 3 December 2026).",
+      "steps": [
+        {
+          "title": "The peak sets the bill",
+          "body": "Mailchimp peak contact billing means the highest stored contact count you reach in the billing period sets the bill."
+        },
+        {
+          "title": "A mid-cycle crossing lifts the whole cycle",
+          "body": "An import or a seasonal push that crosses into a dearer band mid-cycle raises the entire billing period, not just the month after."
+        },
+        {
+          "title": "Deleting does not rewind",
+          "body": "Removing subscribers afterwards does not rewind a cycle that has already stepped up."
+        }
+      ]
     },
     {
       "id": "billing-traps",
       "title": "Over-sending and cancellation: the billing trap checklist",
       "body": "Most Mailchimp billing complaints share one pattern: the list, not the campaign, moved the number. Run down this checklist before renewal or cancellation — each trap has a specific check that catches it. New to the whole subject? The guide to [email marketing cost](/how-much-does-email-marketing-cost/) explains what drives any platform's monthly bill.",
+      "itemsTable": true,
+      "tableHeaders": ["The trap", "The check that catches it"],
       "items": [
         {
           "title": "The peak you forgot",
@@ -63,6 +93,8 @@
       "id": "save-money",
       "title": "The switches that lower the bill: annual billing, cleaning dead contacts, downgrade timing",
       "body": "Three switches move a Mailchimp bill down without changing what you send. None of them needs a support ticket — each is a setting or a list edit you make yourself.",
+      "itemsTable": true,
+      "tableHeaders": ["The switch", "What it does to the bill"],
       "items": [
         {
           "title": "Annual billing and promos, checked not assumed",
@@ -82,6 +114,8 @@
       "id": "when-to-switch",
       "title": "When it's worth switching platform",
       "body": "Peak contact billing punishes growth: every band your list crosses raises the whole bill, whatever you actually send. That makes the switch decision predictable — run your number through the calculator above, then check the same number elsewhere before renewal. When the answer still reads too high, [the cheaper alternative to Mailchimp](/cheaper-alternative-to-mailchimp/) names the cheapest viable platform at each contact tier and counts what moving your list would cost.",
+      "itemsTable": true,
+      "tableHeaders": ["The signal", "Why it points away"],
       "items": [
         {
           "title": "Your list keeps crossing bands",

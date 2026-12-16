@@ -32,6 +32,8 @@
       "id": "free-allowance",
       "title": "Where the free allowance stops",
       "body": "Every major platform keeps a free plan, and every one of them is built for a very small list. Where the line sits, and what crossing it feels like, decides whether 'free' is a plan or a trial.",
+      "itemsTable": true,
+      "tableHeaders": ["The rule", "What it means for you"],
       "items": [
         {
           "title": "The cutoff is a count, not a trial period",
@@ -51,6 +53,8 @@
       "id": "four-drivers",
       "title": "The four things that move your monthly bill (peak contacts, overages, add-ons, annual billing)",
       "body": "Cost breakdowns usually list six factors; four of them do almost all of the work, and none of them appears in a headline price.",
+      "itemsTable": true,
+      "tableHeaders": ["Driver", "How it moves the bill"],
       "items": [
         {
           "title": "1. Peak contacts",
@@ -74,6 +78,8 @@
       "id": "use-calculator",
       "title": "Use the calculator for your own list",
       "body": "Bands are for choosing a direction; your bill is set by your exact contact count and send volume. Set your email marketing budget from real numbers instead: enter both into the calculator and it ranks Mailchimp, Brevo, Klaviyo, MailerLite and Kit by real cost, each figure dated and linked to the vendor's own page. If the number comes out higher than you planned, [the cheaper alternative to Mailchimp](/cheaper-alternative-to-mailchimp/) shows what actually costs less at your list size.",
+      "itemsTable": true,
+      "tableHeaders": ["Step", "What you do"],
       "items": [
         {
           "title": "1. List your contacts and sends",
@@ -96,7 +102,21 @@
     {
       "id": "platform-prices",
       "title": "Platform-by-platform real prices",
-      "body": "Each platform's figures are stated once — in the table above and in the calculator's receipt — and linked from here instead of repeated. The [email marketing cost comparison](/email-marketing-cost-comparison/) puts the five dated bills side by side at any list size, the [mailchimp pricing calculator](/platforms/mailchimp-pricing-calculator/) prices that platform alone down to its exact contact bands, and the [updates log](/updates/) records every captured change with its date. One scope note that applies to every figure on this page: these estimates cover platform fees only — obligations such as CAN-SPAM compliance sit outside them."
+      "body": "Each platform's figures are stated once — in the table above and in the calculator's receipt — and linked from here instead of repeating. One scope note that applies to every figure on this page: these estimates cover platform fees only — obligations such as CAN-SPAM compliance sit outside them.",
+      "items": [
+        {
+          "title": "All five, side by side",
+          "body": "The [email marketing cost comparison](/email-marketing-cost-comparison/) puts the five dated bills side by side at any list size."
+        },
+        {
+          "title": "Mailchimp, band by band",
+          "body": "The [mailchimp pricing calculator](/platforms/mailchimp-pricing-calculator/) prices that platform alone down to its exact contact bands."
+        },
+        {
+          "title": "Every captured change",
+          "body": "The [updates log](/updates/) records every captured change with its date."
+        }
+      ]
     }
   ],
   "faq": [

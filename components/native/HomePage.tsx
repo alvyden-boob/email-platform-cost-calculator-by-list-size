@@ -43,6 +43,7 @@ type HomeSection = {
   id: string;
   title?: string;
   body?: string;
+  points?: string[];
   steps?: HomeStep[];
   items?: HomeItem[];
   table?: HomeTable;
@@ -249,6 +250,13 @@ function GenericSection({
     <section className="section" id={section.id}>
       <h2 className="panel-title" id={anchorId}>{section.title}</h2>
       {section.body ? <p className="muted prose-measure">{renderRich(section.body)}</p> : null}
+      {section.points && section.points.length > 0 ? (
+        <ul className="section-points muted">
+          {section.points.map((point) => (
+            <li key={point}>{renderRich(point)}</li>
+          ))}
+        </ul>
+      ) : null}
       {section.aside ? (
         <div className="grid grid--2">
           <div>
