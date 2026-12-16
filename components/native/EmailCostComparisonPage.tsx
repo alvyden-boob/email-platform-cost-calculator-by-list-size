@@ -158,8 +158,21 @@ export default function EmailCostComparisonPage() {
                       {secondaryCta.label}
                     </Link>
                   </li>
+                  <li>
+                    <Link className="quiet-link" href="/cheaper-alternative-to-mailchimp/">
+                      The cheaper alternative to Mailchimp at your list size
+                    </Link>
+                  </li>
                 </ul>
-              ) : null}
+              ) : (
+                <ul className="closing-links">
+                  <li>
+                    <Link className="quiet-link" href="/cheaper-alternative-to-mailchimp/">
+                      The cheaper alternative to Mailchimp at your list size
+                    </Link>
+                  </li>
+                </ul>
+              )}
             </div>
           </section>
         </div>

@@ -283,6 +283,11 @@ export default function MailchimpPricingCalculatorPage() {
                     Email marketing cost comparison at your list size
                   </Link>
                 </li>
+                <li>
+                  <Link className="quiet-link" href="/cheaper-alternative-to-mailchimp/">
+                    The cheaper alternative to Mailchimp at your list size
+                  </Link>
+                </li>
               </ul>
             </div>
           </section>

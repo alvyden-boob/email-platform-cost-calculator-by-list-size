@@ -226,12 +226,22 @@ export default function EmailCostGuidePage() {
                       Email marketing cost comparison at your list size
                     </Link>
                   </li>
+                  <li>
+                    <Link className="quiet-link" href="/cheaper-alternative-to-mailchimp/">
+                      The cheaper alternative to Mailchimp at your list size
+                    </Link>
+                  </li>
                 </ul>
               ) : (
                 <ul className="closing-links">
                   <li>
                     <Link className="quiet-link" href="/email-marketing-cost-comparison/">
                       Email marketing cost comparison at your list size
+                    </Link>
+                  </li>
+                  <li>
+                    <Link className="quiet-link" href="/cheaper-alternative-to-mailchimp/">
+                      The cheaper alternative to Mailchimp at your list size
                     </Link>
                   </li>
                 </ul>
