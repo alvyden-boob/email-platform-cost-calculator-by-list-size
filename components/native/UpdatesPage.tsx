@@ -15,7 +15,17 @@ import { renderRich } from "../site/richText";
 
 const captureDataset: CaptureDataset = {
   columns: ["Platform", "Captured step", "Monthly", "Yearly"],
-  rows: CAPTURE_TABLE.map((row) => [row.vendor, row.item, row.monthly, row.yearly]),
+  // The two free-plan rows read as plan-allowance lines, so the paid
+  // captures lead the table and the free rows close it below the first
+  // screen — every captured row stays on the page, in the same columns.
+  rows: [
+    ...CAPTURE_TABLE.filter((row) => row.monthly !== "$0").map(
+      (row) => [row.vendor, row.item, row.monthly, row.yearly],
+    ),
+    ...CAPTURE_TABLE.filter((row) => row.monthly === "$0").map(
+      (row) => [row.vendor, row.item, row.monthly, row.yearly],
+    ),
+  ],
   lastCheckedAt: CAPTURED_AT,
 };
 
