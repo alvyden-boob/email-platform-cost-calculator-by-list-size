@@ -108,7 +108,11 @@
         },
         {
           "title": "Mind the read date",
-          "body": "Vendors move prices, so each figure carries the date it was read — if a vendor has changed a price since that date, its own page wins, and the correction is dated in the [price-change log](/updates/) before this calculator's dataset changes. A figure more than a month old is due for a fresh look."
+          "body": "Vendors move prices, so each figure carries the date it was read.",
+          "points": [
+            "If a vendor has changed a price since that date, its own page wins — the correction is dated in the [price-change log](/updates/) before this calculator's dataset changes.",
+            "A figure more than a month old is due for a fresh look."
+          ]
         }
       ],
       "table": {
@@ -173,7 +177,11 @@
     {
       "id": "platforms-covered",
       "title": "Which platforms and prices it covers",
-      "body": "This email marketing pricing calculator covers Mailchimp, Brevo, Klaviyo, MailerLite and Kit — the five platforms the site tracks in its pricing dataset. Where a platform charges by exact contact count the calculator gives you the number at your size; the rows below are each vendor's published entry points, read from the vendor's own pricing page on 2 December 2026 (Mailchimp, Brevo, Klaviyo) and 9 December 2026 (MailerLite, Kit). When a vendor moves a price or a free-plan cutoff, the correction is dated in the [price-change log](/updates/) before the calculator's dataset is updated.",
+      "body": "This email marketing pricing calculator covers Mailchimp, Brevo, Klaviyo, MailerLite and Kit — the five platforms the site tracks in its pricing dataset. Where a platform charges by exact contact count the calculator gives you the number at your size; the rows below are each vendor's published entry points, read from the vendor's own pricing page.",
+      "points": [
+        "Read on 2 December 2026 (Mailchimp, Brevo, Klaviyo) and 9 December 2026 (MailerLite, Kit).",
+        "When a vendor moves a price or a free-plan cutoff, the correction is dated in the [price-change log](/updates/) before the calculator's dataset is updated."
+      ],
       "table": {
         "caption": "Entry-level monthly prices as published, read 2 and 9 December 2026",
         "columns": [
