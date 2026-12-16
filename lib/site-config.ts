@@ -202,7 +202,7 @@ export type SiteConfig = {
     ga4?: string;
     gtm?: string;
     clarity?: string;
-    plausible?: string;
+    plausible?: string | { src?: string; domain?: string };
     cloudflare?: string;
   };
   /** The site's own domain mailbox (hello@domain), set at build once it is live; null before launch. */

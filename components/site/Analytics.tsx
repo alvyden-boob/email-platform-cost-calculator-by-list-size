@@ -45,9 +45,13 @@ export function AnalyticsHead({ preview }: { preview: boolean }) {
         `https://www.clarity.ms/tag/${encodeURIComponent(tags.clarity)}`
       );
     }
-    if (tags.plausible) {
-      appendScript("https://plausible.io/js/script.js", {
-        "data-domain": siteConfig.domain,
+    const plausible =
+      typeof tags.plausible === "string"
+        ? { src: undefined, domain: tags.plausible }
+        : tags.plausible;
+    if (plausible) {
+      appendScript(plausible.src || "https://plausible.io/js/script.js", {
+        "data-domain": plausible.domain || siteConfig.domain,
       });
     }
     if (tags.cloudflare) {
