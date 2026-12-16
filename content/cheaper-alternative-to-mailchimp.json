@@ -1,0 +1,106 @@
+{
+  "title": "Cheaper Alternatives to Mailchimp: Real Cost Compared",
+  "description": "Mailchimp bill higher than expected? See the cheapest workable platform at your contact count, with dated vendor prices, overage warnings and migration cost.",
+  "h1": "Cheaper Alternative to Mailchimp: What Actually Costs Less at Your List Size",
+  "heroText": "Mailchimp is not expensive at every list size — it is expensive at some, and the point where another platform undercuts it depends on your contacts and your sends. This page answers the question narrowly: among the platforms this site actually verifies — Mailchimp, Brevo and Klaviyo — which one is cheap enough to do the job at 500, 2,500 and 10,000 contacts, where Mailchimp's billing bites, and what switching really costs after the move. This is not a best-of ranking; it is a cost comparison computed from dated captures of each vendor's own pricing page, and your exact numbers belong in the calculator, not in a table built for the average reader.",
+  "ctas": [
+    {
+      "label": "Price my list against Mailchimp",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Mailchimp only, priced",
+      "href": "/platforms/mailchimp-pricing-calculator/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "cheapest-at-your-size",
+      "title": "The cheapest workable platform at 500, 2,500 and 10,000 contacts",
+      "body": "The comparison covers three platforms — Mailchimp, Brevo and Klaviyo — because those are the ones this site prices from its own dated, verified dataset. Constant Contact is deliberately absent: this site does not quote a vendor until its own pricing page has been captured and dated, and that capture has not happened. Within the three, the winner at each size follows from the billing models themselves: Mailchimp and Klaviyo bill on contact count, Brevo bills on monthly send volume. \"Cheap enough to do the job\" means the plan sends your campaigns without pauses or overages — not merely the lowest sticker.",
+      "items": [
+        {
+          "title": "At 500 contacts",
+          "body": "Any of the three can do the job, and the entry paid tiers sit within a few dollars of each other at this size. Mailchimp's lowest paid tier is usually the cheapest workable option for a small, stable list on a normal sending rhythm; the ranking at this size is decided by features, not by price."
+        },
+        {
+          "title": "At 2,500 contacts",
+          "body": "The contact-billers start stepping up in price while Brevo's send-based plans typically stay flat, so Brevo is usually the cheapest workable option here — unless you send near daily, which is exactly the habit Brevo's billing punishes. The verified dataset and the calculator settle the flip for your send volume."
+        },
+        {
+          "title": "At 10,000 contacts",
+          "body": "Contact-based billing now costs real money per tier, and Brevo's send-based plans usually undercut both Mailchimp and Klaviyo at this count for typical sending. Klaviyo is priced for shops that live on its automation and segmentation; on cost alone at 10,000 contacts it is rarely the answer."
+        }
+      ]
+    },
+    {
+      "id": "why-mailchimp-bills-surprises",
+      "title": "Why Mailchimp bills surprise: you pay for your peak, not your present",
+      "body": "The single most reported Mailchimp surprise on this site's pages is peak-contact billing: your bill is set by the highest contact count the billing period touched, not the count you sit at when the invoice arrives. Import one batch of leads, delete them a week later, and the higher number is still what you pay for that period. This is why a Mailchimp bill can jump after a one-off import even when your list ends the month smaller than it started — and why comparing platforms at today's contact count can understate your Mailchimp cost at the count your list actually touches.",
+      "items": [
+        {
+          "title": "Pausing, not overage billing",
+          "body": "When you pass your plan's limits, Mailchimp does not invoice the excess — it pauses your ability to send until you upgrade, as stated on its own pricing page and documented on this site. The trap is not a fee; it is a campaign that silently stops."
+        },
+        {
+          "title": "Why this matters when comparing",
+          "body": "Peak-contact billing means your Mailchimp cost is a function of your busiest moment, while Brevo bills the sends you actually make. If your list spikes seasonally, the peak-driven Mailchimp tier can be beaten by a platform that never saw the spike — which is the comparison the calculator runs."
+        }
+      ]
+    },
+    {
+      "id": "side-by-side-verified",
+      "title": "Side by side, with the date and the source on every price",
+      "body": "Every figure this comparison uses comes from the site's verified dataset: a dated capture of each vendor's own pricing page, re-verified monthly under the published methodology, with the formula and tier thresholds shown so no number is a black box. The exact per-tier dollars at 500, 2,500 and 10,000 contacts are rendered with their capture dates and vendor links in the full [email marketing cost comparison](/email-marketing-cost-comparison/), and the three captures behind this page are:",
+      "items": [
+        {
+          "title": "Mailchimp",
+          "body": "Contact-tiered plans scaling to a top self-serve tier of $499 per month, captured from [Mailchimp's own pricing page](https://mailchimp.com/pricing/) on 11 December 2026."
+        },
+        {
+          "title": "Brevo",
+          "body": "Plans priced primarily by monthly send volume rather than contact count, captured from [Brevo's own pricing page](https://www.brevo.com/pricing/) on 11 December 2026."
+        },
+        {
+          "title": "Klaviyo",
+          "body": "Contact-tiered plans aimed at shops, with a limited-time $1 first-month promotion that disappears from month two, captured from [Klaviyo's own pricing page](https://www.klaviyo.com/pricing) on 11 December 2026."
+        }
+      ]
+    },
+    {
+      "id": "true-cost-of-switching",
+      "title": "\"Cheaper\" has to mean cheaper after the move",
+      "body": "A sticker-price win is not a switching win. Three costs sit between you and the savings, and the honest comparison counts all of them.",
+      "items": [
+        {
+          "title": "The free tier ends before it helps",
+          "body": "Mailchimp's and Klaviyo's free plans both end at roughly 250 contacts, so if you are comparing at 500, 2,500 or 10,000, the free tier is not part of the answer — the comparison is paid plan against paid plan."
+        },
+        {
+          "title": "Annual billing locks the tier",
+          "body": "Paying a year up front lowers the monthly rate on these platforms, but it locks the tier for the year. An annual commitment on a tier you will outgrow can cost more than twelve monthly payments on the right one, so the discount only pays if the tier is chosen at your renewal-time count."
+        },
+        {
+          "title": "The migration itself",
+          "body": "Moving means exporting your list, rebuilding templates and automations, and re-warming deliverability on the new platform. That effort is hours of your time, not a vendor fee — but a switch that saves a few dollars a month may not clear it. The savings number from the calculator is what you weigh the migration against."
+        }
+      ]
+    },
+    {
+      "id": "compute-your-own-savings",
+      "title": "Plug in your numbers and see the savings computed",
+      "body": "The pattern above tells you where the comparison flips; your own contact count and send volume decide where you sit on it. The site's [free calculator](/) takes both inputs and outputs the monthly and annual cost of Mailchimp, Brevo and Klaviyo at your exact numbers, side by side, with the savings of each alternative over your current Mailchimp plan computed for you — date-stamped figures, warnings where the sticker misleads, and nothing to sign up for. It runs entirely in your browser: free, no sign-in, no paywall. If Mailchimp is the only platform you want priced, peak contact counts included, the dedicated [Mailchimp pricing calculator](/platforms/mailchimp-pricing-calculator/) does that in one screen."
+    }
+  ],
+  "faq": [
+    {
+      "question": "When is switching away from Mailchimp worth it?",
+      "answer": "Three moments justify the move: a recent invoice that surprised you, a list that has grown past a tier break so you are paying a step you did not plan for, and peak-contact billing biting after a one-off import pushed your period's highest count up. In each case, run your renewal-time contact count and send volume through the calculator first — if the computed monthly savings are real and repeated, the migration effort pays for itself."
+    },
+    {
+      "question": "When is it not worth switching?",
+      "answer": "Stay put when you are mid-cycle on an annual commitment, because the tier is locked and leaving forfeits it; when the computed savings are small enough that rebuilding templates and automations costs more than they return; or when your workflows depend on Mailchimp features the alternatives price separately or do not match. The cost facts on this page come from dated vendor captures — they tell you what leaving saves, not whether your setup survives the move."
+    }
+  ]
+}

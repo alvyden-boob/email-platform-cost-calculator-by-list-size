@@ -16,6 +16,7 @@ import UpdatesPage from "./UpdatesPage.tsx";
 import MailchimpPricingCalculatorPage from "./MailchimpPricingCalculatorPage.tsx";
 import EmailCostGuidePage from "./EmailCostGuidePage.tsx";
 import EmailCostComparisonPage from "./EmailCostComparisonPage.tsx";
+import CheaperAlternativePage from "./CheaperAlternativePage.tsx";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -43,5 +44,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/platforms/mailchimp-pricing-calculator/": MailchimpPricingCalculatorPage,
   "/how-much-does-email-marketing-cost/": EmailCostGuidePage,
   "/email-marketing-cost-comparison/": EmailCostComparisonPage,
+  "/cheaper-alternative-to-mailchimp/": CheaperAlternativePage,
 };
 

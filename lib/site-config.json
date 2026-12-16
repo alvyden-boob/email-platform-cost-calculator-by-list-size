@@ -256,6 +256,17 @@
       "navLabel": "Cost comparison",
       "lastModified": "2026-12-11",
       "canonical": "/email-marketing-cost-comparison/"
+    },
+    {
+      "path": "/cheaper-alternative-to-mailchimp/",
+      "contentKey": "cheaper-alternative-to-mailchimp",
+      "role": "compare",
+      "title": "Cheaper Alternatives to Mailchimp: Real Cost Compared",
+      "description": "Mailchimp bill higher than expected? See the cheapest workable platform at your contact count, with dated vendor prices, overage warnings and migration cost.",
+      "index": true,
+      "navLabel": "Mailchimp Alternatives",
+      "lastModified": "2026-12-16",
+      "canonical": "/cheaper-alternative-to-mailchimp/"
     }
   ],
   "nav": [
@@ -278,6 +289,10 @@
     {
       "label": "Cost comparison",
       "href": "/email-marketing-cost-comparison/"
+    },
+    {
+      "label": "Mailchimp Alternatives",
+      "href": "/cheaper-alternative-to-mailchimp/"
     }
   ],
   "navGroups": [],
