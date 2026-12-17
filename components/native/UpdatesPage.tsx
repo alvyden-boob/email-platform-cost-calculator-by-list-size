@@ -47,7 +47,7 @@ type UpdatesSection = {
   id: string;
   title?: string;
   body?: string;
-  items?: { title?: string; body?: string }[];
+  items?: { title?: string; lead?: string; body?: string }[];
   steps?: { title?: string; body?: string }[];
   table?: UpdatesTable;
   image?: { src: string; alt: string; credit: string; sourceUrl: string };
@@ -190,7 +190,9 @@ export default function UpdatesPage() {
                 <ul className="updates-measure updates-levers">
                   {section.items.map((item, index) => (
                     <li key={item.title ?? index}>
-                      <strong>{item.title}.</strong> {renderRich(item.body ?? "")}
+                      <h3>{item.title}</h3>
+                      {item.lead ? <p className="lever-lead">{item.lead}</p> : null}
+                      {item.body ? <p className="muted">{renderRich(item.body)}</p> : null}
                     </li>
                   ))}
                 </ul>
