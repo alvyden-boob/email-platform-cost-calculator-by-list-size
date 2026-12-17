@@ -53,7 +53,7 @@
     {
       "id": "side-by-side-verified",
       "title": "Side by side, with the date and the source on every price",
-      "body": "Every figure this comparison uses comes from the site's verified dataset: a dated capture of each vendor's own pricing page, re-verified monthly under the published methodology, with the formula and tier thresholds shown so no number is a black box. The exact per-tier dollars at 500, 2,500 and 10,000 contacts are rendered with their capture dates and vendor links in the full [email marketing cost comparison](/email-marketing-cost-comparison/), and the three captures behind this page are:",
+      "body": "Every figure this comparison uses comes from the site's verified dataset: a dated capture of each vendor's own pricing page, updated when the site is rebuilt under the published methodology, with the formula and tier thresholds shown so no number is a black box. The exact per-tier dollars at 500, 2,500 and 10,000 contacts are rendered with their capture dates and vendor links in the full [email marketing cost comparison](/email-marketing-cost-comparison/), and the three captures behind this page are:",
       "items": [
         {
           "title": "Mailchimp",
