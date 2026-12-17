@@ -228,7 +228,13 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .field-error { color: var(--bad); font-size: 0.9rem; margin-top: 7px; }
 .paper .field-error { color: #8f3d31; }
 
-.direct-answer-grid { align-items: start; }
+/* The direct answer stacks: the short "Why two read dates" panel leads above
+   the long dated list, so no column sits empty beside a taller one. */
+.direct-answer-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 28px);
+}
 
 /* ---------- panels, cards, notices ---------- */
 .panel { background: var(--surface); border-radius: var(--radius-card); padding: clamp(20px, 3vw, 28px); }
@@ -655,7 +661,7 @@ main h2 { max-width: 66ch; }
 main p { max-width: 700px; }
 /* A list of long points reads as its own points: room between the items
    (reading-rhythm probe). */
-.direct-answer-grid ul.muted { display: grid; gap: 0.55em; margin: 1.2em 0 0; }
+.direct-answer-stack ul.muted { display: grid; gap: 0.55em; margin: 1.2em 0 0; }
 .step-points { margin: 8px 0 0; padding: 0 0 0 18px; color: var(--ink-muted); font-size: 0.97rem; display: grid; gap: 0.55em; }
 .stat-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .stat-list li { display: grid; gap: 2px; }
