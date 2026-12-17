@@ -5,7 +5,15 @@
 // one component, so there is exactly one place the figures come from.
 
 import Link from "next/link";
-import { buildQuotes, CAPTURED_ON_HEAD_LABEL, CAPTURED_ON_LABEL } from "../../lib/rates";
+import {
+  buildQuotes,
+  CAPTURED_AT,
+  CAPTURED_ON_HEAD_LABEL,
+  CAPTURED_ON_LABEL,
+  CAPTURE_TABLE,
+  KLAVIYO,
+  PRICING_URLS,
+} from "../../lib/rates";
 
 const TIER_CONTACTS = [500, 2_500, 10_000];
 const tierColumns = TIER_CONTACTS.map((contacts) => ({
@@ -95,6 +103,45 @@ export function MailchimpTierTable() {
                 <th scope="row">{contacts.toLocaleString("en-US")} contacts</th>
                 <td>{quote?.plan ?? "—"}</td>
                 <td>{quote ? `${fmtMonthly(quote.monthly)}/mo` : "—"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <figcaption className="muted receipt__spread">{confirmNote}</figcaption>
+    </figure>
+  );
+}
+
+/** Klaviyo alone: the captured plan steps, priced as read, linked to the vendor page. */
+export function KlaviyoTierTable() {
+  const klaviyoRows = CAPTURE_TABLE.filter((row) => row.vendor === KLAVIYO);
+  const vendorUrl = PRICING_URLS[KLAVIYO];
+  return (
+    <figure className="figure table-figure">
+      <div className="table-scroll">
+        <table className="data-table">
+          <caption>
+            Klaviyo plan prices by contact-count tier, read from Klaviyo&apos;s own pricing page
+            on <time dateTime={CAPTURED_AT}>{CAPTURED_ON_LABEL}</time>.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Plan — captured step</th>
+              <th scope="col">Monthly</th>
+              <th scope="col">Yearly</th>
+            </tr>
+          </thead>
+          <tbody>
+            {klaviyoRows.map((row) => (
+              <tr key={row.item}>
+                <th scope="row">
+                  <a href={vendorUrl} target="_blank" rel="nofollow sponsored noopener">
+                    {row.item}
+                  </a>
+                </th>
+                <td>{row.monthly}</td>
+                <td>{row.yearly}</td>
               </tr>
             ))}
           </tbody>

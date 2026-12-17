@@ -112,6 +112,11 @@ export default function CheaperAlternativePage() {
                       {secondaryCta.label}
                     </Link>
                   </li>
+                  <li>
+                    <Link className="quiet-link" href="/klaviyo-pricing/">
+                      Klaviyo pricing: what you actually pay, by contact count
+                    </Link>
+                  </li>
                 </ul>
               ) : null}
             </div>

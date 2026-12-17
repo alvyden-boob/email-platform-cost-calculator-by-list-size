@@ -267,6 +267,17 @@
       "navLabel": "Mailchimp Alternatives",
       "lastModified": "2026-12-16",
       "canonical": "/cheaper-alternative-to-mailchimp/"
+    },
+    {
+      "path": "/klaviyo-pricing/",
+      "contentKey": "klaviyo-pricing",
+      "role": "guide",
+      "title": "Klaviyo Pricing 2026: Plans, Costs & Billing Explained",
+      "description": "Klaviyo pricing explained: current plan costs by contact count, how billing works, and what a 12,500-contact list really pays — dated and verified.",
+      "index": true,
+      "navLabel": "Klaviyo pricing",
+      "lastModified": "2026-12-17",
+      "canonical": "/klaviyo-pricing/"
     }
   ],
   "nav": [
@@ -293,6 +304,10 @@
     {
       "label": "Mailchimp Alternatives",
       "href": "/cheaper-alternative-to-mailchimp/"
+    },
+    {
+      "label": "Klaviyo pricing",
+      "href": "/klaviyo-pricing/"
     }
   ],
   "navGroups": [],
@@ -1187,6 +1202,10 @@
         {
           "label": "Mailchimp calculator",
           "href": "/platforms/mailchimp-pricing-calculator/"
+        },
+        {
+          "label": "Klaviyo pricing",
+          "href": "/klaviyo-pricing/"
         },
         {
           "label": "Pricing",

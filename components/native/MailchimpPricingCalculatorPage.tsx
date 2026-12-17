@@ -297,6 +297,11 @@ export default function MailchimpPricingCalculatorPage() {
                     The cheaper alternative to Mailchimp at your list size
                   </Link>
                 </li>
+                <li>
+                  <Link className="quiet-link" href="/klaviyo-pricing/">
+                    Klaviyo pricing: what you actually pay, by contact count
+                  </Link>
+                </li>
               </ul>
             </div>
           </section>
