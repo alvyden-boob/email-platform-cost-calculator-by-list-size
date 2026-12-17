@@ -93,15 +93,18 @@
    "items": [
     {
      "title": "List size",
-     "body": "Most platforms price by contact count, not by account. Mailchimp's 15% offer applies from 10,000 contacts; Klaviyo's email plan starts at 500 active profiles. Growing past a threshold can double a bill overnight."
+     "lead": "Platforms price by contact count — growing past a threshold can double a bill overnight.",
+     "body": "Mailchimp's 15% offer applies from 10,000 contacts; Klaviyo's email plan starts at 500 active profiles."
     },
     {
      "title": "Emails versus contacts",
-     "body": "Brevo prices by monthly email volume (from 5,000 emails/month on Starter), Klaviyo by active profiles with an email allowance. The same audience can price differently on each model."
+     "lead": "Brevo bills monthly email volume; Klaviyo bills active profiles.",
+     "body": "Brevo Starter starts at 5,000 emails/month; Klaviyo's email plan pairs active profiles with an email allowance. The same audience can price differently on each model."
     },
     {
      "title": "Annual discount",
-     "body": "Not every platform publishes a yearly rate: Brevo does — Starter is $97/yr against $108 billed monthly — while Mailchimp bills monthly and offers only a limited-term 15% off the first 12 months, after which the price reverts. Where a standing annual rate exists, it is the cheapest lever most senders never pull."
+     "lead": "Where a standing annual rate exists, it is the cheapest lever most senders never pull.",
+     "body": "Brevo publishes one — Starter is $97/yr against $108 billed monthly. Mailchimp does not: it bills monthly and offers only a limited-term 15% off the first 12 months, after which the price reverts."
     }
    ],
    "image": {

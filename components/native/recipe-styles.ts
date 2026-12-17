@@ -642,7 +642,13 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .updates-measure { max-width: 700px; }
   .prose-measure { max-width: 700px; margin-inline: auto; }
   .lead { text-wrap: balance; }
-  .updates-levers { margin: 14px 0 0; padding-left: 20px; display: grid; gap: 0.5em; }
+  .updates-levers { margin: 14px 0 0; padding-left: 20px; display: grid; gap: 1.1em; }
+  /* Each lever scans in three strokes: its name, its one-line rule, then the
+     dated detail (page-order probe: 41-word bold-opener items read as a wall). */
+  .updates-levers li { display: grid; gap: 3px; }
+  .updates-levers h3 { margin: 0; font-size: 1rem; }
+  .updates-levers .lever-lead { margin: 0; font-weight: 600; }
+  .updates-levers .muted { margin: 0; }
   .section-points { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 0.5em; }
 .updates-measure + .updates-measure { margin-top: 14px; }
 .pricing-hero > p { max-width: 62ch; }
