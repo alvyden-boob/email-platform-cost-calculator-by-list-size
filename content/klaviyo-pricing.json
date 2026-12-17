@@ -96,7 +96,7 @@
     },
     {
       "question": "How current are the prices on this page?",
-      "answer": "The stamp at the top of the page is the date every Klaviyo figure here was captured from Klaviyo's own pricing page, and this site re-verifies vendor prices monthly as part of its regular loop. Prices move, so before you commit budget, treat the calculator's dated output — not your memory of this page — as the figure to plan from."
+      "answer": "The stamp at the top of the page is the date every Klaviyo figure here was captured from Klaviyo's own pricing page, and the page's data is updated when the site is rebuilt — the stamp is the last-checked date to trust. Prices move, so before you commit budget, treat the calculator's dated output — not your memory of this page — as the figure to plan from."
     }
   ]
 }
