@@ -505,6 +505,8 @@
     {
       "id": "platform-pages",
       "title": "Where to go next: the platform pages",
+      "itemsTable": true,
+      "tableHeaders": ["Page", "What it gives you"],
       "body": "The receipt above is the whole answer for most lists, but the estimate is also a doorway — each page below takes one thread further.",
       "items": [
         {

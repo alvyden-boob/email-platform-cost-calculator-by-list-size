@@ -88,7 +88,7 @@ a:hover { color: #a5ded2; }
    and background work. */
 .section--flush-top { padding-top: var(--space-section); }
 .section--tight { padding-block: var(--space-section); }
-.pricing-hero { padding-bottom: 0; }
+.pricing-hero { padding-bottom: var(--space-section); }
 /* The free-vs-paid band paints edge to edge of the screen; its own padding
    puts the text back on the container's content edge, so the painted box is
    padded and the text still shares the page's one content edge. */
@@ -634,7 +634,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 /* ---------- repair (round 2): one reading measure, scanned lists ---------- */
 /* Stacked prose shares one right edge on every page (page-order probe). */
 .updates-measure { max-width: 700px; }
-  .prose-measure { max-width: 700px; }
+  .prose-measure { max-width: 700px; margin-inline: auto; }
   .lead { text-wrap: balance; }
   .updates-levers { margin: 14px 0 0; padding-left: 20px; display: grid; gap: 0.5em; }
   .section-points { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 0.5em; }

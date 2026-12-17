@@ -181,7 +181,7 @@ export default function EmailCostGuidePage() {
                 </div>
               ) : null}
               {section.items?.length ? (
-                <div className="grid grid--3">
+                <div className="grid grid--2">
                   {section.items.map((item) => (
                     <div className="card" key={item.title}>
                       <h3>{item.title}</h3>
