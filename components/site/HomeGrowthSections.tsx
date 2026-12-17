@@ -72,15 +72,7 @@ function datedClause(capture: (typeof rateCaptures)[number]): string {
 export function DirectAnswer() {
   return (
     <div>
-      <div className="grid grid--2 direct-answer-grid">
-        <div>
-          <p className="muted">The short answer, checked this month:</p>
-          <ul className="muted">
-            {rateCaptures.map((capture) => (
-              <li key={capture.vendor}>{datedClause(capture)}.</li>
-            ))}
-          </ul>
-        </div>
+      <div className="direct-answer-grid">
         <aside className="panel">
           <h3>Why two read dates</h3>
           <p className="muted">
@@ -89,6 +81,14 @@ export function DirectAnswer() {
             is easy to spot before you quote it in a budget.
           </p>
         </aside>
+        <div className="prose">
+          <p className="muted">The short answer, checked this month:</p>
+          <ul className="muted">
+            {rateCaptures.map((capture) => (
+              <li key={capture.vendor}>{datedClause(capture)}.</li>
+            ))}
+          </ul>
+        </div>
       </div>
       <figure className="figure table-figure">
       <div className="ss-scroll">

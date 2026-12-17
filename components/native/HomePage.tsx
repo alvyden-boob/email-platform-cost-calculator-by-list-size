@@ -46,6 +46,8 @@ type HomeSection = {
   points?: string[];
   steps?: HomeStep[];
   items?: HomeItem[];
+  itemsTable?: boolean;
+  tableHeaders?: string[];
   table?: HomeTable;
   aside?: HomeAside;
 };
@@ -207,6 +209,36 @@ function PlainTable({ table }: { table: HomeTable }) {
 
 // The key-numbers panel that sits beside a long prose or steps column, so the
 // section never leaves an empty half on desktop.
+function ItemsTable({ tableHeaders, items }: { tableHeaders?: string[]; items: HomeItem[] }) {
+  return (
+    <figure className="figure table-figure">
+      <div className="ss-scroll">
+        <table className="data-table">
+          {tableHeaders && tableHeaders.length > 0 ? (
+            <thead>
+              <tr>
+                {tableHeaders.map((header) => (
+                  <th scope="col" key={header}>
+                    {header}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+          ) : null}
+          <tbody>
+            {items.map((item) => (
+              <tr key={item.title}>
+                <th scope="row">{item.title}</th>
+                <td>{renderRich(item.body ?? "")}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </figure>
+  );
+}
+
 function SidePanel({ aside }: { aside: HomeAside }) {
   return (
     <aside className="panel">
@@ -249,26 +281,49 @@ function GenericSection({
   return (
     <section className="section" id={section.id}>
       <h2 className="panel-title" id={anchorId}>{section.title}</h2>
-      {section.body ? <p className="muted prose-measure">{renderRich(section.body)}</p> : null}
-      {section.points && section.points.length > 0 ? (
-        <ul className="section-points muted">
-          {section.points.map((point) => (
-            <li key={point}>{renderRich(point)}</li>
-          ))}
-        </ul>
-      ) : null}
+      {section.body && section.points && section.points.length > 0 ? (
+        <div className="grid grid--2">
+          <p className="muted prose-measure">{renderRich(section.body)}</p>
+          <aside className="panel">
+            <ul className="section-points muted">
+              {section.points.map((point) => (
+                <li key={point}>{renderRich(point)}</li>
+              ))}
+            </ul>
+          </aside>
+        </div>
+      ) : (
+        <>
+          {section.body ? <p className="muted prose-measure">{renderRich(section.body)}</p> : null}
+          {section.points && section.points.length > 0 ? (
+            <ul className="section-points muted">
+              {section.points.map((point) => (
+                <li key={point}>{renderRich(point)}</li>
+              ))}
+            </ul>
+          ) : null}
+        </>
+      )}
       {section.aside ? (
         <div className="grid grid--2">
           <div>
             {section.steps && section.steps.length > 0 ? <Steps items={section.steps} /> : null}
-            {section.items && section.items.length > 0 ? <Cards items={section.items} /> : null}
+            {section.items && section.items.length > 0 ? (
+              section.itemsTable
+                ? <ItemsTable tableHeaders={section.tableHeaders} items={section.items} />
+                : <Cards items={section.items} />
+            ) : null}
           </div>
           <SidePanel aside={section.aside} />
         </div>
       ) : (
         <>
           {section.steps && section.steps.length > 0 ? <Steps items={section.steps} /> : null}
-          {section.items && section.items.length > 0 ? <Cards items={section.items} /> : null}
+          {section.items && section.items.length > 0 ? (
+            section.itemsTable
+              ? <ItemsTable tableHeaders={section.tableHeaders} items={section.items} />
+              : <Cards items={section.items} />
+          ) : null}
         </>
       )}
       {section.table ? (

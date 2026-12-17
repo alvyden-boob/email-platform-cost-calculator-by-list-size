@@ -203,14 +203,23 @@ function ReadingSection({ section }: { section: PageSection }) {
   return (
     <section className="section" id={section.id}>
       <h2 className="panel-title" id={ANCHOR_ALIASES[section.id]}>{section.title}</h2>
-      {section.body ? <p className="muted prose-measure">{renderRich(section.body)}</p> : null}
+      {section.body && section.steps?.length ? (
+        <div className="grid grid--2">
+          <p className="muted prose-measure">{renderRich(section.body)}</p>
+          <div>
+            <SectionSteps steps={section.steps} />
+          </div>
+        </div>
+      ) : section.body ? (
+        <p className="muted prose-measure">{renderRich(section.body)}</p>
+      ) : null}
       {section.mailchimpTable ? (
         <MailchimpTierTable />
       ) : section.table ? (
         <CaptureTable table={section.table} />
       ) : null}
       {section.items?.length ? <SectionCards items={section.items} /> : null}
-      {section.steps?.length ? <SectionSteps steps={section.steps} /> : null}
+      {!section.body && section.steps?.length ? <SectionSteps steps={section.steps} /> : null}
       {section.image ? (
         <figure className="figure media-figure">
           <img src={section.image.src} alt={section.image.alt} loading="lazy" />
