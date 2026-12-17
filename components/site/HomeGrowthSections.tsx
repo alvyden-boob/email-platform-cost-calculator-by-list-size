@@ -72,7 +72,7 @@ function datedClause(capture: (typeof rateCaptures)[number]): string {
 export function DirectAnswer() {
   return (
     <div>
-      <div className="direct-answer-grid">
+      <div className="direct-answer-stack">
         <aside className="panel">
           <h3>Why two read dates</h3>
           <p className="muted">
