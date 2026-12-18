@@ -4,8 +4,9 @@
 // the paths and pages the copy itself names are turned into the links they
 // point at — the words are untouched. Same chrome, type, palette and section
 // components as /pricing/ and the platform pages — no new look, no new
-// dependency, no tool of its own: it channels readers into the free
-// calculator.
+// dependency. The calculator sits under the H1 with one short hint; the
+// sections' answers and tables follow below it, every price computed from
+// the same captured rate dataset the calculator uses (lib/rates.ts).
 
 import pageContent from "../../content/how-much-does-email-marketing-cost.json";
 import Link from "next/link";
@@ -15,6 +16,7 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { renderRich } from "../site/richText";
 import { buildQuotes, CAPTURED_ON_HEAD_LABEL } from "../../lib/rates";
+import { CostCalculator } from "../site/CostCalculator";
 
 const t = uiStringsFor(config.language);
 
@@ -25,12 +27,14 @@ type PageSection = {
   body?: string;
   items?: SectionItem[];
   table?: { rates?: boolean };
+  workedExample?: boolean;
+  faqList?: boolean;
 };
 type FaqItem = { question: string; answer: string };
 type PageCta = { label: string; href: string };
 type GuideContent = {
   h1: string;
-  heroText?: string;
+  heroHint?: string;
   ctas?: PageCta[];
   sections?: PageSection[];
   faq?: FaqItem[];
@@ -60,6 +64,13 @@ const tierRows = Array.from(new Set(tierColumns[0].quotes.map((q) => q.vendor)))
 const fmtMonthly = (value: number) =>
   `$${value.toLocaleString("en-US", { maximumFractionDigits: value % 1 ? 2 : 0 })}`;
 
+/* Worked example: the 2,500-contact shop's exact computation, cheapest first.
+   Same captured dataset, same formula path as the calculator's receipt — the
+   copy invites the reader to run both and check one against the other. */
+const workedExample = [
+  ...buildQuotes(2_500, 10_000, { sms: false }).lines,
+].sort((a, b) => a.monthly - b.monthly);
+
 // Phrases the copy itself names, mapped to the pages they point at. Exact,
 // case-sensitive, longest first, so no word of the approved copy changes.
 const LINK_PHRASES: { phrase: string; href: string }[] = [
@@ -74,6 +85,7 @@ const LINK_PHRASES: { phrase: string; href: string }[] = [
   { phrase: "see full pricing", href: "/pricing/" },
   { phrase: "methodology page", href: "/updates/" },
   { phrase: "/updates/", href: "/updates/" },
+  { phrase: "the calculator at the top of this page", href: "#calculator" },
   { phrase: "the calculator", href: "/" },
 ];
 
@@ -111,6 +123,9 @@ function linkify(text: string): ReactNode[] {
   return nodes;
 }
 
+const paragraphs = (body?: string) =>
+  (body ?? "").split(/\n\n+/).filter(Boolean);
+
 export default function EmailCostGuidePage() {
   return (
     <>
@@ -119,15 +134,23 @@ export default function EmailCostGuidePage() {
         <div className="container">
           <header className="pricing-hero">
             <h1>{content.h1}</h1>
-            {content.heroText ? (
-              <p className="lead">{renderRich(content.heroText)}</p>
+            {content.heroHint ? (
+              <p className="muted">{renderRich(content.heroHint)}</p>
             ) : null}
           </header>
+
+          <section className="section section--flush-top" id="calculator">
+            <CostCalculator strings={t} language={config.language} />
+          </section>
 
           {sections.map((section) => (
             <section className="section" id={section.id} key={section.id}>
               <h2 className="panel-title">{section.title}</h2>
-              {section.body ? <p className="muted">{linkify(section.body)}</p> : null}
+              {paragraphs(section.body).map((text, index) => (
+                <p className="muted" key={index}>
+                  {linkify(text)}
+                </p>
+              ))}
               {section.table?.rates ? (
                 <div className="grid grid--2">
                   <div>
@@ -170,14 +193,53 @@ export default function EmailCostGuidePage() {
                   <div className="card">
                     <h3>Price your own list — free</h3>
                     <p className="muted">
-                      Type your contact count into the free email marketing cost calculator
-                      on the homepage for a ranked, dated monthly estimate at your exact
+                      Type your contact count and send volume into the calculator at the
+                      top of this page for a ranked, dated monthly estimate at your exact
                       size — no account, nothing leaves your browser.
                     </p>
-                    <Link className="btn btn--primary" href="/">
+                    <Link className="btn btn--primary" href="#calculator">
                       Price my list now
                     </Link>
                   </div>
+                </div>
+              ) : null}
+              {section.workedExample ? (
+                <div className="table-scroll">
+                  <table className="data-table">
+                    <caption>
+                      2,500 contacts sending 10,000 emails a month — the calculator&apos;s
+                      exact computation, cheapest first, every figure dated to the vendor
+                      page it was read from.
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Platform</th>
+                        <th scope="col">Plan</th>
+                        <th scope="col">Monthly</th>
+                        <th scope="col">Captured</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {workedExample.map((line) => (
+                        <tr key={line.vendor}>
+                          <th scope="row">{line.vendor}</th>
+                          <td>{line.plan}</td>
+                          <td>{`${fmtMonthly(line.monthly)}/mo`}</td>
+                          <td>{line.capturedOn}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : null}
+              {section.faqList && content.faq?.length ? (
+                <div className="faq">
+                  {content.faq.map((item) => (
+                    <details key={item.question}>
+                      <summary>{item.question}</summary>
+                      <p>{linkify(item.answer)}</p>
+                    </details>
+                  ))}
                 </div>
               ) : null}
               {section.items?.length ? (
@@ -192,20 +254,6 @@ export default function EmailCostGuidePage() {
               ) : null}
             </section>
           ))}
-
-          {content.faq?.length ? (
-            <section className="section">
-              <h2>{t.faqTitle}</h2>
-              <div className="faq">
-                {content.faq.map((item) => (
-                  <details key={item.question}>
-                    <summary>{item.question}</summary>
-                    <p>{linkify(item.answer)}</p>
-                  </details>
-                ))}
-              </div>
-            </section>
-          ) : null}
 
           <section className="section section--tight">
             <div className="closing">
