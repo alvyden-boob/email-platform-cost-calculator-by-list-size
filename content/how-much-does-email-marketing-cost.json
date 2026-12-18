@@ -2,11 +2,11 @@
   "title": "How Much Does Email Marketing Cost? A Plain Guide",
   "description": "Typical monthly email marketing costs by list size, what drives the price — contacts, sends, features — and how to estimate your bill before you pick a platform.",
   "h1": "How Much Does Email Marketing Cost?",
-  "heroText": "Short answer: a small list can ride a free tier, a starter list pays an entry plan in the $9–$25/month band, and the biggest self-serve plans top out at $499/month — with contact count doing most of the pushing. This page shows where the money goes, where sticker prices mislead, and how to estimate your own bill before you pick a platform.",
+  "heroHint": "The cost calculator is right below: enter your list size and monthly send volume for a monthly estimate, then check it against the real prices on this page.",
   "ctas": [
     {
       "label": "Price my list now",
-      "href": "/",
+      "href": "#calculator",
       "primary": true
     },
     {
@@ -17,23 +17,21 @@
   "sections": [
     {
       "id": "short-answer",
-      "title": "What it costs per month: the short answer",
-      "body": "Email marketing costs per month sit on a short ladder: free under every platform's cutoff, an entry paid plan once the list outgrows it, then contact-tier steps from there toward the top of the published range. The exact dollars move whenever a vendor reprices, so this page states each figure once — in the dated, computed table below — and links out from there instead of repeating it. What does not change is the shape: contact count does most of the pushing, sends and add-ons do the rest."
+      "title": "The monthly cost at your list size — the short answer",
+      "body": "Short answer: a small list can ride a free tier, a starter list pays an entry plan in the $9–$25/month band, and the biggest self-serve plans top out at $499/month — with contact count doing most of the pushing. This page shows where the money goes, where sticker prices mislead, and how to estimate your own bill before you pick a platform.\n\nEmail marketing costs per month sit on a short ladder: free under every platform's cutoff, an entry paid plan once the list outgrows it, then contact-tier steps from there toward the top of the published range. The exact dollars move whenever a vendor reprices, so this page states each figure once — in the dated, computed table below — and links out from there instead of repeating it. What does not change is the shape: contact count does most of the pushing, sends and add-ons do the rest."
     },
     {
       "id": "prices-by-list-size",
-      "title": "Real prices by list size: 500, 2,500 and 10,000 contacts",
-      "body": "Email marketing pricing by list size, computed by this site's calculator from its captured dataset — every figure dated to the vendor page it was read from (3 December 2026 for Mailchimp, Brevo and Klaviyo; 9 December 2026 for MailerLite and Kit). Beside the table sits the site's free calculator: enter your own contact count for a monthly estimate at your exact size.",
+      "title": "Real prices at 500, 2,500 and 10,000 contacts",
+      "body": "Email marketing pricing by list size, computed by this site's calculator from its captured dataset — every figure dated to the vendor page it was read from (3 December 2026 for Mailchimp, Brevo and Klaviyo; 9 December 2026 for MailerLite and Kit). Beside the table sits the calculator at the top of this page: enter your own contact count for a monthly estimate at your exact size.",
       "table": {
         "rates": true
       }
     },
     {
-      "id": "free-allowance",
-      "title": "Where the free allowance stops",
-      "body": "Every major platform keeps a free plan, and every one of them is built for a very small list. Where the line sits, and what crossing it feels like, decides whether 'free' is a plan or a trial.",
-      "itemsTable": true,
-      "tableHeaders": ["The rule", "What it means for you"],
+      "id": "plan-includes",
+      "title": "What each pricing plan actually includes",
+      "body": "Email marketing pricing plans differ less in headline price than in what each tier actually meters. The entry paid plans on all five platforms include the email sending basics — campaigns, signup forms and core automations — and the free plans are built for very small lists: a hard cap of roughly 250 stored contacts on Mailchimp, Klaviyo and MailerLite, 10,000 subscribers on Kit's free plan, and a daily send limit on Brevo's. Three rules decide what \"free\" and \"cheap\" really include:",
       "items": [
         {
           "title": "The cutoff is a count, not a trial period",
@@ -51,10 +49,8 @@
     },
     {
       "id": "four-drivers",
-      "title": "The four things that move your monthly bill (peak contacts, overages, add-ons, annual billing)",
-      "body": "Cost breakdowns usually list six factors; four of them do almost all of the work, and none of them appears in a headline price.",
-      "itemsTable": true,
-      "tableHeaders": ["Driver", "How it moves the bill"],
+      "title": "Costs per month: tool, extras and hidden fees",
+      "body": "Cost breakdowns usually list six factors; four of them do almost all of the work, and none of them appears in a headline price. The tool's own monthly rate is only the start — extras and hidden fees move the rest.",
       "items": [
         {
           "title": "1. Peak contacts",
@@ -75,11 +71,39 @@
       ]
     },
     {
+      "id": "worked-example",
+      "title": "Worked example: a 2,500-contact shop, checked in the calculator",
+      "body": "Take a shop with 2,500 contacts that sends about 10,000 emails a month. Put those two numbers into the calculator at the top of this page and it returns a ranked, dated receipt; the table below is the same computation from the same captured dataset, so the two can be checked against each other line by line.",
+      "workedExample": true
+    },
+    {
+      "id": "platform-prices",
+      "title": "Email marketing pricing plans compared",
+      "body": "Email marketing pricing plans compared side by side, the shape is simple: Mailchimp, Klaviyo, MailerLite and Kit price by stored contacts, while Brevo prices by monthly send volume — which is why the ranking in the calculator can flip as a list grows. Each platform's figures are stated once — in the tables above and in the calculator's receipt — and linked from here instead of repeating. One scope note that applies to every figure on this page: these estimates cover platform fees only — obligations such as CAN-SPAM compliance sit outside them.",
+      "items": [
+        {
+          "title": "All five, side by side",
+          "body": "The [email marketing cost comparison](/email-marketing-cost-comparison/) puts the five dated bills side by side at any list size."
+        },
+        {
+          "title": "Mailchimp, band by band",
+          "body": "The [mailchimp pricing calculator](/platforms/mailchimp-pricing-calculator/) prices that platform alone down to its exact contact bands."
+        },
+        {
+          "title": "Every captured change",
+          "body": "The [updates log](/updates/) records every captured change with its date."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "FAQ",
+      "faqList": true
+    },
+    {
       "id": "use-calculator",
-      "title": "Use the calculator for your own list",
-      "body": "Bands are for choosing a direction; your bill is set by your exact contact count and send volume. Set your email marketing budget from real numbers instead: enter both into the calculator and it ranks Mailchimp, Brevo, Klaviyo, MailerLite and Kit by real cost, each figure dated and linked to the vendor's own page. If the number comes out higher than you planned, [the cheaper alternative to Mailchimp](/cheaper-alternative-to-mailchimp/) shows what actually costs less at your list size.",
-      "itemsTable": true,
-      "tableHeaders": ["Step", "What you do"],
+      "title": "Estimate your own list in the calculator",
+      "body": "Bands are for choosing a direction; your bill is set by your exact contact count and send volume. Set your email marketing budget from real numbers instead: enter both into the calculator at the top of this page and it ranks Mailchimp, Brevo, Klaviyo, MailerLite and Kit by real cost, each figure dated and linked to the vendor's own page. If the number comes out higher than you planned, [the cheaper alternative to Mailchimp](/cheaper-alternative-to-mailchimp/) shows what actually costs less at your list size.",
       "items": [
         {
           "title": "1. List your contacts and sends",
@@ -96,25 +120,6 @@
         {
           "title": "4. Compare monthly against annual",
           "body": "Take the tier's monthly rate and its discounted annual rate, and check the annual figure against the tier you expect to be in at the end of the year. The calculator's 12-month projection lays a tier change out month by month."
-        }
-      ]
-    },
-    {
-      "id": "platform-prices",
-      "title": "Platform-by-platform real prices",
-      "body": "Each platform's figures are stated once — in the table above and in the calculator's receipt — and linked from here instead of repeating. One scope note that applies to every figure on this page: these estimates cover platform fees only — obligations such as CAN-SPAM compliance sit outside them.",
-      "items": [
-        {
-          "title": "All five, side by side",
-          "body": "The [email marketing cost comparison](/email-marketing-cost-comparison/) puts the five dated bills side by side at any list size."
-        },
-        {
-          "title": "Mailchimp, band by band",
-          "body": "The [mailchimp pricing calculator](/platforms/mailchimp-pricing-calculator/) prices that platform alone down to its exact contact bands."
-        },
-        {
-          "title": "Every captured change",
-          "body": "The [updates log](/updates/) records every captured change with its date."
         }
       ]
     }
