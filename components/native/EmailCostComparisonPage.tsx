@@ -118,7 +118,7 @@ export default function EmailCostComparisonPage() {
               <h2 className="panel-title">{section.title}</h2>
               {section.body ? <p className="muted">{linkify(section.body)}</p> : null}
               {section.items?.length ? (
-                <div className="grid grid--3">
+                <div className="grid grid--2">
                   {section.items.map((item) => (
                     <div className="card" key={item.title}>
                       <h3>{item.title}</h3>
