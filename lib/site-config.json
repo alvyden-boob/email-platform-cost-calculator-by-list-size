@@ -306,10 +306,14 @@
       "href": "/cheaper-alternative-to-mailchimp/"
     },
     {
-      "label": "Klaviyo pricing",
-      "href": "/klaviyo-pricing/"
-    }
-  ],
+  "label": "Klaviyo pricing",
+  "href": "/klaviyo-pricing/"
+ },
+ {
+  "label": "Contact",
+  "href": "/contact/"
+ }
+],
   "navGroups": [],
   "navMore": [],
   "design": {

@@ -48,6 +48,25 @@
       ]
     },
     {
+      "id": "pricing-plan-tiers",
+      "title": "What you get on each pricing plan tier",
+      "body": "Every platform on this page sells the same ladder: a free tier, an entry paid plan, then growth tiers above it. The step between each rung is never the price alone — four things move together with it, and knowing which one is about to bite you is what the plans are really for.",
+      "items": [
+        {
+          "title": "Free tier — small lists, basic sending",
+          "body": "Covers you while your list sits under the free cutoffs listed above, with the platform's basic campaigns, forms and one-step automations. What ends it is a cap, not a date: the stored-contact limit and, on platforms that meter sends instead of contacts, a monthly send allowance."
+        },
+        {
+          "title": "Entry paid plan — the first real bill",
+          "body": "Lifts the free caps for the smallest paid contact band and removes the free tier's send limits. Features that usually wait for a higher rung are already held back here: advanced automations, extra seats, integrations and remove-branding rights."
+        },
+        {
+          "title": "Growth tiers — features and seats unlock",
+          "body": "Each step buys a larger contact band, and between steps the vendors meter peak contacts and bill or pause overages as described above. Higher tiers also release what the entry plan holds back, so two lists of the same size can end up on different bills if only one needs the advanced features or a second seat."
+        }
+      ]
+    },
+    {
       "id": "four-drivers",
       "title": "Costs per month: tool, extras and hidden fees",
       "body": "Cost breakdowns usually list six factors; four of them do almost all of the work, and none of them appears in a headline price. The tool's own monthly rate is only the start — extras and hidden fees move the rest.",
@@ -88,6 +107,10 @@
         {
           "title": "Mailchimp, band by band",
           "body": "The [mailchimp pricing calculator](/platforms/mailchimp-pricing-calculator/) prices that platform alone down to its exact contact bands."
+        },
+        {
+          "title": "Klaviyo, tier by tier",
+          "body": "The [Klaviyo pricing guide](/klaviyo-pricing/) walks that platform's own plans and contact bands with the same dated detail."
         },
         {
           "title": "Every captured change",
@@ -138,8 +161,16 @@
       "answer": "Whatever the vendor's pricing page says per unit past your tier — and not all vendors charge them the same way. One of the five platforms here does not bill overages at all and pauses sending instead, which the results flag alongside every quote."
     },
     {
-      "question": "Does paying annually really save money?",
-      "answer": "Usually, but only if you stay in the same contact tier for the year. The calculator's 12-month projection lays a tier change out month by month, so you can see whether the annual discount survives your list growth before you commit."
-    }
+          "question": "Do pricing plans differ by contact count?",
+          "answer": "Yes — on four of the five platforms the plan you buy is chosen by your stored contact count, so the same plan name covers several price bands. Only Brevo prices primarily by monthly send volume. That is why two businesses on the same plan name can pay different amounts, and why the calculator asks for your contact count first."
+        },
+        {
+          "question": "Are yearly plans cheaper?",
+          "answer": "Usually, but only if you stay in the same contact tier for the year. The calculator's 12-month projection lays a tier change out month by month, so you can see whether the annual discount survives your list growth before you commit."
+        },
+        {
+          "question": "What's the cheapest way to start?",
+          "answer": "Ride the free tier for as long as your list fits under its cap, then step onto the smallest paid plan that covers the list size you are growing into, not the one you have today. Budget from the plan's regular rate rather than a first-month promotional price, and run your exact numbers through the calculator above before you commit."
+        }
   ]
 }
