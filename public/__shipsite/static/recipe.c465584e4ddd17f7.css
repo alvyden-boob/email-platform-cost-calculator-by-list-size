@@ -639,7 +639,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
   .updates-levers { margin: 14px 0 0; padding-left: 20px; display: grid; gap: 1.1em; }
   /* Each lever scans in three strokes: its name, its one-line rule, then the
      dated detail (page-order probe: 41-word bold-opener items read as a wall). */
-  .updates-levers li { display: grid; gap: 3px; }
+  .updates-levers li { display: grid; gap: 10px; }
   .updates-levers h3 { margin: 0; font-size: 1rem; }
   .updates-levers .lever-lead { margin: 0; font-weight: 600; }
   .updates-levers .muted { margin: 0; }
