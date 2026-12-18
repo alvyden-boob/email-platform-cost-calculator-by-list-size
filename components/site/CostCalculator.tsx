@@ -550,6 +550,8 @@ export function CostCalculator({
                         href={PRICING_URLS[line.vendor] ?? "#"}
                         rel="nofollow sponsored noopener"
                         target="_blank"
+                        data-shipsite-cta="affiliate_vendor_link"
+                        data-moment="result"
                       >
                         {formatMessage(t.vendorPricingCta, { vendor: line.vendor })}
                       </a>
