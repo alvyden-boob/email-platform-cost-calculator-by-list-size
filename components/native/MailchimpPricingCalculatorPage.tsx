@@ -35,6 +35,7 @@ type PageSection = {
   steps?: SectionStep[];
   table?: CaptureTableData;
   mailchimpTable?: boolean;
+  tool?: boolean;
   image?: SectionImage;
 };
 type FaqItem = { question: string; answer: string };
@@ -218,6 +219,7 @@ function ReadingSection({ section }: { section: PageSection }) {
       ) : section.table ? (
         <CaptureTable table={section.table} />
       ) : null}
+      {section.tool ? <MailchimpQuote /> : null}
       {section.items?.length ? <SectionCards items={section.items} /> : null}
       {!section.body && section.steps?.length ? <SectionSteps steps={section.steps} /> : null}
       {section.image ? (
@@ -240,11 +242,6 @@ export default function MailchimpPricingCalculatorPage() {
             <h1>{content.h1}</h1>
             {content.heroText ? <p className="lead">{linkify(content.heroText)}</p> : null}
           </header>
-
-          <section className="section" id="calculator">
-            <h2 className="panel-title" id="worked-example">{toolTitle}</h2>
-            <MailchimpQuote />
-          </section>
 
           {sections.map((section) => (
             <Fragment key={section.id}>

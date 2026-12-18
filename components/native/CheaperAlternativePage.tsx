@@ -13,6 +13,7 @@ import { siteConfig as config } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { renderRich } from "../site/richText";
+import { TierRatesTable } from "../site/TierRatesTable";
 
 const t = uiStringsFor(config.language);
 
@@ -22,6 +23,7 @@ type PageSection = {
   title?: string;
   body?: string;
   items?: SectionItem[];
+  ratesTable?: boolean;
 };
 type FaqItem = { question: string; answer: string };
 type PageCta = { label: string; href: string };
@@ -71,6 +73,7 @@ export default function CheaperAlternativePage() {
               {section.body ? (
                 <p className="muted">{renderRich(section.body)}</p>
               ) : null}
+              {section.ratesTable ? <TierRatesTable /> : null}
               {section.items?.length ? (
                 <div className="grid grid--3">
                   {section.items.map((item) => (
