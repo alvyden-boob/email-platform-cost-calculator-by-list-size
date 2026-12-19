@@ -2,7 +2,7 @@
   "title": "Mailchimp Pricing Calculator – Cost by Contact Count",
   "description": "Estimate your Mailchimp bill by contact count and monthly email volume, then compare the result with Brevo and Klaviyo at the same list size.",
   "h1": "Mailchimp pricing calculator",
-  "heroText": "Enter your contact count and monthly email volume below: the embedded Mailchimp pricing calculator prices each tier instantly from the 3 December 2026 capture — your monthly bill and a 12-month view.",
+  "heroText": "Enter your contact count and monthly email volume below: the embedded Mailchimp pricing calculator prices each tier instantly from the 3 December 2026 capture.",
   "closingTitle": "Put your contact count in the calculator",
   "ctas": [
     {
@@ -79,11 +79,11 @@
     {
       "id": "monthly-vs-annual",
       "title": "Monthly vs annual billing: the difference in what you pay",
-      "body": "Every Mailchimp tier carries two figures: the monthly price and the yearly one, and the year is only cheaper if the tier still fits when it ends. The calculator above computes both — the monthly bill and the 12-month view — from the captured ladder, so the difference is a number you see before you commit rather than a fee you discover at renewal.",
+      "body": "Every Mailchimp tier carries two figures: the monthly price and the yearly one, and the year is only cheaper if the tier still fits when it ends. The calculator above prices both figures from the captured ladder, so the difference is a number you see before you commit rather than a fee you discover at renewal.",
       "items": [
         {
           "title": "Annual prepay, where offered",
-          "body": "Annual prepay lowers the effective monthly rate on the tiers where Mailchimp offers it — but it locks the tier for a year. A list that outgrows the tier mid-year pays peak-contact prices on top of the commitment, so run the 12-month view before committing either way."
+          "body": "Annual prepay lowers the effective monthly rate on the tiers where Mailchimp offers it — but it locks the tier for a year. A list that outgrows the tier mid-year pays peak-contact prices on top of the commitment, so price the full first year before committing either way."
         },
         {
           "title": "The 15% first-12-months promo",
@@ -110,7 +110,7 @@
         },
         {
           "title": "The tier that stopped fitting",
-          "body": "Paying annually locks a tier in for a year; a list that outgrows it mid-year pays peak-contact prices on top of the commitment. Run the 12-month view in the calculator before committing either way."
+          "body": "Paying annually locks a tier in for a year; a list that outgrows it mid-year pays peak-contact prices on top of the commitment. Price your own count in the calculator before committing either way."
         },
         {
           "title": "Free plan: sending pauses",
@@ -234,7 +234,7 @@
     {
       "id": "check-your-bill",
       "title": "Put your list size in the calculator and check your own bill",
-      "body": "Mailchimp pricing is per band, so your own number beats any table: enter your stored contact count and monthly email volume into the calculator above and it returns your monthly bill and the 12-month view, computed from the captured ladder — free, in your browser, nothing saved or sent. Then hold that mailchimp cost against the other four platforms with the comparison link in the closing section below.",
+      "body": "Mailchimp pricing is per band, so your own number beats any table: enter your stored contact count and monthly email volume into the calculator above and it returns the dated figures computed from the captured ladder — free, in your browser, nothing saved or sent. Then hold that mailchimp cost against the other four platforms with the comparison link in the closing section below.",
       "steps": [
         {
           "title": "Enter your two numbers",
