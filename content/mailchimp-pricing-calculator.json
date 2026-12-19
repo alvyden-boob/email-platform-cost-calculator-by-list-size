@@ -144,6 +144,111 @@
           "body": "A 10,000-contact list riding Mailchimp's first-year 15% discount should be budgeted at the standard rate — and that figure held against Klaviyo's and MailerLite's at the same size before the promo expires."
         }
       ]
+    },
+    {
+      "id": "pricing-plans-tier-by-tier",
+      "title": "Mailchimp pricing plans: Essentials, Standard and Premium, tier by tier",
+      "body": "Mailchimp pricing plans run three paid tiers above the free plan, and the mailchimp cost of each tier is the price of the contact band your list lands in. The three cards below unpack each tier from the same 3 December 2026 capture the tier table above uses: what it is priced at, how the bill moves as the list grows, and the kind of list each tier fits.",
+      "items": [
+        {
+          "title": "Essentials — the first step off the free plan",
+          "body": "Essentials is the entry tier: $13 a month for the first 12 months at the 500-contact step, with up to 6,000 emails a month. It suits the smallest paid lists — a list that has just crossed the free plan's 250-contact ceiling and sends a modest monthly volume."
+        },
+        {
+          "title": "Standard — the tier most growing lists land on",
+          "body": "Standard starts at $20 a month for the first 12 months at its entry contact band (up to 1,500 contacts), with 6,000 emails a month, and rises in contact steps as the list grows: at the 10,000-contact step the capture shows $200 a month for 12 months, with the 15% first-12-months discount applying on Standard from 10,000 contacts. It suits lists that are still growing — the tier the calculator above prices most often."
+        },
+        {
+          "title": "Premium — the top tier",
+          "body": "Premium is priced at $350 a month for 12 months in the capture. It suits large lists that have outgrown Standard's contact bands. Like the Standard figure, the $350 is a 12-month price: budget from the regular rate that follows it."
+        }
+      ]
+    },
+    {
+      "id": "pay-as-you-go",
+      "title": "Pay-as-you-go email credits: what the capture shows",
+      "body": "Mailchimp's pay-as-you-go route (email credits) bills per send instead of per contact band. The 3 December 2026 capture behind this page and its calculator records the contact-tier ladder only: it holds no pay-as-you-go credit price and no statement of current availability, so no credit figure is quoted here — this page does not guess one. If you are weighing credits against a monthly tier, check their current terms on Mailchimp's own pricing page, then run the same list through the calculator above to see what the contact tier would charge instead.",
+      "items": [
+        {
+          "title": "Priced here: contact bands",
+          "body": "Every figure on this page is a contact-tier figure — a monthly price for a band of stored contacts — read from the vendor page at the capture date."
+        },
+        {
+          "title": "Not priced here: credit bundles",
+          "body": "No pay-as-you-go credit rate appears in the 3 December 2026 capture, so no credit figure is quoted on this page."
+        },
+        {
+          "title": "How to weigh the two",
+          "body": "Work out your real monthly send volume first. If it sits far under your tier's email cap, per-send credits can be the cheaper meter; if the list, not the sending, drives the bill, the contact band is what you are buying."
+        }
+      ]
+    },
+    {
+      "id": "add-ons-and-seats",
+      "title": "Add-ons and seats: what costs extra beyond the tier (captured 3 December 2026)",
+      "body": "Mailchimp pricing is set by stored contacts, and the 3 December 2026 capture records tier prices by contact band. It carries no per-seat price and no add-on price list, so no seat or add-on figure is quoted on this page. What the capture does draw are the feature boundaries where the free plan ends and a paid tier begins, plus the billing mechanics that quietly add cost — the cards below cover each.",
+      "items": [
+        {
+          "title": "Seats",
+          "body": "The capture prices accounts by contacts, not by user seats, and records no seat count or seat price for any tier. If you need multiple users on one account, confirm current seat terms on Mailchimp's own pricing page before you commit."
+        },
+        {
+          "title": "Audiences",
+          "body": "The free plan includes a single audience, and more audiences are a paid-plan feature on the same captured page — the one inclusion boundary the capture states outright."
+        },
+        {
+          "title": "The band you cross",
+          "body": "The extra cost that arrives uninvited is a mid-cycle band crossing: an import or seasonal push lifts the stored count into a dearer band, and the peak count sets the whole billing period. Check the audience counter before renewal."
+        }
+      ]
+    },
+    {
+      "id": "cost-per-thousand",
+      "title": "Mailchimp cost per 1,000 contacts: how the rate moves with list size",
+      "body": "Cost per contact is the clearest way to see how mailchimp pricing plans scale, and the table below is arithmetic, not new figures: each row divides a monthly price already captured on 3 December 2026 by the contact count of its band. The mailchimp cost per 1,000 contacts falls steeply over the first steps, then steps back up at the bigger band — the bands, not a smooth curve, set the rate.",
+      "table": {
+        "caption": "Cost per 1,000 stored contacts, computed by this site from the 3 December 2026 capture — the monthly figures are the capture's, quoted in the tier table above",
+        "columns": [
+          "Stored contacts",
+          "Tier at that size",
+          "Monthly (first 12 months)",
+          "Cost per 1,000 contacts"
+        ],
+        "rows": [
+          { "cells": ["500", "Essentials", "$13", "$26.00"] },
+          { "cells": ["1,500", "Standard, entry band", "$20", "$13.33"] },
+          { "cells": ["10,000", "Standard band", "$200", "$20.00"] }
+        ]
+      },
+      "steps": [
+        {
+          "title": "Where the discount lands",
+          "body": "Where the 15% first-12-months discount applies on Standard and Premium from 10,000 contacts, the per-1,000 figure at those sizes drops accordingly — the calculator applies it to your count."
+        },
+        {
+          "title": "Beyond the published steps",
+          "body": "Bands beyond the capture's published steps are priced at checkout, so confirm the exact band before budgeting a very large list."
+        }
+      ]
+    },
+    {
+      "id": "check-your-bill",
+      "title": "Put your list size in the calculator and check your own bill",
+      "body": "Mailchimp pricing is per band, so your own number beats any table: enter your stored contact count and monthly email volume into the calculator above and it returns your monthly bill and the 12-month view, computed from the captured ladder — free, in your browser, nothing saved or sent. Then hold that mailchimp cost against the other four platforms with the comparison link in the closing section below.",
+      "steps": [
+        {
+          "title": "Enter your two numbers",
+          "body": "Your stored contact count and your monthly email volume — the two inputs the calculator prices from."
+        },
+        {
+          "title": "Read the dated figure",
+          "body": "The result carries the 3 December 2026 capture date, and every figure traces to the vendor page it was read from."
+        },
+        {
+          "title": "Check before renewal",
+          "body": "The peak count in a billing period sets the bill, and first-year promo prices end — budget from the regular rate that follows."
+        }
+      ]
     }
   ],
   "faq": [
