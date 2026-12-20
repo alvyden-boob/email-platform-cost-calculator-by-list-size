@@ -458,6 +458,11 @@ export default function HomePage() {
                     Email marketing cost comparison
                   </Link>
                 </li>
+                <li>
+                  <Link className="quiet-link" href="/contact/">
+                    Spot a wrong figure? Write to us
+                  </Link>
+                </li>
               </ul>
             </div>
           </section>
