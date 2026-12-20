@@ -41,6 +41,17 @@ const sections = content.sections ?? [];
 const primaryCta = (content.ctas ?? [])[0];
 const secondaryCta = (content.ctas ?? [])[1];
 
+// TOC anchors promised for this page, rendered on the equivalent section so
+// every jump link lands on the section that answers it (copy unchanged; the
+// section keeps its own id).
+const sectionAnchors: Record<string, string> = {
+  "who-should-leave": "why-mailchimp-bills-surprises",
+  "monthly-cost-conclusions": "cheapest-at-your-size",
+  "who-each-alternative-fits": "side-by-side-verified",
+  "beyond-price": "true-cost-of-switching",
+  "check-your-bill": "compute-your-own-savings",
+};
+
 export default function CheaperAlternativePage() {
   return (
     <>
@@ -69,6 +80,9 @@ export default function CheaperAlternativePage() {
 
           {sections.map((section) => (
             <section className="section" id={section.id} key={section.id}>
+              {sectionAnchors[section.id] ? (
+                <span id={sectionAnchors[section.id]} aria-hidden="true" />
+              ) : null}
               <h2 className="panel-title">{section.title}</h2>
               {section.body ? (
                 <p className="muted">{renderRich(section.body)}</p>
