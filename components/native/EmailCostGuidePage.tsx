@@ -279,6 +279,11 @@ export default function EmailCostGuidePage() {
                       The cheaper alternative to Mailchimp at your list size
                     </Link>
                   </li>
+                  <li>
+                    <Link className="quiet-link" href="/contact/">
+                      Spot a wrong figure? Write to us
+                    </Link>
+                  </li>
                 </ul>
               ) : (
                 <ul className="closing-links">
@@ -290,6 +295,11 @@ export default function EmailCostGuidePage() {
                   <li>
                     <Link className="quiet-link" href="/cheaper-alternative-to-mailchimp/">
                       The cheaper alternative to Mailchimp at your list size
+                    </Link>
+                  </li>
+                  <li>
+                    <Link className="quiet-link" href="/contact/">
+                      Spot a wrong figure? Write to us
                     </Link>
                   </li>
                 </ul>
