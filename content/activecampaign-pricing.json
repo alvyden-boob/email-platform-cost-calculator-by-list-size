@@ -1,0 +1,90 @@
+{
+  "title": "ActiveCampaign Pricing: Price Ladder & Platform Comparison",
+  "description": "The full ActiveCampaign price ladder by contact count, with dated sources, plus cost comparisons against Mailchimp, Brevo, Klaviyo, MailerLite and Kit.",
+  "h1": "ActiveCampaign Pricing: Full Price Ladder by List Size",
+  "heroText": "Short answer: ActiveCampaign's entry tier is the Starter plan at $19/month for 1,000 contacts on monthly billing, read from ActiveCampaign's own pricing page on 12 December 2026 (confirm stamp — captured from the vendor's official page). There is no permanent free plan below it, so a first bill arrives in month one. This page walks the full price ladder by contact count, sets it against the five platforms this site prices, and hands off to the free calculator for an exact bill at your own numbers.",
+  "ctas": [
+    {
+      "label": "Price the five covered platforms",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Side-by-side at any list size",
+      "href": "/email-marketing-cost-comparison/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "title": "What ActiveCampaign costs right now",
+      "body": "As read on 12 December 2026 from ActiveCampaign's own pricing page (activecampaign.com/pricing), the cheapest permanent plan is Starter: $19/month on monthly billing for up to 1,000 contacts, with campaigns, forms and core automations included. That figure carries a confirm stamp: it was captured directly from the vendor's official page on the date shown, not estimated.\n\nTwo things sit beside that headline rate. First, the entry plan is sold with a 1,000-contact floor — a 500-contact list pays the same $19, because there is no smaller paid band. Second, annual billing discounts the monthly rate, which is worth checking only if the tier will still fit your list in a year. Every other figure on this page carries the same source, the same date and the same stamp, and none of them is repeated in a second section."
+    },
+    {
+      "id": "price-ladder",
+      "title": "The ActiveCampaign price ladder by contact count",
+      "body": "ActiveCampaign prices by stored contacts, in bands, so cost steps at each threshold rather than rising smoothly. The ladder below is the Starter plan on monthly billing, every rate read from activecampaign.com/pricing on 12 December 2026 with a confirm stamp. Above 10,000 contacts the published ladder continues through Plus and Professional — higher contact bands with feature gates (advanced automations, deeper integrations) that Starter holds back — quoted on the same vendor page.",
+      "items": [
+        {
+          "title": "500 contacts — billed at the 1,000-contact minimum",
+          "body": "There is no 500-contact band, so the entry rate quoted above applies. You pay for the floor, not your actual count."
+        },
+        {
+          "title": "1,000 contacts — the entry tier",
+          "body": "$19/month on monthly billing — the Starter rate captured in the short answer above, from ActiveCampaign's own page on 12 December 2026."
+        },
+        {
+          "title": "2,500 contacts",
+          "body": "$35/month on monthly billing, Starter plan, read from activecampaign.com/pricing on 12 December 2026 (confirm)."
+        },
+        {
+          "title": "5,000 contacts",
+          "body": "$59/month on monthly billing, Starter plan, same vendor page, same dated read, confirm stamp."
+        },
+        {
+          "title": "10,000 contacts",
+          "body": "$89/month on monthly billing, Starter plan, captured from the vendor's pricing page on 12 December 2026 (confirm)."
+        }
+      ]
+    },
+    {
+      "id": "no-free-plan",
+      "title": "The free-tier note, stated plainly",
+      "body": "ActiveCampaign has no permanent free plan — a time-limited trial is what it offers instead, as captured from its own pricing page on 12 December 2026 (confirm). That means costs start at month one: there is no free tier to ride while a list stays small.\n\nThis is the sharpest difference between ActiveCampaign and Mailchimp, whose free tier carries a roughly 250-contact cap. Under that cap Mailchimp's bill is zero and the question is only what happens when the list outgrows it; on ActiveCampaign the question is what the first month costs from day one. If the Mailchimp side of that trade is what you are weighing, [cheaper alternatives to Mailchimp](/cheaper-alternative-to-mailchimp/) covers it in the same dated detail."
+    },
+    {
+      "id": "comparison",
+      "title": "ActiveCampaign against the five covered platforms",
+      "body": "This site's calculator computes five platforms live from its captured dataset: Mailchimp, Brevo, Klaviyo, MailerLite and Kit. ActiveCampaign is not yet in that covered dataset, so its bill appears here as a dated read rather than a live computation — the figures in the ladder above, each linked to the vendor page it was read from.\n\nAt 500 contacts, ActiveCampaign bills its 1,000-contact minimum while every covered platform either rides a free tier or sits on its cheapest band. At 2,500 and 10,000 contacts, the ladder's rates apply, and the honest comparison is against the covered platforms' dated bills at those same counts — which the calculator produces for your exact numbers in one screen, and the [cost comparison page](/email-marketing-cost-comparison/) lays out side by side. One scope note that applies to every figure here and there: these estimates cover platform fees only — obligations such as CAN-SPAM compliance sit outside them.\n\nIf Klaviyo is the alternative you are actually weighing — it is the closest in shape, selling contact bands with automation at its core — the [Klaviyo pricing guide](/klaviyo-pricing/) walks its plans tier by tier with the same source-and-date discipline as this page."
+    },
+    {
+      "id": "last-checked",
+      "title": "Last checked: 12 December 2026",
+      "body": "Every price figure on this page was read from the vendor's own page on 12 December 2026 and carries that date beside it. This page is rebuilt whenever the vendor reprices, and each rebuild refreshes every stamp — so the date you see is the date the number was true on ActiveCampaign's published page, not the date the page was written. When a captured figure could not be read directly from the vendor's official page, it is stamped as an estimate instead of a confirm; nothing on this page carries an estimate stamp.\n\nThe full history of captured price changes across every platform this site tracks lives in the [updates log](/updates/) — if a figure here looks different from the last time you visited, the log records exactly what moved and when."
+    },
+    {
+      "id": "use-calculator",
+      "title": "Your exact bill: the free calculator",
+      "body": "This page covers ActiveCampaign as a dated read because the calculator's covered dataset does not yet include it. What the calculator does compute — live, from its captured, dated dataset — is the monthly and annual cost of Mailchimp, Brevo, Klaviyo, MailerLite and Kit at your exact contact count and send volume, with the free-tier cutoffs and promotional traps flagged beside each quote.\n\nThe practical workflow: run the [free calculator](/) for the covered platforms at your numbers, then hold those dated bills against the ActiveCampaign ladder above at the same contact count. That is the whole comparison, with every figure either computed in front of you or stamped to the vendor page it came from."
+    },
+    {
+      "id": "faq",
+      "title": "FAQ",
+      "body": "",
+      "items": [
+        {
+          "title": "Does ActiveCampaign have a free plan?",
+          "body": "No. A time-limited trial is the only no-cost entry, as captured from ActiveCampaign's own pricing page on 12 December 2026. Unlike Mailchimp's capped free tier, there is nothing permanent to ride — the first bill starts in month one. See the free-tier note above for what that means in practice."
+        },
+        {
+          "title": "How often are these prices re-checked?",
+          "body": "This page is rebuilt whenever the vendor reprices, and every figure is re-read from the vendor's own page at each rebuild with a fresh date stamp. The site also runs a monthly re-verification loop across all platforms it tracks, and every captured change is recorded with its date in the updates log."
+        },
+        {
+          "title": "Where can I verify each figure myself?",
+          "body": "Each figure on this page names its source — ActiveCampaign's own pricing page, activecampaign.com/pricing — with the date it was read and a confirm-or-estimate stamp. Open that page and the plan names, contact bands and monthly-billing rates should match the ladder above as of the stamped date. The figures the calculator produces for the five covered platforms carry the same kind of proof: a capture date and a link to each vendor's own page."
+        }
+      ]
+    }
+  ]
+}
