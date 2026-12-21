@@ -139,6 +139,11 @@ export default function CheaperAlternativePage() {
                       ActiveCampaign pricing: the full price ladder by list size
                     </Link>
                   </li>
+                  <li>
+                    <Link className="quiet-link" href="/constant-contact-pricing/">
+                      Constant Contact pricing: the full price ladder by list size
+                    </Link>
+                  </li>
                 </ul>
               ) : null}
             </div>

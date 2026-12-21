@@ -2,7 +2,7 @@
   "title": "Cheaper Alternatives to Mailchimp: Real Cost Compared",
   "description": "Mailchimp bill higher than expected? See the cheapest workable platform at your contact count, with dated vendor prices, overage warnings and migration cost.",
   "h1": "Cheaper Alternative to Mailchimp: What Actually Costs Less at Your List Size",
-  "lastUpdated": "2026-12-18",
+  "lastUpdated": "2026-12-21",
   "heroText": "Mailchimp is not expensive at every list size — it is expensive at some, and the point where another platform undercuts it depends on your contacts and your sends. This page answers the question narrowly: among the five platforms this site actually verifies — Mailchimp, Brevo, Klaviyo, MailerLite and Kit — which one is cheap enough to do the job at 500, 2,500 and 10,000 contacts, where Mailchimp's billing bites, and what switching really costs after the move. This is not a best-of ranking; it is a cost comparison computed from dated captures of each vendor's own pricing page, and your exact numbers belong in the calculator, not in a table built for the average reader.",
   "ctas": [
     {
@@ -56,6 +56,14 @@
         {
           "title": "Kit",
           "body": "Built for creators and priced in contact tiers with a free entry plan — a fit when the job is newsletter and audience rather than commerce automation. Captured 9 December 2026; its own page publishes tier prices behind a JavaScript slider, so paid quotes on this site carry the estimate stamp."
+        },
+        {
+          "title": "ActiveCampaign",
+          "body": "Contact-tiered, with the Starter plan at $19/month for 1,000 contacts on monthly billing as its entry — and no permanent free plan below it, so a first bill arrives in month one (confirm stamp: read from ActiveCampaign's own pricing page, 12 December 2026). The full ladder by list size is in [ActiveCampaign pricing: the full price ladder](/activecampaign-pricing/)."
+        },
+        {
+          "title": "Constant Contact",
+          "body": "Priced by contact count with no permanent free plan at all — its $12/month entry tier is the cheapest paid step and the only way in, which is the core difference from Mailchimp's free tier (confirm stamp: read by hand from Constant Contact's own pricing page, 12 December 2026). The full ladder is in [Constant Contact pricing: the full price ladder](/constant-contact-pricing/)."
         }
       ]
     },
