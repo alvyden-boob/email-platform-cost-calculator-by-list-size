@@ -216,6 +216,11 @@ export default function KlaviyoPricingPage() {
                   </Link>
                 </li>
                 <li>
+                  <Link className="quiet-link" href="/activecampaign-pricing/">
+                    ActiveCampaign pricing: the full price ladder by list size
+                  </Link>
+                </li>
+                <li>
                   <Link className="quiet-link" href="/how-much-does-email-marketing-cost/">
                     How much does email marketing cost? The plain guide
                   </Link>

@@ -134,6 +134,11 @@ export default function CheaperAlternativePage() {
                       Klaviyo pricing: what you actually pay, by contact count
                     </Link>
                   </li>
+                  <li>
+                    <Link className="quiet-link" href="/activecampaign-pricing/">
+                      ActiveCampaign pricing: the full price ladder by list size
+                    </Link>
+                  </li>
                 </ul>
               ) : null}
             </div>

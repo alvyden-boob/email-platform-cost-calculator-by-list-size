@@ -278,6 +278,17 @@
       "navLabel": "Klaviyo pricing",
       "lastModified": "2026-12-17",
       "canonical": "/klaviyo-pricing/"
+    },
+    {
+      "path": "/activecampaign-pricing/",
+      "contentKey": "activecampaign-pricing",
+      "role": "article",
+      "title": "ActiveCampaign Pricing: Price Ladder & Platform Comparison",
+      "description": "The full ActiveCampaign price ladder by contact count, with dated sources, plus cost comparisons against Mailchimp, Brevo, Klaviyo, MailerLite and Kit.",
+      "index": true,
+      "navLabel": "ActiveCampaign Pricing",
+      "lastModified": "2026-12-21",
+      "canonical": "/activecampaign-pricing/"
     }
   ],
   "nav": [
@@ -306,14 +317,18 @@
       "href": "/cheaper-alternative-to-mailchimp/"
     },
     {
-  "label": "Klaviyo pricing",
-  "href": "/klaviyo-pricing/"
- },
- {
-  "label": "Contact",
-  "href": "/contact/"
- }
-],
+      "label": "Klaviyo pricing",
+      "href": "/klaviyo-pricing/"
+    },
+    {
+      "label": "ActiveCampaign Pricing",
+      "href": "/activecampaign-pricing/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
@@ -1210,6 +1225,10 @@
         {
           "label": "Klaviyo pricing",
           "href": "/klaviyo-pricing/"
+        },
+        {
+          "label": "ActiveCampaign Pricing",
+          "href": "/activecampaign-pricing/"
         },
         {
           "label": "Pricing",
