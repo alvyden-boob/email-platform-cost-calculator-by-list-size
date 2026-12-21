@@ -23,6 +23,7 @@ type PageSection = {
 type PageCta = { label: string; href: string; primary?: boolean };
 type ConstantContactPageContent = {
   h1: string;
+  lastUpdated?: string;
   heroText?: string;
   ctas?: PageCta[];
   sections?: PageSection[];
@@ -76,6 +77,19 @@ export default function ConstantContactPricingPage() {
             <h1>{content.h1}</h1>
             {content.heroText ? (
               <p className="lead">{renderRich(content.heroText)}</p>
+            ) : null}
+            {content.lastUpdated ? (
+              <p className="muted">
+                Last updated{" "}
+                <time dateTime={content.lastUpdated}>
+                  {new Date(`${content.lastUpdated}T00:00:00Z`).toLocaleDateString("en-GB", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                    timeZone: "UTC",
+                  })}
+                </time>
+              </p>
             ) : null}
           </header>
 
