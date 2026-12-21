@@ -289,6 +289,17 @@
       "navLabel": "ActiveCampaign Pricing",
       "lastModified": "2026-12-21",
       "canonical": "/activecampaign-pricing/"
+    },
+    {
+      "path": "/constant-contact-pricing/",
+      "contentKey": "constant-contact-pricing",
+      "role": "article",
+      "title": "Constant Contact Pricing: Price Ladder by List Size",
+      "description": "Constant Contact pricing by list size, with a dated price ladder and how its $12/mo entry plan compares on cost with Mailchimp, Brevo, Klaviyo, MailerLite and Kit.",
+      "index": true,
+      "navLabel": "Constant Contact Pricing",
+      "lastModified": "2026-12-21",
+      "canonical": "/constant-contact-pricing/"
     }
   ],
   "nav": [
@@ -323,6 +334,10 @@
     {
       "label": "ActiveCampaign Pricing",
       "href": "/activecampaign-pricing/"
+    },
+    {
+      "label": "Constant Contact Pricing",
+      "href": "/constant-contact-pricing/"
     },
     {
       "label": "Contact",

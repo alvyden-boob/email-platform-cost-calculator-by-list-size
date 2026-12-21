@@ -1,0 +1,76 @@
+{
+  "title": "Constant Contact Pricing: Price Ladder by List Size",
+  "description": "Constant Contact pricing by list size, with a dated price ladder and how its $12/mo entry plan compares on cost with Mailchimp, Brevo, Klaviyo, MailerLite and Kit.",
+  "h1": "Constant Contact Pricing: The Full Price Ladder, Compared",
+  "heroText": "Short answer: Constant Contact's entry plan starts at $12/month, and there is no permanent free plan beneath it — a first bill arrives in month one. That figure carries a confirm stamp: it was read by hand from Constant Contact's own pricing page on 12 December 2026, after the page refused automated reads twice during this page's research. Below: the price ladder by contact count with its last-checked stamp, the no-free-plan trade against Mailchimp, and how the ladder sits against the five platforms this site prices.",
+  "ctas": [
+    {
+      "label": "Price the five covered platforms",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Track vendor price changes",
+      "href": "/updates/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "title": "What Constant Contact costs right now",
+      "body": "The entry rate in the short answer above was not scraped. During this page's research, Constant Contact's pricing page refused automated reads twice, so the figure was captured the only way the vendor's own page would allow: by hand, directly from constantcontact.com/pricing, with the read date stamped beside it and a confirm mark — meaning it was read from the vendor's official page, not estimated.\n\nThat provenance shapes the whole page. Where this site can auto-capture a vendor's full published ladder, you get a dated figure at every tier. Where the vendor's page blocks automated reads, as Constant Contact's does, the page publishes only what a manual read has actually confirmed and marks the rest as unverified — because a third-party number without a dated capture is exactly the kind of figure this site refuses to print. Billing-period variants and the plan names behind the entry rate are named on the vendor's own page; the link sits beside every row in the ladder below."
+    },
+    {
+      "id": "price-ladder",
+      "title": "The Constant Contact price ladder by contact count",
+      "body": "Constant Contact prices by contact count, so cost steps as the list grows rather than rising smoothly. The ladder below covers the contact tiers this site tracks, one row per tier, each figure carrying its vendor page link and its own stamp. The last-checked date for the whole table is 12 December 2026.\n\nOne scope note before the rows: Constant Contact's prices are not part of this site's calculator dataset, so nothing in this table is computed — every row is either a dated manual confirm read or marked as not yet verified. No row is filled with an unsourced number.",
+      "items": [
+        {
+          "title": "Entry tier — $12/month on monthly billing",
+          "body": "$12/month, read by hand from constantcontact.com/pricing on 12 December 2026 (confirm). The vendor's page names the contact band this rate covers — check it there before relying on the figure at exactly your count."
+        },
+        {
+          "title": "500 contacts",
+          "body": "Not verified on this site yet. Constant Contact's pricing page lists the bands above its entry tier, but no figure from them carries a dated capture here — read the current rate on the vendor's own page rather than trusting a recycled third-party number."
+        },
+        {
+          "title": "2,500 contacts",
+          "body": "Not verified on this site yet — same status as 500 contacts: the vendor page lists the band, this page holds no dated capture of it."
+        },
+        {
+          "title": "5,000 contacts",
+          "body": "Not verified on this site yet. The ladder fills in at each tier as a manual read is completed and stamped; until then the vendor's own pricing page is the source of record."
+        },
+        {
+          "title": "10,000 contacts",
+          "body": "Not verified on this site yet — the same rule applies: a confirm-stamped figure appears here only once it has been read by hand from the vendor's page on a stated date."
+        }
+      ]
+    },
+    {
+      "id": "no-free-plan",
+      "title": "No permanent free plan, versus Mailchimp's free cutoff",
+      "body": "The structural difference worth weighing first: Constant Contact has no permanent free plan — a time-limited trial is what it offers instead, as captured from its own pricing page on 12 December 2026 (confirm). There is nothing permanent to ride while a list stays small; costs start in month one.\n\nMailchimp sits at the other pole: its free tier carries a roughly 250-contact cap, so under that cap the bill is zero. Neither structure is simply better — they suit different senders. The no-free-plan structure suits committed senders who would blow past a free cutoff immediately and would rather price the real plan from day one. The free-tier structure suits a new list testing the channel, where zero months matter more than a clean growth path. If the Mailchimp side of that trade is what you are weighing, [cheaper alternatives to Mailchimp](/cheaper-alternative-to-mailchimp/) covers the cutoffs and their consequences in the same dated detail."
+    },
+    {
+      "id": "comparison",
+      "title": "Constant Contact against the five covered platforms",
+      "body": "This site's calculator computes five platforms live from its captured dataset: Mailchimp, Brevo, Klaviyo, MailerLite and Kit. Every figure it quotes is date-stamped and linked to the vendor's own page, so the honest comparison at 500, 2,500 and 10,000 contacts is the Constant Contact ladder above held against the calculator's dated output at your exact count — not against a second static table here.\n\nWhat can be said without printing another set of numbers: at 500 contacts, Constant Contact bills from month one while every count on this ladder is already past Mailchimp's free cutoff, so the zero-cost option has dropped away on both sides. At 2,500 and 10,000 contacts, all the platforms named here are well into paid bands, and Klaviyo — the closest in shape to Constant Contact, selling contact bands with automation at its core — is the alternative most often weighed against it. Klaviyo runs a limited-time promotion that can change the small-list picture, and that trap is flagged where it belongs: in the calculator's output. If Klaviyo is the platform you are actually weighing, the [Klaviyo pricing guide](/klaviyo-pricing/) walks its plans tier by tier with the same source-and-date discipline as this page."
+    },
+    {
+      "id": "warnings",
+      "title": "Where the sticker price misleads",
+      "body": "Three places where the published rate and the real bill diverge on the comparison platforms, in plain language:\n\nFree-tier cutoffs. A zero sticker holds only while the list stays under the cap. Cross it and the bill does not ease in — it jumps to the first paid band, at a rate set for a band you may only just have entered.\n\nMailchimp's pause and overage behavior. Past its limits, sending can pause or an overage charge can arrive — either way, the month costs more or sends less than the sticker implies. The calculator flags this beside the quote.\n\nLimited-time promotions. Klaviyo's current promotion prices small lists at a token rate for a limited period. A promo price is not the steady-state bill; when it expires, the rate moves to the published ladder. Treat any promotional figure as dated, exactly like every other capture on this site.\n\nOne note that applies to every platform on this page, Constant Contact included: these figures cover platform fees only. Obligations such as CAN-SPAM compliance sit outside them — they are costs of sending lawfully, not line items any vendor's pricing page includes."
+    },
+    {
+      "id": "use-calculator",
+      "title": "Your exact bill: the free calculator",
+      "body": "Framed honestly: the free calculator on the [home page](/) computes the five covered platforms — Mailchimp, Brevo, Klaviyo, MailerLite and Kit — at any contact count and send volume, from its captured, dated dataset, with free-tier cutoffs and promotional traps flagged beside each quote. Constant Contact appears on this page as a static dated table, not as a calculator output: it is not in the covered dataset, so the calculator will not price it.\n\nThe practical workflow: run the calculator for the covered platforms at your exact numbers, then hold those dated, flagged bills against the Constant Contact ladder above at the same contact count — the entry rate where it is confirmed, the vendor's own page where a tier is marked unverified. That is the whole comparison, with every figure either computed in front of you or stamped to the vendor page it came from."
+    },
+    {
+      "id": "last-checked",
+      "title": "Last checked: 12 December 2026",
+      "body": "Every confirmed figure on this page was read from Constant Contact's own pricing page on 12 December 2026 and carries that date beside it. When a figure could not be read from the vendor's official page it is stamped as an estimate or left marked unverified rather than guessed — nothing on this page carries an estimate stamp, and the unverified tiers say so outright.\n\nHow the figures stay current: the site re-verifies its captured prices monthly across every platform it tracks, and this page is rebuilt whenever Constant Contact reprices, refreshing every stamp at the rebuild. The full history of captured price changes lives in the [updates log](/updates/) — if a figure here looks different from the last time you visited, the log records exactly what moved and when, and it is the place to track vendor price changes between visits."
+    }
+  ]
+}

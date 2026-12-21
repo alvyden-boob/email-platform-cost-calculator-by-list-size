@@ -19,6 +19,7 @@ import EmailCostComparisonPage from "./EmailCostComparisonPage.tsx";
 import CheaperAlternativePage from "./CheaperAlternativePage.tsx";
 import KlaviyoPricingPage from "./KlaviyoPricingPage.tsx";
 import ActiveCampaignPricingPage from "./ActiveCampaignPricingPage.tsx";
+import ConstantContactPricingPage from "./ConstantContactPricingPage.tsx";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -49,5 +50,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/cheaper-alternative-to-mailchimp/": CheaperAlternativePage,
   "/klaviyo-pricing/": KlaviyoPricingPage,
   "/activecampaign-pricing/": ActiveCampaignPricingPage,
+  "/constant-contact-pricing/": ConstantContactPricingPage,
 };
 
