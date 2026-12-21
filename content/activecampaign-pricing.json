@@ -2,6 +2,7 @@
   "title": "ActiveCampaign Pricing: Price Ladder & Platform Comparison",
   "description": "The full ActiveCampaign price ladder by contact count, with dated sources, plus cost comparisons against Mailchimp, Brevo, Klaviyo, MailerLite and Kit.",
   "h1": "ActiveCampaign Pricing: Full Price Ladder by List Size",
+  "lastUpdated": "2026-12-12",
   "heroText": "Short answer: ActiveCampaign's entry tier is the Starter plan at $19/month for 1,000 contacts on monthly billing, read from ActiveCampaign's own pricing page on 12 December 2026 (confirm stamp — captured from the vendor's official page). There is no permanent free plan below it, so a first bill arrives in month one. This page walks the full price ladder by contact count, sets it against the five platforms this site prices, and hands off to the free calculator for an exact bill at your own numbers.",
   "ctas": [
     {
@@ -35,7 +36,7 @@
         },
         {
           "title": "2,500 contacts",
-          "body": "$35/month on monthly billing, Starter plan, read from activecampaign.com/pricing on 12 December 2026 (confirm)."
+          "body": "$35/month on monthly billing, Starter plan — the first band above the entry tier, so the 1,000-contact floor stops mattering here and you are billed for the contacts you actually store. Same vendor page and dated read as every rate in this ladder (confirm)."
         },
         {
           "title": "5,000 contacts",
