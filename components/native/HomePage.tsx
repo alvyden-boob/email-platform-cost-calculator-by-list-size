@@ -56,6 +56,7 @@ type HomeCta = { label: string; href: string; primary?: boolean };
 type HomeContent = {
   h1: string;
   description?: string;
+  heroHint?: string;
   heroText?: string;
   ctas?: HomeCta[];
   sections?: HomeSection[];
@@ -354,7 +355,12 @@ export default function HomePage() {
       <main id="main">
         <div className="container">
           <div className="home-top">
-            <h1 className="home-title">{content.h1}</h1>
+            <div className="home-head">
+              <h1 className="home-title">{content.h1}</h1>
+              {content.heroHint ? (
+                <p className="muted small home-hero-hint">{renderRich(content.heroHint)}</p>
+              ) : null}
+            </div>
             <p className="lead home-lede">{renderRich(heroLede)}</p>
             <p className="muted home-updated">
               Last checked <time dateTime={CAPTURED_AT}>3 December 2026</time> — rates

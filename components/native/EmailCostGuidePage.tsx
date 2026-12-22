@@ -280,6 +280,11 @@ export default function EmailCostGuidePage() {
                     </Link>
                   </li>
                   <li>
+                    <Link className="quiet-link" href="/klaviyo-pricing/">
+                      Klaviyo pricing: what you actually pay, by contact count
+                    </Link>
+                  </li>
+                  <li>
                     <Link className="quiet-link" href="/contact/">
                       Spot a wrong figure? Write to us
                     </Link>
