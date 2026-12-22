@@ -130,6 +130,11 @@ export default function CheaperAlternativePage() {
                     </Link>
                   </li>
                   <li>
+                    <Link className="quiet-link" href="/how-much-does-email-marketing-cost/">
+                      Email marketing cost: the full guide to what drives the bill
+                    </Link>
+                  </li>
+                  <li>
                     <Link className="quiet-link" href="/klaviyo-pricing/">
                       Klaviyo pricing: what you actually pay, by contact count
                     </Link>
