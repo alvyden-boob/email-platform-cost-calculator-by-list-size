@@ -82,7 +82,7 @@
         },
         {
           "title": "Templates and automations rebuild",
-          "body": "Templates, sign-up forms and automations are rebuilt by hand on the new platform, and workflows that lean on a Mailchimp feature the alternatives price separately may not survive the move at any price. The captures behind this page tell you what leaving saves, not whether your setup survives the move."
+          "body": "Templates, sign-up forms and automations are rebuilt by hand on the new platform, and workflows that lean on a Mailchimp feature the alternatives price separately may not survive the move at any price. Before committing, export one template and one automation out of Mailchimp and rebuild each in the candidate platform — an hour of hands-on testing shows which pieces the move really breaks."
         }
       ]
     },

@@ -155,7 +155,7 @@ export function mailchimpQuote(contacts: number, sends: number, sms: boolean): Q
   const discounted = contacts >= 10_000;
   return {
     vendor: MAILCHIMP,
-    plan: discounted ? "Standard — 15% off, first 12 months" : "Standard — from",
+    plan: discounted ? "Standard — promotional rate" : "Standard — from",
     monthly: discounted ? 17 : 20,
     yearly: discounted ? 204 : 240,
     annualCaptured: false,
