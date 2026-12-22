@@ -33,7 +33,7 @@
         },
         {
           "title": "10,000 contacts — where the discount appears",
-          "body": "The mailchimp 10000 contacts cost reaches the size where Mailchimp's 15% first-12-months discount on Standard and Premium appears."
+          "body": "The mailchimp 10000 contacts cost reaches the size where Mailchimp's Standard and Premium prices step onto a promotional discount — the discount's terms are set out under monthly vs annual billing below."
         }
       ]
     },
@@ -59,7 +59,7 @@
     {
       "id": "calculator",
       "title": "Which tier your contact count lands in — run the embedded calculator",
-      "body": "Mailchimp prices by range, not exact numbers: every tier covers a band of stored contacts, and your bill follows the band your list lands in. This embedded mailchimp pricing calculator prices your list the way Mailchimp does, at your exact stored count, computing the monthly bill and the 12-month view from the tiers captured 3 December 2026. Enter your contact count and monthly email volume and the figures come back instantly.",
+      "body": "Mailchimp prices by range, not exact numbers: every tier covers a band of stored contacts, and your bill follows the band your list lands in. This embedded mailchimp pricing calculator prices your list the way Mailchimp does, at your exact stored count, computing the monthly bill and the yearly figure it adds up to, from the tiers captured 3 December 2026. Enter your contact count and monthly email volume and the figures come back instantly.",
       "tool": true,
       "steps": [
         {
@@ -86,7 +86,7 @@
           "body": "Annual prepay lowers the effective monthly rate on the tiers where Mailchimp offers it — but it locks the tier for a year. A list that outgrows the tier mid-year pays peak-contact prices on top of the commitment, so price the full first year before committing either way."
         },
         {
-          "title": "The 15% first-12-months promo",
+          "title": "The promotional discount",
           "body": "Where your size qualifies — the 15% discount on Standard and Premium from 10,000 contacts in the first 12 months — the monthly figure drops for a year. Budget from the regular rate that follows it: the promo ends and the standard price returns."
         },
         {
@@ -106,11 +106,11 @@
         },
         {
           "title": "The promo that stepped back",
-          "body": "Promotional rates — the 12-month discounts on Standard and Premium — end and the regular rate returns. Budget from the regular rate, not the intro price."
+          "body": "Promotional rates end and the regular rate returns. Before the promo cycle closes, open the account's billing settings and read the renewal quote for your band — that is the figure the next bill is raised from."
         },
         {
           "title": "The tier that stopped fitting",
-          "body": "Paying annually locks a tier in for a year; a list that outgrows it mid-year pays peak-contact prices on top of the commitment. Price your own count in the calculator before committing either way."
+          "body": "On an annual commitment, compare the list size you expect at renewal with the band you are buying before the renewal invoice is raised — the calculator above prices the band that count will land in."
         },
         {
           "title": "Free plan: sending pauses",
@@ -141,7 +141,7 @@
         },
         {
           "title": "You are at the size where the discount ends",
-          "body": "A 10,000-contact list riding Mailchimp's first-year 15% discount should be budgeted at the standard rate — and that figure held against Klaviyo's and MailerLite's at the same size before the promo expires."
+          "body": "A 10,000-contact list riding Mailchimp's promotional first-year discount should be held against Klaviyo's and MailerLite's at the same size before the promo expires."
         }
       ]
     },
@@ -152,15 +152,15 @@
       "items": [
         {
           "title": "Essentials — the first step off the free plan",
-          "body": "Essentials is the entry tier: $13 a month for the first 12 months at the 500-contact step, with up to 6,000 emails a month. It suits the smallest paid lists — a list that has just crossed the free plan's 250-contact ceiling and sends a modest monthly volume."
+          "body": "Essentials is the entry tier: $13 a month at the 500-contact step, with up to 6,000 emails a month. It suits the smallest paid lists — a list that has just crossed the free plan's 250-contact ceiling and sends a modest monthly volume."
         },
         {
           "title": "Standard — the tier most growing lists land on",
-          "body": "Standard starts at $20 a month for the first 12 months at its entry contact band (up to 1,500 contacts), with 6,000 emails a month, and rises in contact steps as the list grows: at the 10,000-contact step the capture shows $200 a month for 12 months, with the 15% first-12-months discount applying on Standard from 10,000 contacts. It suits lists that are still growing — the tier the calculator above prices most often."
+          "body": "Standard starts at $20 a month at its entry contact band (up to 1,500 contacts), with 6,000 emails a month, and rises in contact steps as the list grows: at the 10,000-contact step the capture shows $200 a month, a promotional rate for new annual commitments. It suits lists that are still growing — the tier the calculator above prices most often."
         },
         {
           "title": "Premium — the top tier",
-          "body": "Premium is priced at $350 a month for 12 months in the capture. It suits large lists that have outgrown Standard's contact bands. Like the Standard figure, the $350 is a 12-month price: budget from the regular rate that follows it."
+          "body": "Premium is priced at $350 a month in the capture, a promotional rate for new annual commitments. It suits large lists that have outgrown Standard's contact bands."
         }
       ]
     },
@@ -211,7 +211,7 @@
         "columns": [
           "Stored contacts",
           "Tier at that size",
-          "Monthly (first 12 months)",
+          "Monthly (as captured)",
           "Cost per 1,000 contacts"
         ],
         "rows": [
@@ -223,7 +223,7 @@
       "steps": [
         {
           "title": "Where the discount lands",
-          "body": "Where the 15% first-12-months discount applies on Standard and Premium from 10,000 contacts, the per-1,000 figure at those sizes drops accordingly — the calculator applies it to your count."
+          "body": "Where the promotional discount applies on Standard and Premium from 10,000 contacts, the per-1,000 figure at those sizes drops accordingly — the calculator applies it to your count."
         },
         {
           "title": "Beyond the published steps",
@@ -246,7 +246,7 @@
         },
         {
           "title": "Check before renewal",
-          "body": "The peak count in a billing period sets the bill, and first-year promo prices end — budget from the regular rate that follows."
+          "body": "The peak count in a billing period sets the bill — the checks that catch it sit in the overages checklist above."
         }
       ]
     }
@@ -281,8 +281,8 @@
       "answer": "It depends on your sending pattern, not a flat answer. Brevo starts at $9 per month (Starter) and bills by monthly email volume, so it wins when your list is small and your sending is light. A list that sends many campaigns per month can cross Brevo's email limits and end up paying more than a Mailchimp contact tier. Run both in the calculator with your real numbers."
     },
     {
-      "question": "Do the prices here include the 15% discount?",
-      "answer": "Where the dated source page shows a promotional rate, the figure says so: Mailchimp's $20 Standard and $350 Premium rates are 12-month promo prices for new annual commitments, marked as promos on Mailchimp's pricing page at the 3 December 2026 check, with the standard rate applying afterwards. Regular tier prices are shown without any promotion, so the comparison stays honest."
+      "question": "Do the prices here include promotional discounts?",
+      "answer": "The figures the page marks as promotional rates — $20 Standard and $350 Premium in the capture — are new-customer annual-commitment prices, marked as promos on Mailchimp's pricing page at the 3 December 2026 check. Every other tier figure is shown without any promotion, so the comparison stays honest; the discount's terms are set out under monthly vs annual billing above."
     }
   ],
   "schema": {
