@@ -178,7 +178,7 @@
     {
       "id": "platforms-covered",
       "title": "Which platforms and prices it covers",
-      "body": "This email marketing pricing calculator covers Mailchimp, Brevo, Klaviyo, MailerLite and Kit — the five platforms the site tracks in its pricing dataset. Where a platform charges by exact contact count the calculator gives you the number at your size; the rows below are each vendor's published entry points, read from the vendor's own pricing page.",
+      "body": "This email marketing pricing calculator covers Mailchimp, Brevo, Klaviyo, MailerLite and Kit — the five platforms the site tracks in its pricing dataset. Where a platform charges by exact contact count the calculator gives you the number at your size; the rows below are each vendor's published entry points, read from the vendor's own pricing page. Two more contact-tiered platforms that comparisons often name sit outside the dataset: [activecampaign pricing](/activecampaign-pricing/) and [constant contact pricing](/constant-contact-pricing/) are each covered on their own page, with the same dated detail as the tables here.",
       "points": [
         "Read on 2 December 2026 (Mailchimp, Brevo, Klaviyo) and 9 December 2026 (MailerLite, Kit).",
         "When a vendor moves a price or a free-plan cutoff, the correction is dated in the [price-change log](/updates/) before the calculator's dataset is updated."
