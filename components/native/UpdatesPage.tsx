@@ -242,7 +242,12 @@ export default function UpdatesPage() {
             <a href="/how-much-does-email-marketing-cost/">
               email marketing cost
             </a>{" "}
-            starts from your list size, not from any one vendor.
+            starts from your list size, not from any one vendor. Deciding
+            between vendors? The{" "}
+            <a href="/email-marketing-cost-comparison/">
+              email marketing cost comparison
+            </a>{" "}
+            lays the five dated bills out side by side at one list size.
           </p>
           {faq.length ? (
             <section className="section section--tight" id="updates-faq">
