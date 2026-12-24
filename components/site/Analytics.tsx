@@ -41,9 +41,14 @@ export function AnalyticsHead({ preview }: { preview: boolean }) {
       );
     }
     if (tags.clarity) {
-      appendScript(
-        `https://www.clarity.ms/tag/${encodeURIComponent(tags.clarity)}`
-      );
+      // PageRenderer server-renders this exact script tag into <head>
+      // (owner request orq_r145vdpkgw: Clarity in the raw HTML, same level
+      // as GA4/GTM). Skip it here when that tag is already present so a
+      // hydration pass never loads the tag twice.
+      const claritySrc = `https://www.clarity.ms/tag/${encodeURIComponent(tags.clarity)}`;
+      if (!document.head.querySelector(`script[src="${claritySrc}"]`)) {
+        appendScript(claritySrc);
+      }
     }
     const plausible =
       typeof tags.plausible === "string"
