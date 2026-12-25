@@ -19,7 +19,7 @@
     {
       "id": "cheapest-at-your-list-size",
       "title": "The cheapest platform is a question about your numbers, not a list",
-      "body": "There is no single cheapest email marketing platform — there is only the cheapest one at your contact count and send volume. That is why this comparison covers exactly five platforms — Mailchimp, Brevo, Klaviyo, MailerLite and Kit — and no others: those are the ones this site's calculator genuinely supports, each priced from its own dated vendor-page capture. If a platform appears here, its figures are verified; if it does not, it is not quoted, at any list size.",
+      "body": "There is no single cheapest email marketing platform — there is only the cheapest one at your contact count and send volume. That is why this comparison covers exactly five platforms — Mailchimp, Brevo, Klaviyo, MailerLite and Kit — and no others: those are the ones this site's calculator genuinely supports, each priced from its own dated vendor-page capture. If a platform appears here, its figures are verified; if it does not, it is not quoted, at any list size. Platforms verified since this comparison was built — such as Constant Contact, priced at $12/month with no free tier — are covered on their own pages ([Constant Contact pricing](/constant-contact-pricing/)) rather than in this five-platform table.",
       "items": [
         {
           "title": "Mailchimp",
@@ -116,7 +116,7 @@
     },
     {
       "question": "Why doesn't this comparison include Constant Contact, ActiveCampaign or other platforms I've heard of?",
-      "answer": "Because their pricing is not verified in this site's dataset, and a comparison is only as good as its sources. The site compares only platforms it can price from the vendor's own published page with a capture date — Mailchimp, Brevo, Klaviyo, MailerLite and Kit (Kit is ConvertKit's current name). If verification for another platform is added, it will appear here; until then, quoting it would be guessing."
+      "answer": "Because their pricing is not verified in this site's dataset, and a comparison is only as good as its sources. The site compares only platforms it can price from the vendor's own published page with a capture date — Mailchimp, Brevo, Klaviyo, MailerLite and Kit (Kit is ConvertKit's current name). Constant Contact is verified since this comparison was built, and it is priced on its own page — see [Constant Contact pricing](/constant-contact-pricing/) for its full ladder, including the no-free-tier difference from Mailchimp. If verification for another platform is added, it will appear here; until then, quoting it would be guessing."
     },
     {
       "question": "Which platform should I actually pick?",
