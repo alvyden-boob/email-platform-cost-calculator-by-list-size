@@ -10,6 +10,14 @@
  * it injects on production builds only: a preview stays out of every
  * measurement. AnalyticsHead skips its own append when this tag is already
  * in the document, so the tag loads exactly once.
+ *
+ * The tag script reads window.clarity the moment it executes (a[c].v), so an
+ * async tag that lands before hydration would throw "Cannot read properties
+ * of undefined (reading 'v')". Microsoft's own install snippet guards this
+ * with an inline queue shim placed immediately before the tag; the same shim
+ * is injected here, and AnalyticsHead's `if (!window.clarity)` guard keeps
+ * it single. generate-csp-manifest runs after this and hashes the shim, so
+ * the enforced CSP script-src allows it.
  */
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -26,7 +34,12 @@ if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") {
 }
 
 const src = `https://www.clarity.ms/tag/${encodeURIComponent(clarity)}`;
-const tag = `<script async src="${src}"></script>`;
+// Microsoft Clarity's own bootstrap order: the queue shim first, the tag
+// second. The shim is synchronous, so window.clarity always exists before
+// the async tag script executes and reads it.
+const shim =
+  "<script>window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments)};window.clarity.q=window.clarity.q||[];</script>";
+const tag = `${shim}<script async src="${src}"></script>`;
 
 let visited = 0;
 let injected = 0;

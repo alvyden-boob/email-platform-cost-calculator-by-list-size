@@ -25,8 +25,14 @@
 // /__shipsite/runtime.js.
 export const SANCTIONED_SCRIPT_URL_PREFIXES = Object.freeze([
   "https://www.googletagmanager.com/gtag/js",
+  "https://www.googletagmanager.com/gtm.js",
   "https://www.clarity.ms/tag/",
-  "https://plausible.io/js/script.js",
+  "https://static.cloudflareinsights.com/beacon.min.js",
+  "https://plausible.io/js/",
+  // The owner's configured Plausible origin (analyticsTags.plausible.src,
+  // lib/site-config.json) — the site's plausible script, wherever the owner
+  // hosts it; the CSP host list derives the same origin from the config.
+  "https://plausible.shipsolo.io/js/",
   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
 ]);
 
