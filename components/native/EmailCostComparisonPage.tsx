@@ -159,6 +159,11 @@ export default function EmailCostComparisonPage() {
                     </Link>
                   </li>
                   <li>
+                    <Link className="quiet-link" href="/email-marketing-budget/">
+                      Email marketing budget: how to plan and set one
+                    </Link>
+                  </li>
+                  <li>
                     <Link className="quiet-link" href="/cheaper-alternative-to-mailchimp/">
                       The cheaper alternative to Mailchimp at your list size
                     </Link>
@@ -176,6 +181,11 @@ export default function EmailCostComparisonPage() {
                 </ul>
               ) : (
                 <ul className="closing-links">
+                  <li>
+                    <Link className="quiet-link" href="/email-marketing-budget/">
+                      Email marketing budget: how to plan and set one
+                    </Link>
+                  </li>
                   <li>
                     <Link className="quiet-link" href="/cheaper-alternative-to-mailchimp/">
                       The cheaper alternative to Mailchimp at your list size

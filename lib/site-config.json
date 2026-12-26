@@ -300,6 +300,17 @@
       "navLabel": "Constant Contact Pricing",
       "lastModified": "2026-12-21",
       "canonical": "/constant-contact-pricing/"
+    },
+    {
+      "path": "/email-marketing-budget/",
+      "contentKey": "email-marketing-budget",
+      "role": "guide",
+      "title": "Email Marketing Budget: How to Plan and Set One",
+      "description": "Plan an email marketing budget from your contact count and send volume. Use the calculator's dated costs, add headroom for overages, and re-check as your list grows.",
+      "index": true,
+      "navLabel": "Email marketing budget",
+      "lastModified": "2026-12-26",
+      "canonical": "/email-marketing-budget/"
     }
   ],
   "nav": [
@@ -322,6 +333,10 @@
     {
       "label": "Cost comparison",
       "href": "/email-marketing-cost-comparison/"
+    },
+    {
+      "label": "Email marketing budget",
+      "href": "/email-marketing-budget/"
     },
     {
       "label": "Mailchimp Alternatives",
