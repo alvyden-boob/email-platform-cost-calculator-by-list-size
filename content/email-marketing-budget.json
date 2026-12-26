@@ -1,0 +1,111 @@
+{
+  "title": "Email Marketing Budget: How to Plan and Set One",
+  "description": "Plan an email marketing budget from your contact count and send volume. Use the calculator's dated costs, add headroom for overages, and re-check as your list grows.",
+  "h1": "Email Marketing Budget: How to Plan and Set One",
+  "heroText": "An email marketing budget is a monthly and annual figure built from two inputs you already have — your contact count and your monthly email volume. Set it by running those numbers through the calculator on the home page, which prices Mailchimp, Brevo and Klaviyo from each vendor's own published prices, captured and dated, instead of from sticker figures guessed at second hand. This page walks the five steps: size the inputs, price them, add headroom for what sticker prices hide, choose a billing period, and set a re-check trigger so the budget stays true as your list grows.",
+  "ctas": [
+    {
+      "label": "Price my list now",
+      "href": "/#calculator",
+      "primary": true
+    },
+    {
+      "label": "See verified prices side by side",
+      "href": "/email-marketing-cost-comparison/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "quick-answer",
+      "title": "The short answer: two inputs, checked prices, one figure",
+      "body": "A defensible email marketing budget is not a round number picked from a blog post. It is a monthly figure and its annual equivalent, built from your contact count and your monthly send volume, then checked against what each platform actually charges at those numbers. The check matters because sticker prices mislead: contact tiers, free-plan cutoffs and overage terms mean the bill you are quoted rarely matches the bill you pay.\n\nThat is why every step below routes through the calculator rather than through published headline rates. The arithmetic is deterministic and shown, and each price it quotes is a dated capture of the vendor's own pricing page — so when you present the budget to a partner or a spreadsheet, every line can be traced to its source. The five steps take about fifteen minutes the first time and about five on every re-check."
+    },
+    {
+      "id": "step-1-size-the-inputs",
+      "title": "Step 1: Size the inputs before you price anything",
+      "body": "Write down three numbers before you touch a pricing page. Skipping this step is the most common budgeting mistake, because the numbers you guess tend to be the numbers that flatter the budget.",
+      "items": [
+        {
+          "title": "Your current contact count",
+          "body": "Use the stored-contacts figure from your platform's dashboard, not your active or engaged count. Plans meter stored contacts, and a list you have not cleaned in a while is usually larger than you think — this is the single input that moves the bill most."
+        },
+        {
+          "title": "Your monthly email volume",
+          "body": "Total sends across campaigns and automations in a typical month. One platform on this site, Brevo, prices by monthly send volume rather than contacts, so this input decides its ranking as much as your list size does."
+        },
+        {
+          "title": "A realistic twelve-month growth projection",
+          "body": "Estimate where the list lands in a year — signup rate minus churn, not a best case. Tier breaks and overage fees are what move the bill, so a budget set at today's contact count is a budget built to be broken by growth."
+        }
+      ]
+    },
+    {
+      "id": "step-2-price-it",
+      "title": "Step 2: Price it with the calculator",
+      "body": "Take your two current numbers to the calculator on the home page, enter contacts and monthly sends, and it returns a ranked receipt of monthly and annual costs for Mailchimp, Brevo and Klaviyo. Every figure on the receipt carries its capture date and a link to the vendor's own pricing page, so the budget is built on verifiable numbers rather than on a marketing page's rounded headline. Prices captured on 3 December 2026 back the three platforms' figures as of this writing, and the receipt states the date beside each line so you always know how fresh the number you are budgeting from is.\n\nThe receipt is not just a table of prices — it is the auditable core of your budget, and it works like this:",
+      "items": [
+        {
+          "title": "Worked example: inputs in",
+          "body": "A shop with 8,000 stored contacts sending about 24,000 emails a month enters those two numbers. No other input is needed — the calculator prices each platform's plans at that exact contact band and send volume."
+        },
+        {
+          "title": "The receipt out",
+          "body": "It returns a ranked list: each platform's monthly cost and its annual equivalent, computed from that vendor's published tiers. At this list size the shop is well past every free tier and into the paid plans — the entry paid band starts around $9–$25/month across platforms, with the largest self-serve plans topping out at $499/month — but the receipt gives the exact figure at 8,000 contacts, not a band."
+        },
+        {
+          "title": "The warnings beside it",
+          "body": "Where the real bill differs from the sticker price, the receipt says so — which platform bills overages, which pauses sending, which is running a limited-time promotion. Those warnings are inputs to the next step, not decoration."
+        }
+      ]
+    },
+    {
+      "id": "step-3-budget-headroom",
+      "title": "Step 3: Budget beyond the sticker price",
+      "body": "The calculator's figure is the honest core of the budget, but sticker prices hide four things that move the real bill. Set your budget line slightly above the calculated figure so the cushion is planned rather than absorbed as a surprise.",
+      "items": [
+        {
+          "title": "Free-plan cutoffs around 250 contacts",
+          "body": "The free tiers on the major platforms end at roughly 250 stored contacts. If your projection shows the list crossing that line, the budget's first month and its twelfth can differ by a whole plan price — budget from the paid figure the calculator returns, not from \"free\"."
+        },
+        {
+          "title": "Overage fees past plan limits",
+          "body": "Grow past your tier mid-cycle and most platforms bill the excess rather than wait for your next renewal. A cushion above the calculated figure is what keeps a growth month from becoming an unbudgeted invoice."
+        },
+        {
+          "title": "Mailchimp pausing sending",
+          "body": "Mailchimp does not always bill the excess — once overage limits are hit, it can pause your sending instead. A paused campaign is worse than an invoice, so the headroom you budget here buys deliverability of your schedule, not just price stability."
+        },
+        {
+          "title": "Promotions that expire",
+          "body": "Klaviyo's $1 first-month price is a limited-time promotional offer, not a plan rate. If your first invoice benefits from it, budget from the regular rate the calculator quotes — a promotion is not a run rate."
+        }
+      ]
+    },
+    {
+      "id": "step-4-billing-period",
+      "title": "Step 4: Choose the billing period deliberately",
+      "body": "Monthly versus annual billing is a real fork: most platforms discount the monthly rate when a year is paid up front, and the discount changes the yearly figure your budget states. Price both ways for the platforms you are considering before committing, because the annual saving is only real if the tier is right — paying annually for a tier you will outgrow in six months can cost more than staying monthly and stepping up.\n\nThe [email marketing cost comparison](/email-marketing-cost-comparison/) shows the verified, dated prices side by side for each platform, so the monthly-versus-annual decision is made from the same sourced arithmetic as the rest of the budget rather than from whichever checkout page you saw last. A practical rule: budget annually only where your growth projection keeps you inside the same contact tier for the year, and stay monthly where a tier break is likely."
+    },
+    {
+      "id": "step-5-recheck-trigger",
+      "title": "Step 5: Set a re-check trigger, not a one-off",
+      "body": "A budget is a figure with an expiry date. Two events invalidate it: your list passing a tier break, and a vendor changing its prices. Set both as triggers in your calendar now — when either fires, re-run the two inputs through the calculator and update the budget line; the whole re-check is a five-minute task, not a re-do.\n\nVendor price changes are the trigger you cannot predict, so the site maintains a price-change log that records each vendor's moves with dates. Checking it as part of the re-check means you learn the bill moved from a dated record rather than from a surprising invoice. This is also why every figure in your budget should keep its capture date: a budget line without a date is a number you cannot tell is stale."
+    },
+    {
+      "id": "scope-note",
+      "title": "What this budget covers — and what it does not",
+      "body": "Stated plainly so the budget is not quietly underfunded: these figures cover platform fees only. Agency retainers, content production — copy, design, photography — and legal sending obligations such as CAN-SPAM compliance sit outside the estimate entirely. If any of those apply to you, carry them as separate budget lines alongside the platform figure, and do not fold them into the calculator's number to make one tidy total; the platform figure is the line you can re-verify, and mixing unpriced work into it destroys that property."
+    },
+    {
+      "id": "where-next",
+      "title": "Where to go next",
+      "body": "Two pages on this site carry the rest. The [cost guide](/how-much-does-email-marketing-cost/) explains what drives the figures — contact tiers, send allowances, add-ons and annual billing — if you want the mechanics behind the receipt. The [comparison page](/email-marketing-cost-comparison/) shows the verified prices side by side when you are ready to commit to a platform and a billing period. One rule to carry with you: only quote platform prices the calculator or these pages state, with their capture dates attached — a budget built from dated, linked figures is one nobody has to take on faith."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the budget need a separate line for SMS?",
+      "answer": "Yes. SMS is priced separately from email on these platforms, so a plan that looks right for email can bill again for texts. The calculator prices email sending only — if you send text messages too, carry SMS as its own budget line rather than folding it into the platform figure."
+    }
+  ]
+}

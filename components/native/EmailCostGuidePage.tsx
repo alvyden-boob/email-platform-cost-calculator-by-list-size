@@ -270,6 +270,11 @@ export default function EmailCostGuidePage() {
                     </Link>
                   </li>
                   <li>
+                    <Link className="quiet-link" href="/email-marketing-budget/">
+                      Email marketing budget: how to plan and set one
+                    </Link>
+                  </li>
+                  <li>
                     <Link className="quiet-link" href="/email-marketing-cost-comparison/">
                       Email marketing cost comparison at your list size
                     </Link>
@@ -292,6 +297,11 @@ export default function EmailCostGuidePage() {
                 </ul>
               ) : (
                 <ul className="closing-links">
+                  <li>
+                    <Link className="quiet-link" href="/email-marketing-budget/">
+                      Email marketing budget: how to plan and set one
+                    </Link>
+                  </li>
                   <li>
                     <Link className="quiet-link" href="/email-marketing-cost-comparison/">
                       Email marketing cost comparison at your list size
