@@ -29,6 +29,11 @@
       }
     },
     {
+      "id": "pricing-overview",
+      "title": "Email marketing pricing: how the platforms actually price",
+      "body": "Email marketing pricing comes down to one question per platform: what does it meter? Mailchimp, Klaviyo, MailerLite and Kit price by stored contacts — your bill is set by the contact band your list falls into. Brevo prices by monthly send volume instead, which is why two platforms can rank differently for the same list, and why the order in the table above can flip as your sending grows. Every figure in the table above is dated to the vendor page it was read from — 3 December 2026 for Mailchimp, Brevo and Klaviyo, 9 December 2026 for MailerLite and Kit — so any number here can be checked against the page it was captured from. The calculator turns your contact count and monthly send volume into a dated monthly price on all five at once, computed from the same captured dataset the table uses."
+    },
+    {
       "id": "plan-includes",
       "title": "What each pricing plan actually includes",
       "body": "Email marketing pricing plans differ less in headline price than in what each tier actually meters. The entry paid plans on all five platforms include the email sending basics — campaigns, signup forms and core automations — and the free plans are built for very small lists: a hard cap of roughly 250 stored contacts on Mailchimp, Klaviyo and MailerLite, 10,000 subscribers on Kit's free plan, and a daily send limit on Brevo's. Three rules decide what \"free\" and \"cheap\" really include:",
@@ -167,6 +172,10 @@
     {
       "question": "What is the average cost of email marketing?",
       "answer": "For a starter list that has outgrown the free tier, the entry paid plans on the five platforms this page covers sit in the $9–$25/month band stated in the short answer above. There is no single average email marketing price, because contact count and send volume move every quote — so treat that band as the realistic starting cost of email marketing and run your exact numbers through the calculator at the top of this page."
+    },
+    {
+      "question": "What is the price of email marketing for a growing list?",
+      "answer": "Once a growing list outgrows every platform's free tier, the realistic starting point is the entry paid band already stated on this page — the $9–$25/month band in the short answer above — and from there contact count and send volume set the step-ups. For an exact figure at your list size, put both numbers into the calculator at the top of this page: it returns a dated monthly price for each of the five platforms."
     },
     {
       "question": "Are free plans good enough?",
