@@ -1,4 +1,4 @@
-// Dated pricing model for the five covered platforms. Every figure traces to
+// Dated pricing model for the seven covered platforms. Every figure traces to
 // the vendor's own published pricing page:
 // - Mailchimp: mailchimp.com/pricing/ captured 2 December 2026; the free
 //   limit was re-checked against the live page on 3 December 2026 and
@@ -15,6 +15,12 @@
 //   page renders tier prices in a JavaScript slider, so its dollar figures
 //   are anchored to two independent August-2026 reviews and every Kit paid
 //   quote carries the estimate stamp.
+// - ActiveCampaign: month-to-month ladder read off ActiveCampaign's own
+//   pricing tool on 21 December 2026 (sidebysend.com/activecampaign-pricing),
+//   eight list sizes, Starter/Plus/Pro.
+// - Constant Contact: fee-schedule ladder recorded 21 December 2026
+//   (sidebysend.com/constant-contact-pricing), eight list sizes,
+//   Lite/Standard/Premium.
 import { brevoPick, type BrevoQuoteData } from "./brevo-catalog";
 import { mailerlitePick, MAILERLITE_FREE, type MailerLiteQuoteData } from "./mailerlite-catalog";
 import { kitPick, KIT_FREE, type KitQuoteData } from "./kit-catalog";
@@ -24,6 +30,8 @@ export const BREVO = "Brevo";
 export const KLAVIYO = "Klaviyo";
 export const MAILERLITE = "MailerLite";
 export const KIT = "Kit";
+export const ACTIVECAMPAIGN = "ActiveCampaign";
+export const CONSTANT_CONTACT = "Constant Contact";
 
 /** The capture sweep the capture table cites (baseline 2 Dec, re-checked). */
 export const CAPTURED_AT = "2026-12-03";
@@ -32,8 +40,8 @@ export const CAPTURED_AT_SECOND = "2026-12-09";
 /** The date the receipt head prints. */
 export const CAPTURED_ON_LABEL = "3 Dec 2026";
 export const CAPTURED_ON_LABEL_SECOND = "9 Dec 2026";
-/** The receipt head covers both sweeps. */
-export const CAPTURED_ON_HEAD_LABEL = "3 & 9 Dec 2026";
+/** The receipt head covers all three sweeps. */
+export const CAPTURED_ON_HEAD_LABEL = "3, 9 & 21 Dec 2026";
 const CHECKED_STAMP = "checked 3 Dec";
 const CHECKED_STAMP_SECOND = "checked 9 Dec";
 
@@ -370,6 +378,154 @@ function kitLine(data: KitQuoteData): QuoteLine {
   };
 }
 
+/* ---------- ActiveCampaign & Constant Contact — the 21 December 2026 capture ---------- */
+
+export type LadderStep = { contacts: number; prices: [number | null, number | null, number | null] };
+
+export const ACTIVECAMPAIGN_PLANS = ["Starter", "Plus", "Pro"] as const;
+export const CONSTANT_CONTACT_PLANS = ["Lite", "Standard", "Premium"] as const;
+/** Both ladders were read on the same day, from each vendor's own pricing tool. */
+export const LADDER_CAPTURED_AT = "2026-12-21";
+export const LADDER_CAPTURED_LABEL = "21 Dec 2026";
+const LADDER_STAMP = "checked 21 Dec";
+const LADDER_ANNUAL_NOTE_AC =
+  "Annual billing runs lower at published points (Starter is $15 a month at 1,000 contacts billed yearly); the yearly figure here is month-to-month × 12.";
+const LADDER_ANNUAL_NOTE_CC =
+  "Annual billing takes 15% off the monthly fee (Lite at 500 contacts: $10.20 a month paid yearly); the yearly figure here is month-to-month × 12.";
+
+/** ActiveCampaign month-to-month, read off its own pricing tool 21 December 2026. */
+export const ACTIVECAMPAIGN_LADDER: LadderStep[] = [
+  { contacts: 500, prices: [19, 59, 99] },
+  { contacts: 1_000, prices: [19, 59, 99] },
+  { contacts: 2_500, prices: [49, 119, 189] },
+  { contacts: 5_000, prices: [99, 179, 259] },
+  { contacts: 10_000, prices: [189, 239, 469] },
+  { contacts: 25_000, prices: [489, 489, 789] },
+  { contacts: 50_000, prices: [null, 759, 1_209] },
+];
+
+/** Constant Contact's recorded fee schedule, read 21 December 2026. */
+export const CONSTANT_CONTACT_LADDER: LadderStep[] = [
+  { contacts: 500, prices: [12, 35, 80] },
+  { contacts: 1_000, prices: [30, 55, 110] },
+  { contacts: 2_500, prices: [50, 75, 150] },
+  { contacts: 5_000, prices: [80, 110, 200] },
+  { contacts: 10_000, prices: [120, 160, 275] },
+  { contacts: 25_000, prices: [280, 310, 425] },
+  { contacts: 50_000, prices: [430, 460, 575] },
+];
+
+/** The smallest recorded step that covers the list, or the last one when the ladder ends first. */
+function ladderStepFor(ladder: LadderStep[], contacts: number): { step: LadderStep; beyond: boolean } {
+  const fit = ladder.find((entry) => entry.contacts >= contacts);
+  if (fit) return { step: fit, beyond: false };
+  return { step: ladder[ladder.length - 1], beyond: true };
+}
+
+/** One plan at one step of a captured ladder (null = the vendor publishes no price there). */
+export function ladderPlanPrice(
+  ladder: LadderStep[],
+  planIndex: number,
+  contacts: number,
+): { monthly: number | null; step: LadderStep; beyond: boolean } {
+  const { step, beyond } = ladderStepFor(ladder, contacts);
+  return { monthly: step.prices[planIndex], step, beyond };
+}
+
+/** Entry (cheapest priced) plan at the visitor's list size — the receipt's ActiveCampaign line. */
+export function activecampaignQuote(contacts: number): QuoteLine {
+  const c = Math.max(0, Math.floor(contacts));
+  const { step, beyond } = ladderStepFor(ACTIVECAMPAIGN_LADDER, c);
+  const entryIndex = step.prices.findIndex((price) => price !== null);
+  const plan = ACTIVECAMPAIGN_PLANS[entryIndex];
+  const monthly = step.prices[entryIndex] as number;
+  const bumped = !beyond && step.contacts > c;
+  const notes: string[] = [];
+  if (beyond) {
+    notes.push(
+      "Your list is past the published ladder: above 50,000 contacts ActiveCampaign quotes custom plans. This is the last published price (Plus at 50,000 contacts), not a quote for your size.",
+    );
+  } else if (entryIndex > 0) {
+    notes.push("Starter is not available past 25,000 contacts, so the entry plan at this size is Plus.");
+  }
+  if (bumped) {
+    notes.push(
+      `Your list sits between published sizes; ActiveCampaign bills the next size up (${step.contacts.toLocaleString("en-US")} contacts).`,
+    );
+  }
+  notes.push(LADDER_ANNUAL_NOTE_AC);
+  notes.push(
+    "For accounts opened on or after 3 November 2025, ActiveCampaign bills every contact in the account — unsubscribed and bounced included; older accounts are billed on active contacts only.",
+  );
+  return {
+    vendor: ACTIVECAMPAIGN,
+    plan: beyond ? `${plan} — last published price` : plan,
+    monthly,
+    yearly: monthly * 12,
+    annualCaptured: false,
+    approximate: bumped || beyond,
+    beyondCapture: beyond,
+    stamps: beyond
+      ? ["estimate", "confirm at checkout", LADDER_STAMP]
+      : bumped
+        ? ["estimate", LADDER_STAMP]
+        : [LADDER_STAMP],
+    warning: bumped
+      ? `Your list pays the next size up: the ${step.contacts.toLocaleString("en-US")}-contact step.`
+      : undefined,
+    notes,
+    capturedOn: LADDER_CAPTURED_LABEL,
+    basis: "contacts",
+  };
+}
+
+/** The receipt's Constant Contact line: Lite, the entry plan, on the recorded schedule. */
+export function constantContactQuote(contacts: number): QuoteLine {
+  const c = Math.max(0, Math.floor(contacts));
+  const { step, beyond } = ladderStepFor(CONSTANT_CONTACT_LADDER, c);
+  const monthly = step.prices[0] as number;
+  const bumped = !beyond && step.contacts > c;
+  const notes: string[] = [];
+  if (beyond) {
+    notes.push(
+      'Past the recorded ladder Constant Contact shows "Contact Sales" instead of a price. This is the last recorded step (50,000 contacts), not your price.',
+    );
+  }
+  if (bumped && step.contacts === 25_000) {
+    notes.push(
+      "The schedule publishes no band for 10,001–20,000 contacts, so the next recorded band (25,000) applies.",
+    );
+  } else if (bumped) {
+    notes.push(
+      `Between two recorded sizes a list pays the next size up: the ${step.contacts.toLocaleString("en-US")}-contact band.`,
+    );
+  }
+  notes.push(LADDER_ANNUAL_NOTE_CC);
+  notes.push(
+    "Sends: about 10× your contacts on Lite, 12× on Standard and 24× on Premium, with 500 SMS messages included on Premium.",
+  );
+  return {
+    vendor: CONSTANT_CONTACT,
+    plan: beyond ? "Lite — last recorded step (50,000 contacts)" : "Lite",
+    monthly,
+    yearly: monthly * 12,
+    annualCaptured: false,
+    approximate: bumped || beyond,
+    beyondCapture: beyond,
+    stamps: beyond
+      ? ["estimate", "confirm at checkout", LADDER_STAMP]
+      : bumped
+        ? ["estimate", LADDER_STAMP]
+        : [LADDER_STAMP],
+    warning: bumped
+      ? `Your list pays the next size up: the ${step.contacts.toLocaleString("en-US")}-contact band.`
+      : undefined,
+    notes,
+    capturedOn: LADDER_CAPTURED_LABEL,
+    basis: "billable contacts",
+  };
+}
+
 /* ---------- the receipt ---------- */
 
 export function buildQuotes(contacts: number | null, sends: number | null, options?: { sms?: boolean }): Receipt {
@@ -425,6 +581,12 @@ export const CAPTURE_TABLE = [
   { vendor: KIT, item: "Free (Newsletter) — 10,000 subscribers, sends uncapped", monthly: "$0", yearly: "$0" },
   { vendor: KIT, item: "Creator — 10,000-subscriber step", monthly: "$139.00", yearly: "$1,668 (monthly × 12)" },
   { vendor: KIT, item: "Creator — 25,000-subscriber step", monthly: "$199.00", yearly: "$2,388 (monthly × 12)" },
+  { vendor: ACTIVECAMPAIGN, item: "Starter — 1,000 contacts (month-to-month)", monthly: "$19.00", yearly: "$228 (monthly × 12)" },
+  { vendor: ACTIVECAMPAIGN, item: "Starter — 10,000 contacts (month-to-month)", monthly: "$189.00", yearly: "$2,268 (monthly × 12)" },
+  { vendor: ACTIVECAMPAIGN, item: "Plus — 1,000 contacts (month-to-month)", monthly: "$59.00", yearly: "$708 (monthly × 12)" },
+  { vendor: CONSTANT_CONTACT, item: "Lite — 500 contacts (month-to-month)", monthly: "$12.00", yearly: "$144 (monthly × 12)" },
+  { vendor: CONSTANT_CONTACT, item: "Lite — 10,000 contacts (month-to-month)", monthly: "$120.00", yearly: "$1,440 (monthly × 12)" },
+  { vendor: CONSTANT_CONTACT, item: "Standard — 500 contacts (month-to-month)", monthly: "$35.00", yearly: "$420 (monthly × 12)" },
 ];
 
 export const rateCaptures = [
@@ -462,6 +624,20 @@ export const rateCaptures = [
     checkedOn: CAPTURED_AT_SECOND,
     blurb:
       "Plan structure from Kit's pricing page; tier dollar figures are anchored to two independent August-2026 reviews because Kit's page renders prices in a JavaScript slider — checkout confirms the exact step.",
+  },
+  {
+    vendor: ACTIVECAMPAIGN,
+    sourceUrl: "https://sidebysend.com/activecampaign-pricing",
+    checkedOn: LADDER_CAPTURED_AT,
+    blurb:
+      "Month-to-month ladder read off ActiveCampaign's own pricing tool on 21 December 2026: eight list sizes, Starter/Plus/Pro; Starter ends at 25,000 contacts and every plan above 50,000 is quoted by sales.",
+  },
+  {
+    vendor: CONSTANT_CONTACT,
+    sourceUrl: "https://sidebysend.com/constant-contact-pricing",
+    checkedOn: LADDER_CAPTURED_AT,
+    blurb:
+      "Fee-schedule ladder recorded 21 December 2026: eight list sizes, Lite/Standard/Premium; annual billing takes 15% off the monthly fee.",
   },
 ];
 

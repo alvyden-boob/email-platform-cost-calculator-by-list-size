@@ -25,6 +25,11 @@ const MAILCHIMP_SOURCE_URL =
 
 const EXAMPLE = { contacts: "12,500", sends: "10,000" };
 
+// The sample outcome sits in the receipt before any run: the real estimate for
+// the example's numbers, produced by the same mailchimpQuote the button runs,
+// so what the visitor sees is exactly what "Try an example" reproduces.
+const SAMPLE_QUOTE = mailchimpQuote(12500, 10000, false);
+
 function parseCount(raw: string): number | null {
   const value = Number(raw.replace(/,/g, "").trim());
   return Number.isFinite(value) && value >= 0 && Number.isInteger(value) ? value : null;
@@ -39,6 +44,7 @@ export default function MailchimpQuote() {
 
   const contactsInvalid = dataState === "validation_error" && parseCount(contacts) === null;
   const sendsInvalid = dataState === "validation_error" && parseCount(sends) === null;
+  const inputsReady = parseCount(contacts) !== null && parseCount(sends) !== null;
 
   function calculate(contactsRaw = contacts, sendsRaw = sends): void {
     const contactsValue = parseCount(contactsRaw);
@@ -46,6 +52,10 @@ export default function MailchimpQuote() {
     if (contactsValue === null || sendsValue === null) {
       setError("Enter your contact count and your monthly email volume as whole numbers.");
       setDataState("validation_error");
+      (contactsValue === null
+        ? document.getElementById("mc-contacts")
+        : document.getElementById("mc-sends")
+      )?.focus();
       return;
     }
     if (contactsValue > CONTACTS_MAX || sendsValue > SENDS_MAX) {
@@ -112,8 +122,13 @@ export default function MailchimpQuote() {
             />
             <p className="field-hint">Sends set the tier cap, not the bill.</p>
           </div>
-          <button type="submit" className="btn btn--primary btn--big" data-jtbd-action="calculate">
-            Calculate my Mailchimp cost
+          <button
+            type="submit"
+            className="btn btn--primary btn--big"
+            data-jtbd-action="calculate"
+            aria-disabled={inputsReady ? undefined : true}
+          >
+            {inputsReady ? "Calculate my Mailchimp cost" : "Enter both numbers first"}
           </button>
           <p className="tool__example">
             <button
@@ -203,10 +218,13 @@ export default function MailchimpQuote() {
                 {error}
               </p>
             ) : (
-              <p className="receipt__empty">
-                Enter your contact count and monthly email volume to see the Mailchimp tier you
-                land on, its monthly and yearly figure, and the capture date beside them.
-              </p>
+              <div data-shipsite-sample="">
+                <SampleReceipt quote={SAMPLE_QUOTE} />
+                <p className="receipt__empty">
+                  Sample estimate for 12,500 contacts and 10,000 emails a month. Press “Try an
+                  example” to load it, or enter your own numbers.
+                </p>
+              </div>
             )}
           </div>
         )}
@@ -216,5 +234,48 @@ export default function MailchimpQuote() {
         — your numbers never leave this page.
       </p>
     </section>
+  );
+}
+
+// The pre-run receipt body: the example's real estimate, rendered by the same
+// function the live receipt uses, so the sample matches the tool's answer.
+function SampleReceipt({ quote }: { quote: QuoteLine }) {
+  return (
+    <div className="receipt__body">
+      <ol className="receipt__rows">
+        <li className="receipt-row">
+          <div className="receipt-row__main">
+            <span className="receipt-row__vendor">{quote.vendor}</span>
+            <span className="receipt-row__plan">{quote.plan} plan</span>
+            {quote.warning ? (
+              <span className="receipt-row__warn">{quote.warning}</span>
+            ) : null}
+          </div>
+          <span className="receipt-row__leader" aria-hidden="true" />
+          <div className="receipt-row__figures">
+            <span className="receipt-row__amount">
+              {formatPrice(quote.monthly, "USD", "en")}
+              <small>/mo</small>
+            </span>{" "}
+            <span className="receipt-row__amount">
+              {formatPrice(quote.yearly, "USD", "en")}
+              <small>/yr</small>
+            </span>
+            <span className="receipt-row__stamps">
+              {quote.stamps.map((stamp) => (
+                <span className="stamp" key={stamp}>
+                  {stamp}
+                </span>
+              ))}
+            </span>
+          </div>
+        </li>
+      </ol>
+      <p className="receipt__method">
+        <span className="receipt__method-label">Basis: </span>
+        {quote.basis} — the yearly figure is twelve monthly bills; Mailchimp publishes no annual
+        price.
+      </p>
+    </div>
   );
 }

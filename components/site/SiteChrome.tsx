@@ -4,16 +4,28 @@
 // The header is a client component because aria-current needs the live
 // pathname (usePathname); pages hand the site config in as a prop - a client
 // component never imports lib/site-config itself. The look lives in the
-// site's recipe sheet (components/native/recipe-styles.ts); this file only
-// carries the structure and the config's data.
+// site's own stylesheet (app/globals.css) and the design recipe
+// (components/native/recipe-styles.ts); this file carries the structure and
+// the config's data.
 //
-// Header: brand on the left, the nav grouped close together. Footer: the
-// config's groups, the provenance note, and the Free-plan link home.
-// This launch state is free-first: use needs no account and nothing is sold,
-// so the header carries no sign-in control and the pricing page no checkout.
+// Header: brand on the left, the nav grouped close together (config.nav
+// first, then the config's nav groups), the calculator CTA, then the
+// platform account area at the header's right end. On a phone the links
+// move into a drawer behind the Menu button so the header stays one short
+// row, with the account area listed there too. Footer: the config's
+// groups, the provenance note, and the Free-plan link home.
+// This launch state is free-first: the calculator runs with no account and
+// nothing is sold yet. <AccountArea /> is platform chrome: it only links
+// once sign-in is ready on the Worker and shows "Sign-in coming soon"
+// until then; the pricing page's paid plans are marked coming soon with
+// their dormant checkout links (data-shipsite-checkout), never a button
+// that buys. Owner decision 2026-12-09 (permanent all-free launch) stands:
+// the calculator itself is client-side (P42) and registration-free.
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { AccountArea } from "../AccountArea";
 import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 
@@ -27,6 +39,27 @@ export function SiteHeader({ config, currentPath }: SiteHeaderProps) {
   const pathname = usePathname();
   const path = currentPath ?? pathname ?? "/";
   const t = uiStringsFor(config.language);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const navItems: { label: string; href: string }[] = [
+    ...config.nav,
+    ...(config.navGroups ?? []).flatMap((group) => group.items),
+  ];
+
+  const renderLink = (item: { label: string; href: string }) => {
+    const current =
+      path === item.href || (item.href !== "/" && path.startsWith(item.href));
+    return (
+      <Link
+        key={item.href}
+        href={item.href}
+        className="nav-link"
+        aria-current={current ? "page" : undefined}
+      >
+        {item.label}
+      </Link>
+    );
+  };
+
   return (
     <>
       <a className="skip-link" href="#main">
@@ -39,21 +72,33 @@ export function SiteHeader({ config, currentPath }: SiteHeaderProps) {
             <span>{config.brandName}</span>
           </Link>
           <nav className="main-nav" aria-label={t.navLabel}>
-            {config.nav.map((item) => {
-              const current =
-                path === item.href || (item.href !== "/" && path.startsWith(item.href));
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="nav-link"
-                  aria-current={current ? "page" : undefined}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
+            {navItems.map(renderLink)}
           </nav>
+          <Link
+            href="/#calculator"
+            className="btn btn--primary site-header__cta"
+            data-shipsite-cta="header_calculator"
+          >
+            {t.headerCta}
+          </Link>
+          <AccountArea pricingHref="/pricing/" />
+          <button
+            type="button"
+            className="menu-button"
+            aria-expanded={menuOpen}
+            aria-controls="site-menu"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? t.menuCloseLabel : t.menuOpenLabel}
+          </button>
+        </div>
+        <div className="site-header__drawer" id="site-menu" hidden={!menuOpen}>
+          <nav className="container site-header__drawer-nav" aria-label={t.navLabel}>
+            {navItems.map(renderLink)}
+          </nav>
+          <div className="container site-header__drawer-account">
+            <AccountArea layout="list" pricingHref="/pricing/" />
+          </div>
         </div>
       </header>
     </>

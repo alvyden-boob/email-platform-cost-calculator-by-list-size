@@ -1,17 +1,17 @@
 "use client";
 
-// The three-platform preset quote tool for /klaviyo-pricing/ — the frozen
-// copy's calculator section promises it: Klaviyo, Mailchimp and Brevo priced
-// together at the visitor's own numbers. Same dated arithmetic as the hub
-// calculator (lib/rates.ts, buildQuotes) and the same tool classes and states
-// as the Mailchimp preset — no new look, no new dependency. The typed numbers
-// are held in their own state and are never reset by another action on the
-// page (the input-reset trap from the hub calculator must not come back here).
+// The three-platform preset quote tool for /klaviyo-pricing/ — the approved
+// copy's calculator promise: Klaviyo, Mailchimp and Brevo priced together at
+// the visitor's own numbers. Same dated arithmetic as the hub calculator
+// (lib/rates.ts, buildQuotes) and the same tool classes and states as the
+// Mailchimp and ladder presets: empty -> sample -> result, or validation_error.
+// The typed numbers live in their own state and are never reset by another
+// action on the page (the input-reset trap from the hub calculator must not
+// come back here).
 
 import { useState } from "react";
 import Link from "next/link";
 import {
-  CAPTURED_AT,
   CONTACTS_MAX,
   SENDS_MAX,
   buildQuotes,
@@ -24,21 +24,80 @@ const PRESET_VENDORS = ["Klaviyo", "Mailchimp", "Brevo"];
 
 const EXAMPLE = { contacts: "12,500", sends: "10,000" };
 
-const CAPTURED_LABEL = new Date(`${CAPTURED_AT}T00:00:00Z`).toLocaleDateString("en-GB", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-  timeZone: "UTC",
-});
+// The sample outcome sits in the receipt before any run: the real estimate for
+// the example's numbers, produced by the same buildQuotes path the button
+// runs, so what the visitor sees is exactly what "Try an example" reproduces.
+const SAMPLE_RECEIPT = presetQuotes(buildQuotes(12_500, 10_000));
+
+function presetQuotes(receipt: { lines: QuoteLine[] }): QuoteLine[] {
+  return receipt.lines
+    .filter((line) => PRESET_VENDORS.includes(line.vendor))
+    .sort((a, b) => a.monthly - b.monthly);
+}
 
 function parseCount(raw: string): number | null {
   const value = Number(raw.replace(/,/g, "").trim());
   return Number.isFinite(value) && value >= 0 && Number.isInteger(value) ? value : null;
 }
 
+// One receipt row, shared by the live estimate and the sample: the vendor
+// (linked to its own pricing page, nofollow sponsored), its plan, the warn
+// when the platform bills on a different lever, the dotted leader, and the
+// month and year figures with their stamps and notes.
+function QuoteLines({ lines }: { lines: QuoteLine[] }) {
+  return (
+    <ol className="receipt__rows">
+      {lines.map((line) => (
+        <li className="receipt-row" key={line.vendor}>
+          <div className="receipt-row__main">
+            <span className="receipt-row__vendor">
+              <a href={PRICING_URLS[line.vendor]} target="_blank" rel="nofollow sponsored noopener">
+                {line.vendor}
+              </a>
+            </span>
+            <span className="receipt-row__plan">{line.plan} plan</span>
+            {line.warning ? <span className="receipt-row__warn">{line.warning}</span> : null}
+          </div>
+          <span className="receipt-row__leader" aria-hidden="true" />
+          <div className="receipt-row__figures">
+            <span className="receipt-row__amount">
+              {formatPrice(line.monthly, "USD", "en")}
+              <small>/mo</small>
+            </span>{" "}
+            <span className="receipt-row__amount">
+              {formatPrice(line.yearly, "USD", "en")}
+              <small>/yr</small>
+            </span>
+            <span className="receipt-row__stamps">
+              {line.stamps.map((stamp) => (
+                <span className="stamp" key={stamp}>
+                  {stamp}
+                </span>
+              ))}
+            </span>
+          </div>
+          {line.notes.length ? (
+            <ul className="receipt__notices" aria-label={`Notes on the ${line.vendor} figure`}>
+              {line.notes.map((note) => (
+                <li key={note}>{note}</li>
+              ))}
+            </ul>
+          ) : null}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function receiptMethod(lines: QuoteLine[]): string {
+  return `${lines
+    .map((line) => `${line.vendor} — ${line.basis}`)
+    .join("; ")}. Ranked cheapest first; every row stamps its own check date.`;
+}
+
 export default function KlaviyoQuote() {
-  const [contacts, setContacts] = useState("2,500");
-  const [sends, setSends] = useState("2,000");
+  const [contacts, setContacts] = useState("");
+  const [sends, setSends] = useState("");
   const [lines, setLines] = useState<QuoteLine[] | null>(null);
   const [notices, setNotices] = useState<string[]>([]);
   const [error, setError] = useState("");
@@ -46,6 +105,7 @@ export default function KlaviyoQuote() {
 
   const contactsInvalid = dataState === "validation_error" && parseCount(contacts) === null;
   const sendsInvalid = dataState === "validation_error" && parseCount(sends) === null;
+  const inputsReady = parseCount(contacts) !== null && parseCount(sends) !== null;
 
   function calculate(contactsRaw = contacts, sendsRaw = sends): void {
     const contactsValue = parseCount(contactsRaw);
@@ -53,6 +113,10 @@ export default function KlaviyoQuote() {
     if (contactsValue === null || sendsValue === null) {
       setError("Enter your contact count and your monthly email volume as whole numbers.");
       setDataState("validation_error");
+      (contactsValue === null
+        ? document.getElementById("kq-contacts")
+        : document.getElementById("kq-sends")
+      )?.focus();
       return;
     }
     if (contactsValue > CONTACTS_MAX || sendsValue > SENDS_MAX) {
@@ -64,11 +128,7 @@ export default function KlaviyoQuote() {
     }
     setError("");
     const receipt = buildQuotes(contactsValue, sendsValue);
-    setLines(
-      receipt.lines
-        .filter((line) => PRESET_VENDORS.includes(line.vendor))
-        .sort((a, b) => a.monthly - b.monthly),
-    );
+    setLines(presetQuotes(receipt));
     setNotices(receipt.notices);
     setDataState("result");
   }
@@ -129,8 +189,13 @@ export default function KlaviyoQuote() {
               Sends set the tier caps and Brevo&apos;s volume band, not Klaviyo&apos;s bill.
             </p>
           </div>
-          <button type="submit" className="btn btn--primary btn--big" data-jtbd-action="calculate">
-            Price Klaviyo, Mailchimp and Brevo
+          <button
+            type="submit"
+            className="btn btn--primary btn--big"
+            data-jtbd-action="calculate"
+            aria-disabled={inputsReady ? undefined : true}
+          >
+            {inputsReady ? "Price Klaviyo, Mailchimp and Brevo" : "Enter both numbers first"}
           </button>
           <p className="tool__example">
             <button
@@ -158,62 +223,15 @@ export default function KlaviyoQuote() {
             <div className="receipt__head">
               <p className="receipt__title">Your three-platform estimate</p>
               <p className="receipt__checked">
-                Captured {CAPTURED_LABEL} from each vendor&apos;s own pricing page, linked in its
-                row.
+                Each figure was read from its vendor&apos;s own pricing page, linked in its row,
+                with the check date stamped beside it.
               </p>
             </div>
             <div className="receipt__body" aria-live="polite">
-              <ol className="receipt__rows">
-                {lines.map((line) => (
-                  <li className="receipt-row" key={line.vendor}>
-                    <div className="receipt-row__main">
-                      <span className="receipt-row__vendor">
-                        <a
-                          href={PRICING_URLS[line.vendor]}
-                          target="_blank"
-                          rel="nofollow sponsored noopener"
-                        >
-                          {line.vendor}
-                        </a>
-                      </span>
-                      <span className="receipt-row__plan">{line.plan} plan</span>
-                      {line.warning ? (
-                        <span className="receipt-row__warn">{line.warning}</span>
-                      ) : null}
-                    </div>
-                    <span className="receipt-row__leader" aria-hidden="true" />
-                    <div className="receipt-row__figures">
-                      <span className="receipt-row__amount">
-                        {formatPrice(line.monthly, "USD", "en")}
-                        <small>/mo</small>
-                      </span>{" "}
-                      <span className="receipt-row__amount">
-                        {formatPrice(line.yearly, "USD", "en")}
-                        <small>/yr</small>
-                      </span>
-                      <span className="receipt-row__stamps">
-                        {line.stamps.map((stamp) => (
-                          <span className="stamp" key={stamp}>
-                            {stamp}
-                          </span>
-                        ))}
-                      </span>
-                    </div>
-                    {line.notes.length ? (
-                      <ul className="receipt__notices" aria-label={`Notes on the ${line.vendor} figure`}>
-                        {line.notes.map((note) => (
-                          <li key={note}>{note}</li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </li>
-                ))}
-              </ol>
+              <QuoteLines lines={lines} />
               <p className="receipt__method">
                 <span className="receipt__method-label">Basis: </span>
-                {lines.map((line) => `${line.vendor} — ${line.basis}`).join("; ")}. Ranked cheapest
-                first; the yearly figure is twelve monthly bills where the vendor publishes no
-                annual price.
+                {receiptMethod(lines)}
               </p>
               {notices.length ? (
                 <ul className="receipt__notices" aria-label="Notes on these figures">
@@ -236,21 +254,38 @@ export default function KlaviyoQuote() {
                 {error}
               </p>
             ) : (
-              <p className="receipt__empty">
-                Enter your contact count and monthly email volume to see what Klaviyo, Mailchimp and
-                Brevo would each charge you, ranked cheapest first, with the capture date beside
-                every figure.
-              </p>
+              <div data-shipsite-sample="">
+                <SampleReceipt />
+                <p className="receipt__empty">
+                  Sample estimate for {EXAMPLE.contacts} contacts and {EXAMPLE.sends} emails a
+                  month, priced by the same captured tiers. Press “Try an example” to load it, or
+                  enter your own numbers.
+                </p>
+              </div>
             )}
           </div>
         )}
       </div>
       <p className="muted receipt__usage">
-        Estimated in your browser from the dataset captured{" "}
-        <time dateTime={CAPTURED_AT}>{CAPTURED_LABEL}</time> — your numbers never leave this page.
-        For all five platforms at once, use the{" "}
+        Estimated in your browser from each vendor&apos;s own published rates — your numbers never
+        leave this page. For all five platforms at once, use the{" "}
         <Link href="/">email marketing cost calculator</Link>.
       </p>
     </section>
+  );
+}
+
+// The pre-run receipt body: the example's real estimate, rendered from the
+// same QuoteLines the live receipt uses, so the sample matches the tool's
+// answer exactly.
+function SampleReceipt() {
+  return (
+    <div className="receipt__body">
+      <QuoteLines lines={SAMPLE_RECEIPT} />
+      <p className="receipt__method">
+        <span className="receipt__method-label">Basis: </span>
+        {receiptMethod(SAMPLE_RECEIPT)}
+      </p>
+    </div>
   );
 }

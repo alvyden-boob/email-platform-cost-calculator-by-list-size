@@ -357,18 +357,20 @@ export default function HomePage() {
           <div className="home-top">
             <div className="home-head">
               <h1 className="home-title">{content.h1}</h1>
+            </div>
+            <section className="home-tool" id="calculator">
+              <CostCalculator strings={t} language={config.language} />
+            </section>
+            <div className="home-after">
+              <p className="lead home-lede">{renderRich(heroLede)}</p>
+              <p className="muted home-updated">
+                Last checked <time dateTime={CAPTURED_AT}>3 December 2026</time> — rates
+                updated when the site is rebuilt, straight from each vendor's pricing page.
+              </p>
               {content.heroHint ? (
                 <p className="muted small home-hero-hint">{renderRich(content.heroHint)}</p>
               ) : null}
             </div>
-            <p className="lead home-lede">{renderRich(heroLede)}</p>
-            <p className="muted home-updated">
-              Last checked <time dateTime={CAPTURED_AT}>3 December 2026</time> — rates
-              updated when the site is rebuilt, straight from each vendor's pricing page.
-            </p>
-            <section className="home-tool" id="calculator">
-              <CostCalculator strings={t} language={config.language} />
-            </section>
             {calculator?.body ? (
               <p className="muted prose-measure home-calculator-note">{renderRich(calculator.body)}</p>
             ) : null}

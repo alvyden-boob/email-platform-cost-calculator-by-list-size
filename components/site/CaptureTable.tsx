@@ -1,17 +1,32 @@
-"use client";
+// Dated capture tables, two shapes in one file:
+// 1. CaptureTable (named export) — the updates log's dataset table: plain
+//    columns and string rows with one lastCheckedAt, sources listed beside
+//    the date. UpdatesPage renders CAPTURE_TABLE through it.
+// 2. CaptureDataTable (default export) — a table straight from an approved
+//    copy `table` field (caption, columns, rows with status/sourceUrl,
+//    lastCheckedAt). It renders the caption, marks unconfirmed rows, can pick
+//    out the cheapest dollar cell in each row (markCheapest), stamps
+//    verified/derived cells, and adds one provenance line under the table:
+//    the row source links, plus the checked date stated once (pass
+//    dateInCaption when the caption already carries the date).
+// Both scroll inside their own box on a phone. Server component, no state.
 
-// The dated capture table: the site's own table of per-vendor pricing
-// captures, searchable through the pricing-captures capability's
-// dataset-query operation. The rows are already published on this page; the
-// runner only filters them. Every word the table itself prints comes from
-// ui-strings; the data comes from the approved copy.
+import { Fragment } from "react";
+import { uiStringsFor } from "../../lib/ui-strings";
 
-import { Fragment, useEffect, useState } from "react";
-import { capabilityContracts, capabilityRunners } from "../../lib/capabilities";
-import { formatMessage, type UiStrings } from "../../lib/ui-strings";
+type CaptureRow = {
+  cells: string[];
+  status?: string;
+  observedAt?: string;
+  sourceUrl?: string;
+};
 
-const CONTRACT = capabilityContracts.find((contract) => contract.id === "pricing-captures");
-const FALLBACK_PARAMS: Record<string, string | number | boolean | string[]> = { pageSize: 50 };
+export type CaptureTableData = {
+  caption: string;
+  columns: string[];
+  rows: CaptureRow[];
+  lastCheckedAt: string;
+};
 
 export type CaptureDataset = {
   columns: string[];
@@ -19,164 +34,183 @@ export type CaptureDataset = {
   lastCheckedAt: string;
 };
 
-type FilteredTable = { columns: string[]; rows: { cells: string[] }[]; total: number };
-
 function humanDate(iso: string): string {
-  const d = new Date(`${iso}T00:00:00Z`);
-  return d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 }
 
-export function CaptureTable({
-  dataset,
-  strings: t,
-  sources,
-}: {
+function hostLabel(href: string): string {
+  try {
+    return new URL(href).hostname.replace(/^www\./, "");
+  } catch {
+    return href;
+  }
+}
+
+function parseDollars(cell: string): number | null {
+  const match = /^\$(\d[\d,]*(?:\.\d+)?)/.exec(cell.trim());
+  return match ? Number(match[1].replace(/,/g, "")) : null;
+}
+
+/* ---- The updates log's dataset table (UpdatesPage's CaptureTable) ---- */
+
+export function CaptureTable(props: {
   dataset: CaptureDataset;
-  strings: UiStrings;
+  strings?: ReturnType<typeof uiStringsFor>;
   sources?: { label: string; href: string }[];
 }) {
-  // The table settles synchronously from the published dataset: the rows are
-  // already on the page, so the first render is the success state with every
-  // capture shown — no post-mount round trip before the tool is usable.
-  const [query, setQuery] = useState("");
-  const [table, setTable] = useState<FilteredTable | null>(() => ({
-    columns: dataset.columns,
-    rows: dataset.rows.map((cells) => ({ cells })),
-    total: dataset.rows.length,
-  }));
-  const [status, setStatus] = useState(() =>
-    formatMessage(t.capturesStatus, {
-      shown: dataset.rows.length,
-      total: dataset.rows.length,
-    }),
-  );
-  const [dataState, setDataState] = useState("success");
-
-  useEffect(() => {
-    // An empty search settles immediately from the published dataset; the
-    // runner is only invoked for a non-empty query, after a short debounce,
-    // and an in-flight result is cancelled when the query changes again.
-    if (query.trim() === "") {
-      setTable({
-        columns: dataset.columns,
-        rows: dataset.rows.map((cells) => ({ cells })),
-        total: dataset.rows.length,
-      });
-      setStatus(
-        formatMessage(t.capturesStatus, {
-          shown: dataset.rows.length,
-          total: dataset.rows.length,
-        }),
-      );
-      setDataState("success");
-      return;
-    }
-    let live = true;
-    const timer = setTimeout(() => {
-      void (async () => {
-        const result = await capabilityRunners["pricing-captures"](
-          { query },
-          {
-            params: CONTRACT && CONTRACT.params ? CONTRACT.params : { pageSize: 50 },
-            dataset: {
-              columns: dataset.columns,
-              rows: dataset.rows.map((cells) => ({ cells })),
-              lastCheckedAt: dataset.lastCheckedAt,
-            },
-          },
-        );
-        if (!live) return;
-        // Table, status and data-state land in the same settled tick; the
-        // data-state is only ever left on a settled value, never transient.
-        if (result.status === "success" && result.table) {
-          setTable(result.table);
-          setStatus(
-            formatMessage(t.capturesStatus, {
-              shown: result.table.rows.length,
-              total: result.table.total,
-            }),
-          );
-          setDataState("success");
-        } else {
-          setTable(null);
-          setStatus(t.capturesEmpty);
-          setDataState("error");
-        }
-      })();
-    }, 200);
-    return () => {
-      live = false;
-      clearTimeout(timer);
-    };
-  }, [query, dataset, t]);
-
+  const { dataset, sources = [] } = props;
   return (
-    <div
-      className="capture-table"
-      data-capability="pricing-captures"
-      data-operation="dataset-query"
-      data-state={dataState}
-      data-jtbd-output="captures"
-    >
-      <div className="capture-table__bar">
-        <label className="field-label" htmlFor="capture-search">
-          {t.capturesSearchLabel}
-        </label>
-        <input
-          id="capture-search"
-          className="input capture-table__input"
-          type="search"
-          data-jtbd-action="capture-search"
-          value={query}
-          placeholder={t.capturesSearchPlaceholder}
-          onChange={(event) => setQuery(event.target.value)}
-        />
-      </div>
-      <p className="capture-table__status" role="status" aria-live="polite">
-        {status}
-      </p>
-      {table ? (
-        <div className="table-scroll">
-          <table className="data-table data-table--paper">
-            <thead>
-              <tr>
-                {table.columns.map((column) => (
-                  <th scope="col" key={column}>
-                    {column}
-                  </th>
+    <figure className="figure table-figure">
+      <div className="table-scroll">
+        <table className="data-table data-table--paper">
+          <thead>
+            <tr>
+              {dataset.columns.map((column) => (
+                <th scope="col" key={column}>
+                  {column}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {dataset.rows.map((row, rowIndex) => (
+              <tr key={rowIndex}>
+                {row.map((cell, cellIndex) => (
+                  <td key={cellIndex}>{cell}</td>
                 ))}
               </tr>
-            </thead>
-            <tbody>
-              {table.rows.map((row, index) => (
-                <tr key={row.cells.join("|") + index}>
-                  {row.cells.map((cell, cellIndex) => (
-                    <td key={cellIndex}>{cell}</td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      ) : null}
-      <p className="capture-table__checked">
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <figcaption className="capture-table__checked">
         <span>
           <time dateTime={dataset.lastCheckedAt}>
-            {formatMessage(t.capturedLine, { date: humanDate(dataset.lastCheckedAt) })}
-          </time>{" "}
+            Last checked {humanDate(dataset.lastCheckedAt)}
+          </time>
         </span>
-        {sources && sources.length > 0 ? (
+        {sources.length ? (
           <span className="capture-table__sources">
-            {sources.map((source) => (
+            Sources:{" "}
+            {sources.map((source, index) => (
               <Fragment key={source.href}>
+                {index > 0 ? ", " : ""}
                 <a href={source.href} target="_blank" rel="noopener">
                   {source.label}
-                </a>{" "}
+                </a>
               </Fragment>
             ))}
           </span>
         ) : null}
-      </p>
-    </div>
+      </figcaption>
+    </figure>
+  );
+}
+
+/* ---- The approved-copy table renderer (default export) ---- */
+
+export default function CaptureDataTable({
+  table,
+  sourceLabel,
+  sourceRel = "nofollow sponsored noopener",
+  dateInCaption = false,
+  markCheapest = false,
+  minWidth,
+}: {
+  table: CaptureTableData;
+  sourceLabel?: string;
+  sourceRel?: string;
+  dateInCaption?: boolean;
+  markCheapest?: boolean;
+  minWidth?: number;
+}) {
+  // One link per source host: several rows often cite the same comparison
+  // site under different paths, and the provenance line names each host once.
+  const sourceHosts = new Map<string, string>();
+  for (const row of table.rows) {
+    if (!row.sourceUrl) continue;
+    const host = hostLabel(row.sourceUrl);
+    if (!sourceHosts.has(host)) sourceHosts.set(host, row.sourceUrl);
+  }
+  const sources = Array.from(sourceHosts.entries()).map(([host, href]) => ({ host, href }));
+  return (
+    <figure className="figure table-figure">
+      <div className="table-scroll">
+        <table className="data-table" style={minWidth ? { minWidth: `${minWidth}px` } : undefined}>
+          <caption>{table.caption}</caption>
+          <thead>
+            <tr>
+              {table.columns.map((column) => (
+                <th scope="col" key={column}>
+                  {column}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {table.rows.map((row) => {
+              let cheapestIndex = -1;
+              if (markCheapest) {
+                let cheapest: number | null = null;
+                row.cells.forEach((cell, index) => {
+                  const value = parseDollars(cell);
+                  if (value !== null && (cheapest === null || value < cheapest)) {
+                    cheapest = value;
+                    cheapestIndex = index;
+                  }
+                });
+              }
+              return (
+                <tr
+                  key={`${row.cells[0] ?? ""}|${row.observedAt ?? ""}`}
+                  className={row.status === "unconfirmed" ? "row-unconfirmed" : undefined}
+                >
+                  <th scope="row">{row.cells[0]}</th>
+                  {row.cells.slice(1).map((cell, cellIndex) => (
+                    <td
+                      key={cellIndex}
+                      className={cellIndex + 1 === cheapestIndex ? "cell-cheapest" : undefined}
+                    >
+                      {cell === "verified" || cell === "derived" ? (
+                        <span className="stamp">{cell}</span>
+                      ) : (
+                        cell
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <figcaption className="muted table-source">
+        {sources.length ? (
+          <>
+            Source{sources.length > 1 ? "s" : ""}:{" "}
+            {sources.map(({ host, href }, index) => (
+              <Fragment key={href}>
+                {index > 0 ? ", " : ""}
+                <a href={href} target="_blank" rel={sourceRel}>
+                  {sources.length === 1 && sourceLabel ? sourceLabel : host}
+                </a>
+              </Fragment>
+            ))}
+            {dateInCaption ? "." : ","}
+          </>
+        ) : null}
+        {dateInCaption ? null : (
+          <>
+            {" "}checked{" "}
+            <time dateTime={table.lastCheckedAt}>{humanDate(table.lastCheckedAt)}</time>.
+          </>
+        )}
+      </figcaption>
+    </figure>
   );
 }

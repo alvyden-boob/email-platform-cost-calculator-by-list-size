@@ -508,8 +508,14 @@ export function CostCalculator({
             {t.smsAddOnHint ? <p className="field-hint">{t.smsAddOnHint}</p> : null}
           </div>
           </details>
-          <button type="submit" id="calculate-run" className="btn btn--primary btn--big" data-jtbd-action="calculate">
-            {working ? t.calculating : t.calculate}
+          <button
+            type="submit"
+            id="calculate-run"
+            className="btn btn--primary btn--big"
+            data-jtbd-action="calculate"
+            aria-disabled={contacts.trim() === "" && !working ? true : undefined}
+          >
+            {working ? t.calculating : contacts.trim() === "" ? t.calculateWaiting : t.calculate}
           </button>
           <p className="tool__example">
             <button type="button" id="example-run" data-jtbd-action="try-example" className="quiet-link" onClick={() => void runExample()}>

@@ -1,178 +1,177 @@
 {
   "title": "Email Marketing Cost Calculator Pricing – Pro Plans & Report Packs",
-  "description": "Pro plans from $9 a month (first month $1 for new customers) or a Report Pack at $19 once. Save 17% on yearly billing. Full plan details and billing FAQ.",
-  "h1": "Email marketing pricing that fits your budget",
-  "heroText": "Plans are for people who compare email marketing pricing before they commit: every calculator on this site runs free, and the Pro plan adds saved scenarios, price alerts and sourced reports for a monthly or yearly fee, while the Report Pack buys sourced reports one at a time without a subscription. Pick a plan below; every price is shown with what it bills and when.",
+  "description": "Every calculator on this site is free today, with no account. Pro ($9/month, first month $1, or $90/year billed yearly) and the Report Pack ($19 once) are marked coming soon; vendor commissions fund the free work.",
+  "h1": "Pricing: everything runs free today, with Pro & Report Pack coming soon",
+  "heroText": "Every calculator, every platform page and every saved comparison runs free today, with no account and no cap — and the site is funded by vendor commissions from the links you choose to follow, which never change your price and never change the numbers. Pro and the Report Pack are announced below and marked coming soon; until they launch, nothing is sold and no payment is taken.",
   "ctas": [
     {
-      "label": "Get Pro for $1 this month",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro"
+      "label": "Price your list now",
+      "href": "/",
+      "primary": true
     },
     {
-      "label": "Buy a Report Pack",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "report-pack"
+      "label": "How we check every price",
+      "href": "/how-much-does-email-marketing-cost/",
+      "primary": false
     }
   ],
+  "tillNote": {
+    "ariaLabel": "A till note for this site: everything on it is free",
+    "shop": "Email Marketing Cost Calculator",
+    "sub": "Till note — what you were charged today",
+    "rows": [
+      ["Calculator, any list size", "free"],
+      ["Saved comparisons", "free"],
+      ["CSV & print export", "free"],
+      ["Account", "not needed"]
+    ],
+    "totalLabel": "Your total today",
+    "totalValue": "$0.00",
+    "foot": "Funded by vendor commissions — your price never changes.",
+    "caption": "The till note as things stand: the site sells nothing."
+  },
   "sections": [
     {
       "id": "plans",
-      "title": "Plans",
-      "body": "Two ways to pay: a subscription that keeps working every month, or a one-time pack of reports that never expires. The yearly Pro option bills once and saves 17% against paying monthly. The calculators themselves stay free for everyone.",
-      "items": [
+      "title": "Plans: Free is live today — Pro and the Report Pack are coming soon",
+      "body": "Everything the calculator does is free with no account: run it at any list size, save comparisons in your browser, print or export the receipt. The paid plans below are announced from the site's pricing contract and are marked coming soon — until they launch, nothing is sold and no payment is taken.",
+      "plans": [
         {
-          "title": "Free",
-          "body": "$0. Every cost calculator on this site, including estimates at any subscriber count, runs free with no sign-up. Pro adds saved scenarios, price alerts and sourced reports on top — the free experience is not gated or reduced."
+          "id": "free",
+          "name": "Free",
+          "price": "$0",
+          "period": "live today",
+          "status": "Live today",
+          "points": [
+            "Full cost calculator, every platform, every list size",
+            "Comparison table with check dates on every figure",
+            "1 sourced report download per month, plus local export, no sign-in needed"
+          ],
+          "cta": { "label": "Price your list now", "href": "/" }
         },
         {
-          "title": "Pro",
-          "body": "$9 per month. Headline price for new customers: $1 for your first month, then $9/mo — new customers, once only. Includes 50 saved scenarios, price alerts on 7 platforms, alert delivery within 48 hours, and 10 sourced reports per month."
+          "id": "pro",
+          "name": "Pro",
+          "price": "$9/month",
+          "intro": "First month $1 for new customers, once only, then $9/month",
+          "period": "billed monthly",
+          "status": "Coming soon",
+          "points": [
+            "Save up to 50 comparisons in your cloud workspace",
+            "Price-change alerts from all tracked platforms, within 48 hours of our weekly check",
+            "Download sourced reports with check dates, 10 per month"
+          ]
         },
         {
-          "title": "Pro yearly",
-          "body": "$90 billed yearly — $7.50 a month equivalent, save 17% against monthly billing. Same 50 saved scenarios, 7 alert platforms, 48-hour alert delivery and 10 sourced reports per month as the monthly plan."
+          "id": "pro-annual",
+          "name": "Pro",
+          "price": "$90/year",
+          "period": "billed yearly",
+          "note": "About $7.50 a month — the same as 10 months, save 17%",
+          "status": "Coming soon",
+          "points": [
+            "Everything in Pro, billed once a year"
+          ]
         },
         {
-          "title": "Report Pack",
-          "body": "$19 billed once, never expires. 5 sourced reports in total, usable whenever you need them — no subscription, no renewal."
+          "id": "report-pack",
+          "name": "Report Pack",
+          "price": "$19 once",
+          "period": "one-time purchase",
+          "status": "Coming soon",
+          "points": [
+            "5 sourced comparison reports with check dates, download anytime, never expire"
+          ]
         }
       ],
-      "table": {
-        "caption": "Pro plan inclusions",
-        "columns": [
-          "What you get",
-          "Free",
-          "Pro monthly",
-          "Pro yearly",
-          "Report Pack"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Price",
-              "$0",
-              "$9/month",
-              "$90/year ($7.50/mo, save 17%)",
-              "$19 once"
-            ],
-            "status": "working",
-            "recordKey": "pricing-price-row",
-            "observedAt": "2026-12-28"
-          },
-          {
-            "cells": [
-              "Calculator runs",
-              "Free, no stated cap",
-              "No stated cap",
-              "No stated cap",
-              "No stated cap"
-            ],
-            "status": "working",
-            "recordKey": "pricing-runs-row",
-            "observedAt": "2026-12-28"
-          },
-          {
-            "cells": [
-              "Saved scenarios",
-              "—",
-              "50",
-              "50",
-              "—"
-            ],
-            "status": "working",
-            "recordKey": "pricing-scenarios-row",
-            "observedAt": "2026-12-28"
-          },
-          {
-            "cells": [
-              "Price alert platforms",
-              "—",
-              "7",
-              "7",
-              "—"
-            ],
-            "status": "working",
-            "recordKey": "pricing-alerts-row",
-            "observedAt": "2026-12-28"
-          },
-          {
-            "cells": [
-              "Alert delivery",
-              "—",
-              "within 48 hours",
-              "within 48 hours",
-              "—"
-            ],
-            "status": "working",
-            "recordKey": "pricing-delivery-row",
-            "observedAt": "2026-12-28"
-          },
-          {
-            "cells": [
-              "Sourced reports",
-              "—",
-              "10 per month",
-              "10 per month",
-              "5 in total, no expiry"
-            ],
-            "status": "working",
-            "recordKey": "pricing-reports-row",
-            "observedAt": "2026-12-28"
-          }
-        ],
-        "lastCheckedAt": "2026-12-28"
-      }
-    },
-    {
-      "id": "comparison",
-      "title": "Which plan fits",
-      "body": "One decision line: a subscription suits a budget you revisit every month, and a pack suits a single campaign or an annual review. First month on Pro costs $1 for new customers; renewals are never charged at that price.",
       "items": [
         {
-          "title": "Choose Pro monthly",
-          "body": "You compare platforms often, want 10 sourced reports a month, and prefer to stop any month. New customers pay $1 for month one, then $9/mo."
+          "title": "The calculators",
+          "body": "Every platform calculator and the five-platform comparison run free at any contact count, with no sign-up, no trial and no cap on runs."
         },
         {
-          "title": "Choose Pro yearly",
-          "body": "You already know you will use it across a year: $90 billed yearly works out to $7.50 a month, 17% less than monthly billing. Same limits, one payment."
+          "title": "Your saved work",
+          "body": "Saved comparisons, the CSV export and the printed receipt live on your own device and cost nothing. Clearing them is your choice, not a plan limit."
         },
         {
-          "title": "Choose the Report Pack",
-          "body": "You need sourced reports for one project, not a plan. $19 buys 5 reports that never expire, and the reports read the same as Pro's."
+          "title": "Vendor commissions",
+          "body": "When you sign up with a platform through a link here, that platform pays the site a commission. It never changes your price with the vendor and never changes a figure on this site."
+        },
+        {
+          "title": "What never costs anything",
+          "body": "Today, nothing does: no account, no export fee, no upsell inside a result. The paid plans above are marked coming soon and cannot be bought until they launch."
         }
       ]
     },
     {
+      "id": "comparison",
+      "title": "What the tool does, free",
+      "body": "One line each: what you do here, what it costs, and the limit that comes with it.",
+      "table": {
+        "caption": "What this site charges for",
+        "columns": [
+          "What you do here",
+          "What it costs",
+          "The limit"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Run any calculator, at any list size",
+              "$0",
+              "None — no cap on runs"
+            ]
+          },
+          {
+            "cells": [
+              "Save and re-open comparisons",
+              "$0",
+              "None — they stay in your browser"
+            ]
+          },
+          {
+            "cells": [
+              "Export CSV or print the receipt",
+              "$0",
+              "None — both buttons are on every result"
+            ]
+          },
+          {
+            "cells": [
+              "Follow a vendor link",
+              "$0",
+              "None — the vendor may pay us a commission; you never pay more"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "faq",
-      "title": "Billing FAQ",
-      "body": "Billing, cancelling and refund questions, answered as the terms state them."
+      "title": "Pricing questions",
+      "body": "A free site still gets asked the billing questions. Short answers, as things stand."
     }
   ],
   "faq": [
     {
-      "question": "What does the first month of Pro cost?",
-      "answer": "New customers pay $1 for their first month, then $9/mo from the second month. The intro price applies once per customer; renewal months bill at the regular $9."
+      "question": "Is the calculator really free?",
+      "answer": "Yes, today and at every list size. There is nothing to buy right now — no card asked for anywhere. Pro ($9/month, first month $1) and the Report Pack ($19 once) are planned and marked coming soon above; until they launch, nothing is sold, and this page is where a launch would be announced first."
     },
     {
-      "question": "How do I cancel Pro?",
-      "answer": "Cancel from your account any time. You keep access to saved scenarios, alerts and monthly reports until the end of the period you have paid for; no further charge is made after that."
+      "question": "Why is it free?",
+      "answer": "Vendors pay the site a commission when a visitor signs up through its links. That funds the checking work, and it never changes your price or the numbers on any page."
     },
     {
-      "question": "What is your refund policy?",
-      "answer": "Yearly Pro and Report Pack purchases carry a refund window described on the [refund policy page](/refund-policy/); monthly Pro can be cancelled to end billing, and [a refund can be requested](/refund/) for a charge made in error."
+      "question": "Do commissions change the recommendations?",
+      "answer": "No. Every figure links to the vendor's own pricing page, dated the day it was read, and the cheapest line is marked on the receipt before any vendor link. The method is written out on the [how much email marketing costs](/how-much-does-email-marketing-cost/) page."
     },
     {
-      "question": "Do unused Report Pack reports expire?",
-      "answer": "No. The 5 sourced reports in a $19 pack never expire and are drawn down as you request them."
+      "question": "Do I need an account to save a comparison?",
+      "answer": "No. Saved comparisons live in your own browser and export as CSV. Nothing is sent to a server, and clearing your browser data clears them."
     },
     {
-      "question": "Can I switch between monthly and yearly Pro?",
-      "answer": "Yes. Switching to yearly applies the $90 rate at your next renewal; switching back to monthly takes effect at the end of the paid yearly period."
+      "question": "What if a vendor changes its prices?",
+      "answer": "Each figure carries the date it was read from the vendor's own pricing page, and the changes are logged on the [updates page](/updates/). Price your own list before you choose; that is what the calculator is for."
     }
   ],
   "schema": {
@@ -181,7 +180,6 @@
       {
         "@type": "WebPage",
         "name": "Email Marketing Cost Calculator pricing",
-        "url": "https://emailmarketingcostcalculator.com/pricing/",
         "publisher": {
           "@type": "Organization",
           "name": "Email Marketing Cost Calculator"
@@ -189,28 +187,15 @@
       },
       {
         "@type": "SoftwareApplication",
-        "name": "Email Marketing Cost Calculator Pro",
+        "name": "Email Marketing Cost Calculator",
         "applicationCategory": "BusinessApplication",
-        "offers": [
-          {
-            "@type": "Offer",
-            "price": "9.00",
-            "priceCurrency": "USD",
-            "description": "Pro monthly, $1 first month for new customers"
-          },
-          {
-            "@type": "Offer",
-            "price": "90.00",
-            "priceCurrency": "USD",
-            "description": "Pro yearly"
-          },
-          {
-            "@type": "Offer",
-            "price": "19.00",
-            "priceCurrency": "USD",
-            "description": "Report Pack, one-time"
-          }
-        ]
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0.00",
+          "priceCurrency": "USD",
+          "description": "Every calculator, export and platform page on the site is free, with no account."
+        }
       }
     ]
   }

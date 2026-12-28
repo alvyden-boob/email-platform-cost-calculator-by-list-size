@@ -12,6 +12,7 @@ import Link from "next/link";
 import { siteConfig as config } from "../../lib/site-config";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { renderRich } from "../site/richText";
+import CaptureDataTable, { type CaptureTableData } from "../site/CaptureTable";
 
 type SectionItem = { title?: string; body?: string };
 type FaqItem = { question: string; answer: string };
@@ -20,6 +21,8 @@ type PageSection = {
   title?: string;
   body?: string;
   items?: SectionItem[];
+  steps?: { title?: string; body?: string }[];
+  table?: CaptureTableData;
 };
 type PageCta = { label: string; href: string; primary?: boolean };
 type BudgetPageContent = {
@@ -75,6 +78,17 @@ function PageSectionBlock({ section }: { section: PageSection }) {
           {renderRich(text)}
         </p>
       ))}
+      {section.steps?.length ? (
+        <ol className="step-cards grid grid--2">
+          {section.steps.map((step) => (
+            <li className="card" key={step.title}>
+              <h3>{step.title}</h3>
+              <p className="muted">{renderRich(step.body ?? "")}</p>
+            </li>
+          ))}
+        </ol>
+      ) : null}
+      {section.table ? <CaptureDataTable table={section.table} /> : null}
       {section.items?.length ? <SectionCards items={section.items} /> : null}
     </section>
   );
