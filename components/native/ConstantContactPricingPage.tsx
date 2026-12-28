@@ -4,8 +4,8 @@
 // as /activecampaign-pricing/ — no new look, no new dependency, no tool: this
 // page is content over the owner's dated vendor reads. Bodies carry markdown
 // links (renderRich renders them); the price ladder renders as equal-width
-// cards; the site's details list is not used here — the copy has no FAQ
-// section, every tier reads directly.
+// cards; the FAQ items render as the site's details list; every tier reads
+// directly.
 
 import pageContent from "../../content/constant-contact-pricing.json";
 import Link from "next/link";
@@ -51,6 +51,19 @@ function SectionCards({ items }: { items: SectionItem[] }) {
   );
 }
 
+function FaqItems({ items }: { items: SectionItem[] }) {
+  return (
+    <div className="faq">
+      {items.map((item) => (
+        <details key={item.title}>
+          <summary>{item.title}</summary>
+          <p>{renderRich(item.body ?? "")}</p>
+        </details>
+      ))}
+    </div>
+  );
+}
+
 function PageSectionBlock({ section }: { section: PageSection }) {
   return (
     <section className="section" id={section.id}>
@@ -62,6 +75,9 @@ function PageSectionBlock({ section }: { section: PageSection }) {
       ))}
       {section.id === "price-ladder" && section.items?.length ? (
         <SectionCards items={section.items} />
+      ) : null}
+      {section.id === "faq" && section.items?.length ? (
+        <FaqItems items={section.items} />
       ) : null}
     </section>
   );
