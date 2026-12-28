@@ -241,6 +241,15 @@ async function handleApi(request, env, pathname, method) {
   // 404 JSON — no redirect to Google sign-in, no checkout to enable. Only
   // the first-party event and contact-form routes run.
   if (pathname.startsWith("/api/_site/")) return handleMisc(request, env, pathname, method);
+  // The auth config endpoint answers truthfully (no sign-in ready on an
+  // all-free site) so the header's AccountArea probe does not surface a 404:
+  // the header renders "Sign-in coming soon" from the same false flag.
+  if (pathname === "/api/auth/config" && method === "GET") {
+    return new Response(JSON.stringify({ sign_in_ready: false, email_link_ready: false }), {
+      status: 200,
+      headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+    });
+  }
   return errorJson(404, "not_found");
 }
 
