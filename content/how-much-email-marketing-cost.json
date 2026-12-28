@@ -1,0 +1,332 @@
+{
+  "title": "How Much Does Email Marketing Cost? Costs by List Size",
+  "description": "How much does email marketing cost? A 500-contact list runs $9 to $13 a month, 2,500 runs $15 to $45, 10,000 runs $25 to $109. See the breakdown and price table.",
+  "h1": "How Much Does Email Marketing Cost?",
+  "heroText": "Short answer: for a small business list, email marketing costs $9 to $45 a month on a paid plan, and most platforms let you start on a free tier. The price is set mainly by your list size, because every major platform charges by number of contacts and jumps up a pricing tier as you cross each threshold. A 10,000-subscriber list typically pays $25 to $109 a month, and a 50,000-subscriber list can pay over $200. Use the calculator on the home page to price your exact list size, or read the checked cost comparison to see every platform side by side.",
+  "ctas": [
+    {
+      "label": "Calculate my monthly cost",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the checked cost comparison",
+      "href": "/email-marketing-cost-comparison/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "direct-answer",
+      "title": "The short answer on cost",
+      "body": "How much does email marketing cost? For most small businesses: $0 to start, then $9 to $109 a month once the list grows past what the free plan covers. Three things move the number: how many contacts you store, which platform you pick, and whether you pay monthly or annually. The spread between platforms at the same list size is wide. At 10,000 contacts, the cheapest paid plan in our December 2026 snapshot costs $25 a month while the most expensive costs $109, more than four times as much for the same job. That gap is why it pays to price your exact list before you commit. Put your list size into the [email marketing cost calculator](/) and compare the result against the [full cost comparison](/email-marketing-cost-comparison/), which re-checks each platform's prices every month.",
+      "items": [
+        {
+          "title": "Smallest lists (up to 500 contacts)",
+          "body": "Free plans cover this size on most platforms, with limits on sends, features and branding. A paid plan starts around $9 to $13 a month if you want fewer limits."
+        },
+        {
+          "title": "Growing lists (1,000 to 2,500 contacts)",
+          "body": "This is where the monthly cost starts to matter: roughly $15 to $45 a month on the major platforms, depending on send volume and features."
+        },
+        {
+          "title": "Established lists (10,000 contacts and up)",
+          "body": "Budget $25 to $109 a month, and check annual billing, which typically trims 15 to 20 percent off the monthly rate."
+        }
+      ],
+      "image": {
+        "src": "/images/coffee-desk-planning.png",
+        "alt": "A small business owner reviewing marketing plans at a cafe table",
+        "credit": "Ono Kosuki via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/african-american-entrepreneur-working-in-cafe-5647660/"
+      }
+    },
+    {
+      "id": "cost-breakdown",
+      "title": "What makes up the bill",
+      "body": "A platform's advertised monthly cost is only part of what you pay. Before you compare headline prices, know the five parts that make up the real bill, because the platform that looks cheapest at 500 contacts is not always cheapest at 5,000.",
+      "items": [
+        {
+          "title": "1. The contact-count tier",
+          "body": "Every major platform prices by the number of contacts stored, not emails sent. Cross a tier boundary and the price jumps, sometimes doubling, even if nothing else changes."
+        },
+        {
+          "title": "2. Overage charges",
+          "body": "If you email more than your tier allows, most platforms either block the sends or bill fees for the extra emails. Check each platform's policy before a big campaign, not after it."
+        },
+        {
+          "title": "3. Free plan limits",
+          "body": "Free tiers exist on most platforms but carry real constraints: a monthly send cap, fewer automation features, and the platform's branding on your emails. A free plan that fits this month can stop fitting the moment your list crosses its contact ceiling, so treat it as a starting tier, not a destination."
+        },
+        {
+          "title": "4. Annual versus monthly billing",
+          "body": "Paying yearly typically saves around 15 to 20 percent versus paying month to month. The trade-off is commitment: annual billing suits a list you expect to keep, monthly suits one you are still testing."
+        },
+        {
+          "title": "5. Add-ons and seat fees",
+          "body": "Extra features, advanced automations, extra sending seats and transactional email volumes are often billed separately from the base plan. Two platforms with the same headline price can diverge sharply once you add these."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Price your exact list size",
+          "body": "Run your contact count and send volume through the [cost calculator](/) to get a monthly cost per platform."
+        },
+        {
+          "title": "Check each platform's tier boundaries",
+          "body": "Compare your count against the tier table in the [checked comparison](/email-marketing-cost-comparison/). The platform with the nearest boundary above your count is usually the better deal as you grow."
+        },
+        {
+          "title": "Tally the extras",
+          "body": "Add the features you actually need to each platform's bill, then decide between monthly and annual billing using the 15 to 20 percent rule of thumb above."
+        }
+      ]
+    },
+    {
+      "id": "by-list-size",
+      "title": "Cost by list size",
+      "body": "This is the number people actually budget with: what each platform's cheapest paid plan costs as the list grows. The table below is a December 2026 snapshot of the cheapest paid plan at each list size, with free plans excluded and month-to-month billing. Where a platform publishes prices per thousand contacts rather than rounded tiers, the figure is derived at 4 emails per contact per month.",
+      "items": [
+        {
+          "title": "Costs are not linear",
+          "body": "Moving from 2,500 to 5,000 contacts adds $10 a month. Moving from 25,000 to 50,000 adds $140. Budget in tiers, not per contact."
+        },
+        {
+          "title": "The cheapest platform changes as the list grows",
+          "body": "Brevo holds the floor at small sizes, Moosend through the mid-range, Omnisend at scale. A platform chosen at 500 contacts is rarely still the cheapest at 50,000, which is the case the [Mailchimp alternatives guide](/cheaper-alternative-to-mailchimp/) walks through in detail."
+        },
+        {
+          "title": "These are floor prices",
+          "body": "The platform you pay for features and support usually costs more, and big-name tools sit well above these floors. If you are pricing one platform specifically, the per-platform pages walk the same math: [Mailchimp](/platforms/mailchimp-pricing-calculator/), [Klaviyo](/klaviyo-pricing/), [ActiveCampaign](/activecampaign-pricing/) and [Constant Contact](/constant-contact-pricing/)."
+        }
+      ],
+      "table": {
+        "caption": "Cheapest paid plan by list size, snapshot checked 26 December 2026",
+        "columns": [
+          "Contacts",
+          "Cheapest paid plan",
+          "Platform"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "500",
+              "$9 /month",
+              "Brevo (4 sends/contact/month)"
+            ],
+            "status": "working",
+            "recordKey": "cheapest-500",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-26",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "1,000",
+              "$9 /month",
+              "Brevo (4 sends/contact/month)"
+            ],
+            "status": "working",
+            "recordKey": "cheapest-1000",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-26",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "2,500",
+              "$15 /month",
+              "Moosend"
+            ],
+            "status": "working",
+            "recordKey": "cheapest-2500",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-26",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "5,000",
+              "$25 /month",
+              "Moosend"
+            ],
+            "status": "working",
+            "recordKey": "cheapest-5000",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-26",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "10,000",
+              "$25 /month",
+              "Moosend"
+            ],
+            "status": "working",
+            "recordKey": "cheapest-10000",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-26",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "25,000",
+              "$79 /month",
+              "Moosend"
+            ],
+            "status": "working",
+            "recordKey": "cheapest-25000",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-26",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "50,000",
+              "$219 /month",
+              "Omnisend"
+            ],
+            "status": "working",
+            "recordKey": "cheapest-50000",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-26",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "100,000",
+              "$429 /month",
+              "Omnisend"
+            ],
+            "status": "working",
+            "recordKey": "cheapest-100000",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-26",
+            "sourceUrl": "https://sidebysend.com/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-26"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Email marketing cost questions",
+      "body": "The questions people ask when they are budgeting an email list for the first time."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How much does email marketing cost for 1,000 subscribers?",
+      "answer": "On the cheapest paid plans, about $9 a month in our December 2026 snapshot, and several platforms cover 1,000 contacts on their free tier with limits on sends and features. Mainstream tools with richer automation charge more at the same size, so the honest range for 1,000 subscribers is $0 to $45 a month. ([SideBySend](https://sidebysend.com), checked 26 December 2026)"
+    },
+    {
+      "question": "Is a free plan enough for a small business?",
+      "answer": "Often, at first. Most free tiers handle around 500 to 2,000 contacts and cap monthly sends, and they usually withhold automations and add platform branding to your emails. It stops being enough when you need automation workflows, need to remove the branding, or cross the contact ceiling. At that point the cheapest paid tier starts near $9 a month."
+    },
+    {
+      "question": "Can I pay per email instead of a monthly plan?",
+      "answer": "Yes. Pay-as-you-go credits let you buy a block of emails and spend them without a subscription, which suits anyone sending a few campaigns a year. Per-email pricing works out more expensive per message than a monthly plan, so frequent senders save money on a subscription and occasional senders save with credits."
+    },
+    {
+      "question": "What are overage charges, and when do they hit?",
+      "answer": "An overage charge is a fee for emails sent beyond your plan's allowance. It hits when a campaign pushes past the send cap tied to your contact tier, for example a promotion emailed to your whole list twice in one month. Platforms handle it differently: some bill the extra emails, some block them until you upgrade. Check the policy before a large campaign."
+    },
+    {
+      "question": "Does paying annually really cost less?",
+      "answer": "Typically yes, around 15 to 20 percent less than twelve monthly payments, because platforms discount for the commitment. Rule of thumb: choose annual billing when the list and platform are settled, stay monthly while you are still switching tools or testing whether email earns its keep. Run both numbers for your list size in the [budget planner](/email-marketing-budget/)."
+    },
+    {
+      "question": "When should I move from a free plan to a paid one?",
+      "answer": "Three triggers. Your list crosses the free tier's contact ceiling. You need an automation or integration the free tier withholds. Or you want the platform's branding off your emails. All three usually arrive together for a growing business, and the cheapest paid tier at that point costs around $9 to $13 a month."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How Much Does Email Marketing Cost? Costs by List Size",
+        "description": "What email marketing costs by list size: the parts of the bill, the price table by contact count, and when a free plan stops being enough.",
+        "author": {
+          "@type": "Organization",
+          "name": "Email Marketing Cost Calculator"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Email Marketing Cost Calculator",
+          "url": "https://emailmarketingcostcalculator.com/"
+        },
+        "mainEntityOfPage": "https://emailmarketingcostcalculator.com/how-much-does-email-marketing-cost/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much does email marketing cost for 1,000 subscribers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On the cheapest paid plans, about $9 a month in our December 2026 snapshot, and several platforms cover 1,000 contacts on their free tier with limits on sends and features. Mainstream tools with richer automation charge more at the same size, so the honest range for 1,000 subscribers is $0 to $45 a month."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is a free plan enough for a small business?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Often, at first. Most free tiers handle around 500 to 2,000 contacts and cap monthly sends, and they usually withhold automations and add platform branding to your emails. It stops being enough when you need automation workflows, need to remove the branding, or cross the contact ceiling."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I pay per email instead of a monthly plan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Pay-as-you-go credits let you buy a block of emails and spend them without a subscription, which suits anyone sending a few campaigns a year. Frequent senders save money on a subscription and occasional senders save with credits."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are overage charges, and when do they hit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "An overage charge is a fee for emails sent beyond your plan's allowance. It hits when a campaign pushes past the send cap tied to your contact tier. Some platforms bill the extra emails, others block them until you upgrade. Check the policy before a large campaign."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does paying annually really cost less?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Typically yes, around 15 to 20 percent less than twelve monthly payments, because platforms discount for the commitment. Choose annual billing when the list and platform are settled, stay monthly while you are still switching tools or testing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When should I move from a free plan to a paid one?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Three triggers. Your list crosses the free tier's contact ceiling. You need an automation or integration the free tier withholds. Or you want the platform's branding off your emails. The cheapest paid tier at that point costs around $9 to $13 a month."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

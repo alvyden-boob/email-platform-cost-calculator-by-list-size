@@ -1,25 +1,45 @@
 {
-  "title": "Refund Policy — Email Marketing Cost Calculator",
-  "description": "Refund Policy for Email Marketing Cost Calculator: the site charges nothing, what to do about a charge you believe relates to it, and its non-affiliation statement.",
-  "h1": "Refund Policy",
-  "heroText": "This page states the refund policy for Email Marketing Cost Calculator. Practices change only after this page is updated.",
-  "ctas": [],
+  "title": "Request a Refund",
+  "description": "Request a refund for an Email Marketing Cost Calculator Pro subscription or Report Pack. Include your payment email, the charge date and what went wrong.",
+  "h1": "Request a Refund",
+  "heroText": "Bought Pro or a Report Pack and it did not work out? Fill in the message form below with the email address you paid with, the date of the charge, and what went wrong. Requests are answered within two business days under the terms on our refund policy page.",
+  "ctas": [
+    {
+      "label": "Read the refund terms first",
+      "href": "/refund-policy/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "refund",
-      "title": "Refund",
-      "body": "This site charges nothing: the calculator, the saved comparisons and the exports all run free in your browser, with no account, no subscription and no card, so there is no payment here to refund. If a charge on your statement looks as if it came from this site, write through the [contact form](/contact/) with the amount, the date and the merchant name; if it turns out this site ever took it in error, it is refunded in full to the original payment method. Money you spend with an email platform — even one you reached through a link here — is billed and refunded by that platform under its own rules, as set out in the [refund and billing policy](/refund-policy/)."
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "A refund request can be acted on fastest when the message carries three things.",
+      "items": [
+        {
+          "title": "Your payment email",
+          "body": "The address on the original charge, so we can find the payment record."
+        },
+        {
+          "title": "The charge date",
+          "body": "The date (and amount, if you have it) of the payment you are asking about."
+        },
+        {
+          "title": "What went wrong",
+          "body": "One or two sentences: the reports did not arrive, the plan did not do what you expected, or you were charged after cancelling."
+        }
+      ]
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "other-requests",
+      "title": "Not a refund?",
+      "body": "Wrong results, a missing platform, or a privacy request go through the same contact page — just say which it is and we will route it."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund Policy",
-    "dateModified": "2026-12-11"
+    "name": "Request a Refund",
+    "url": "https://emailmarketingcostcalculator.com/refund/"
   }
 }

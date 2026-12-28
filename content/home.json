@@ -1,628 +1,143 @@
 {
-  "title": "Email Marketing Cost Calculator – Pricing by Platform & List Size",
-  "description": "Free email marketing cost calculator for Mailchimp, Brevo, Klaviyo, MailerLite and Kit. Compare monthly costs by contacts and sends, with dated sources.",
-  "h1": "Email marketing cost calculator",
-  "heroHint": "New here? The [email marketing cost](/how-much-does-email-marketing-cost/) guide.",
-  "heroText": "Enter your contact count and monthly email volume and see what Mailchimp, Brevo, Klaviyo, MailerLite and Kit would charge you each month. The email marketing cost calculator is free, needs no account, and shows every figure with the vendor page and the date it was read.",
+  "title": "Email Marketing Cost Calculator – Prices by List Size",
+  "description": "Free email marketing cost calculator. Enter your list size and sends to see monthly and 12-month costs across Mailchimp, Klaviyo, Brevo, MailerLite and Kit.",
+  "h1": "Email Marketing Cost Calculator",
+  "heroText": "Type your list size and how often you send, and the email marketing cost calculator shows what Mailchimp, Klaviyo, Brevo, MailerLite and Kit would charge you each month and over 12 months. It runs free in your browser, with no sign-up, and every price carries a check date. New to budgeting for this? Start with [how much email marketing costs](/how-much-does-email-marketing-cost/).",
   "ctas": [
     {
-      "label": "Calculate my monthly cost",
-      "href": "/#calculator",
+      "label": "See the Dec 2026 comparison table",
+      "href": "/email-marketing-cost-comparison/",
       "primary": true
     },
     {
-      "label": "How the site is funded",
-      "href": "/pricing/",
+      "label": "Plan your budget",
+      "href": "/email-marketing-budget/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "calculator",
-      "title": "Run the calculation",
-      "body": "You give the calculator two numbers: your contact count and your monthly email volume. It returns each covered platform's monthly price at that size, the free-plan cutoff you fall under, and any promotion or extra charge that applies, so the answer you act on is the number on the vendor's own page today. Nothing you enter leaves your browser, and nothing stands between you and the result. For a single platform in depth, the [Mailchimp pricing calculator](/platforms/mailchimp-pricing-calculator/) works the same inputs against Mailchimp's contact tiers alone."
-    },
-    {
-      "id": "how-it-works",
-      "title": "How it works",
-      "body": "Three steps, all on this page, all free. The arithmetic is plain and visible: each platform bills by contact count tier, the calculator places your list in the right tier and adds what your send volume triggers.",
+      "id": "tool-help",
+      "title": "How the calculator works",
+      "body": "Three inputs decide your email marketing cost: how many subscribers are on your list, how many emails you send each month, and whether you pay month to month or on annual billing. The calculator turns those into a per-platform bill.",
       "steps": [
         {
-          "title": "Enter your two numbers",
-          "body": "Type your contact count and monthly email volume.",
-          "points": [
-            "Rough figures give a useful answer; exact ones give the exact tier.",
-            "Nothing is uploaded — the calculation runs on your device."
-          ]
+          "title": "Enter your list size",
+          "body": "Type your subscriber count, or pick a common breakpoint such as 2,500 or 25,000. Platforms charge in tiers, so the same 100 extra subscribers can push you into a higher price band."
         },
         {
-          "title": "Read the per-platform result",
-          "body": "Each platform's monthly cost appears side by side.",
-          "points": [
-            "The free-plan cutoff and your tier are flagged next to the price.",
-            "Any first-period promotion is shown on the line."
-          ]
+          "title": "Set your sending volume",
+          "body": "Some platforms bill by contact count, others by email volume. Your send frequency decides which pricing column applies to you."
         },
         {
-          "title": "Check the receipt",
-          "body": "Follow each result row's link to the vendor's own pricing page before you budget or buy."
+          "title": "Read the bill",
+          "body": "You get each platform's monthly cost, the 12-month total, and the fees that sit outside the plan price, so the number you see is closer to what you would actually pay."
+        },
+        {
+          "title": "Share the result",
+          "body": "Your inputs are stored in the page address. Copy the link and the same calculation opens for a teammate or client."
         }
       ],
-      "aside": {
-        "title": "What goes in, what comes out",
-        "points": [
-          {
-            "lead": "2 numbers",
-            "rest": "your contact count and monthly sends"
-          },
-          {
-            "lead": "5 platforms",
-            "rest": "each placed in its own contact tier"
-          },
-          {
-            "lead": "1 receipt",
-            "rest": "monthly costs side by side, with the cutoff, tier and promo flagged"
-          }
-        ]
+      "image": {
+        "src": "/images/planning-notebook.png",
+        "alt": "Freelancer comparing plan prices in a notebook beside a laptop",
+        "credit": "William Fortunato via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/faceless-freelancer-typing-on-laptop-and-writing-in-a-journal-indoors-6393017/"
       }
     },
     {
-      "id": "price-examples",
-      "title": "Real price examples at your contact count",
-      "body": "The three list sizes people ask about most, priced on all five platforms from the same captured dataset the calculator above uses: what 500, 2,500 and 10,000 contacts actually cost each month. Read the row closest to your list, then run your exact count through the calculator above — the tier your list lands in, not an average, sets the bill.",
-      "table": {
-        "computed": true
-      }
-    },
-    {
-      "id": "direct-answer",
-      "title": "The direct answer: what the five covered platforms charge this month",
-      "body": "Five dated lines, one per platform: each vendor's free-plan cutoff and its smallest published paid step, read from the vendor's own pricing page. It is the same captured dataset this email marketing pricing calculator computes with, so the answer and the tool cannot drift apart.",
-      "table": {
-        "computed": "direct-answer"
-      }
-    },
-    {
-      "id": "full-receipt",
-      "title": "A full receipt for 12,500 contacts and 10,000 sends, line by line with capture dates",
-      "body": "One worked example at a fixed, quotable size: a 12,500-contact list sending 10,000 emails a month, charged line by line on all five platforms. Every row is computed live from the same captured data the calculator uses — the tier it would pick, what that tier covers, any extra-charge line, any promotion running, the date the figure was captured and the vendor page — so the receipt can never disagree with the tool.",
-      "table": {
-        "computed": "worked-receipt"
-      }
-    },
-    {
-      "id": "verify-pricing",
-      "title": "How to verify any figure here on the vendor's own pricing page",
-      "body": "Every figure on this page traces to one of the five vendor pricing pages linked below, and re-checking any line takes about a minute.",
-      "steps": [
+      "id": "data-method",
+      "title": "Where the prices come from",
+      "body": "Every figure in the calculator and in the comparison table was read from a published price source and carries its check date. Cells calculated from published rules rather than a listed price are marked as derived, because a derived figure is an estimate, not a quote.",
+      "items": [
         {
-          "title": "Open the vendor's page",
-          "body": "Use a link in the table below — each one is the official pricing page the figure was read from."
+          "title": "Checked sources",
+          "body": "The weekly-checked price records come from [SideBySend](https://sidebysend.com), which timestamps every cell at eight fixed list sizes, plus each platform's own published prices. As of 28 December 2026 the most recent check is dated 21 December 2026."
         },
         {
-          "title": "Enter your numbers",
-          "body": "Type your contact count or email volume into the vendor's tier picker or slider."
-        },
-        {
-          "title": "Compare the monthly figure",
-          "body": "Match what the vendor's page shows against the same row here."
-        },
-        {
-          "title": "Mind the read date",
-          "body": "Vendors move prices, so each figure carries the date it was read.",
-          "points": [
-            "If a vendor has changed a price since that date, its own page wins — the correction is dated in the [price-change log](/updates/) before this calculator's dataset changes.",
-            "A figure more than a month old is due for a fresh look."
-          ]
+          "title": "What we do not publish",
+          "body": "No platform rating, no ranking and no price without a source and a date. If a figure cannot be verified, it stays out."
         }
       ],
-      "table": {
-        "computed": "verify-sources"
-      },
-      "aside": {
-        "title": "What a re-check takes",
-        "points": [
-          {
-            "lead": "~1 minute",
-            "rest": "per figure, on the vendor's own page"
-          },
-          {
-            "lead": "5 pages",
-            "rest": "linked below, one per platform"
-          },
-          {
-            "lead": "1 date",
-            "rest": "on every figure — a line more than a month old is due for a fresh look"
-          }
-        ]
+      "image": {
+        "src": "/images/budget-review-meeting.png",
+        "alt": "Two people reviewing documents with cost figures",
+        "credit": "Tiger Lily via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/two-people-holding-documents-7109240/"
       }
     },
     {
-      "id": "is-this-free",
-      "title": "Is this calculator free?",
-      "body": "Yes — and free is the whole product. Is this calculator free at every list size, with every feature turned on? It is: there is no paid tier, no subscription and no usage limit anywhere on this site, and there never will be one asked of you before a result. The site is funded by affiliate commissions instead: if you sign up with a platform through a link in a result, that platform pays the site a commission, and the commission never changes your price and never changes these numbers.",
-      "table": {
-        "caption": "What free includes",
-        "columns": [
-          "Free includes",
-          "What that means"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Free to run, as often as you need",
-              "This free email marketing cost calculator has no cap on how many comparisons you run: the math happens on your device, so there is no server quota to spend. Enter two figures as many times as your list changes; the answer is the same free receipt every time."
-            ]
-          },
-          {
-            "cells": [
-              "No account, no sign-in",
-              "Nothing stands between you and the result: no sign-up wall, no email capture, no card. The calculation starts the moment you type."
-            ]
-          },
-          {
-            "cells": [
-              "Your data stays with you",
-              "The calculation runs in your browser — the result appears the moment you type, with no round trip to a server."
-            ]
-          },
-          {
-            "cells": [
-              "How the site earns",
-              "Affiliate commissions from the vendors, disclosed on every result page. How it works in detail: [how the site is funded](/pricing/)."
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "platforms-covered",
-      "title": "Which platforms and prices it covers",
-      "body": "This email marketing pricing calculator covers Mailchimp, Brevo, Klaviyo, MailerLite and Kit — the five platforms the site tracks in its pricing dataset. Where a platform charges by exact contact count the calculator gives you the number at your size; the rows below are each vendor's published entry points, read from the vendor's own pricing page. Two more contact-tiered platforms that comparisons often name sit outside the dataset: [activecampaign pricing](/activecampaign-pricing/) and [constant contact pricing](/constant-contact-pricing/) are each covered on their own page, with the same dated detail as the tables here.",
-      "points": [
-        "Read on 2 December 2026 (Mailchimp, Brevo, Klaviyo) and 9 December 2026 (MailerLite, Kit).",
-        "When a vendor moves a price or a free-plan cutoff, the correction is dated in the [price-change log](/updates/) before the calculator's dataset is updated."
-      ],
-      "table": {
-        "caption": "Entry-level monthly prices as published, read 2 and 9 December 2026",
-        "columns": [
-          "Platform",
-          "Plan",
-          "Price",
-          "What it covers"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Mailchimp",
-              "Essentials",
-              "$13/mo for 12 months",
-              "intro price, then the regular price applies"
-            ],
-            "status": "working",
-            "recordKey": "mailchimp-essentials",
-            "evidenceRefs": [
-              "ev_015"
-            ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://mailchimp.com/pricing/marketing/compare-plans/"
-          },
-          {
-            "cells": [
-              "Mailchimp",
-              "Standard",
-              "$20/mo for 12 months",
-              "up to 6,000 emails/mo; intro price, then regular"
-            ],
-            "status": "working",
-            "recordKey": "mailchimp-standard",
-            "evidenceRefs": [
-              "ev_013"
-            ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://mailchimp.com/pricing/"
-          },
-          {
-            "cells": [
-              "Mailchimp",
-              "Premium",
-              "$350/mo for 12 months",
-              "intro price, then the regular price applies"
-            ],
-            "status": "working",
-            "recordKey": "mailchimp-premium",
-            "evidenceRefs": [
-              "ev_015"
-            ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://mailchimp.com/pricing/marketing/compare-plans/"
-          },
-          {
-            "cells": [
-              "Brevo",
-              "Free",
-              "$0",
-              "no card needed, entry email caps"
-            ],
-            "status": "working",
-            "recordKey": "brevo-free",
-            "evidenceRefs": [
-              "ev_014"
-            ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://www.brevo.com/pricing/"
-          },
-          {
-            "cells": [
-              "Brevo",
-              "Starter",
-              "$9/mo or $97/yr",
-              "from 5,000 emails/mo, no Brevo logo"
-            ],
-            "status": "working",
-            "recordKey": "brevo-starter",
-            "evidenceRefs": [
-              "ev_014"
-            ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://www.brevo.com/pricing/"
-          },
-          {
-            "cells": [
-              "Brevo",
-              "Standard",
-              "$18/mo",
-              "automation, A/B testing"
-            ],
-            "status": "working",
-            "recordKey": "brevo-standard",
-            "evidenceRefs": [
-              "ev_014"
-            ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://www.brevo.com/pricing/"
-          },
-          {
-            "cells": [
-              "Brevo",
-              "Professional",
-              "$499/mo",
-              "from 150,000 emails/mo, 10 seats"
-            ],
-            "status": "working",
-            "recordKey": "brevo-professional",
-            "evidenceRefs": [
-              "ev_014"
-            ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://www.brevo.com/pricing/"
-          },
-          {
-            "cells": [
-              "Klaviyo",
-              "Free",
-              "$0",
-              "250 active profiles, 500 emails/mo"
-            ],
-            "status": "working",
-            "recordKey": "klaviyo-free",
-            "evidenceRefs": [
-              "ev_016"
-            ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://www.klaviyo.com/pricing"
-          },
-          {
-            "cells": [
-              "Klaviyo",
-              "Email",
-              "from $20/mo",
-              "500 active profiles, 5,000 emails/mo at entry"
-            ],
-            "status": "working",
-            "recordKey": "klaviyo-email",
-            "evidenceRefs": [
-              "ev_016"
-            ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://www.klaviyo.com/pricing"
-          },
-          {
-            "cells": [
-              "Klaviyo",
-              "Marketing",
-              "from $25/mo",
-              "everything in Email, more profiles; SMS is an add-on"
-            ],
-            "status": "working",
-            "recordKey": "klaviyo-marketing",
-            "evidenceRefs": [
-              "ev_016"
-            ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://www.klaviyo.com/pricing"
-          },
-          {
-            "cells": [
-              "MailerLite",
-              "Free",
-              "$0",
-              "250 subscribers, 2,500 emails/mo, 2 seats; sending locks past the cap"
-            ],
-            "status": "working",
-            "recordKey": "mailerlite-free",
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://www.mailerlite.com/pricing"
-          },
-          {
-            "cells": [
-              "MailerLite",
-              "Comfort",
-              "from $12/mo (500-contact tier); 10% off annual",
-              "5,000 emails/mo included at entry (10× the ceiling); tiers step by subscribers"
-            ],
-            "status": "working",
-            "recordKey": "mailerlite-comfort",
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://www.mailerlite.com/pricing"
-          },
-          {
-            "cells": [
-              "Kit",
-              "Free (Newsletter)",
-              "$0",
-              "10,000 subscribers; sends uncapped; Kit branding shown"
-            ],
-            "status": "working",
-            "recordKey": "kit-free",
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://kit.com/pricing"
-          },
-          {
-            "cells": [
-              "Kit",
-              "Creator",
-              "from $39/mo (1,000-subscriber step)",
-              "tiers step by subscribers; slider-rendered prices confirmed at checkout"
-            ],
-            "status": "working",
-            "recordKey": "kit-creator",
-            "observedAt": "2026-12-09",
-            "sourceUrl": "https://kit.com/pricing"
-          }
-        ],
-        "lastCheckedAt": "2026-12-09"
-      }
-    },
-    {
-      "id": "where-numbers-come-from",
-      "title": "Where each number comes from (capture date)",
-      "body": "Platform prices change without much announcement, and a comparison built on last year's page misleads. Every figure in the calculator carries the date it was read from the vendor's own page — the capture date — and when a platform's price or a free-plan cutoff moves, the change is logged on the [price-changes page](/updates/) before the calculator's dataset is updated.",
-      "items": [
-        {
-          "title": "Change log",
-          "body": "When a vendor moves a price or a free-plan cutoff, the [price change log](/updates/) records what changed and when, so a comparison you saved stays honest."
-        },
-        {
-          "title": "Independent",
-          "body": "This is an independent site run by its owner. It is not affiliated with, sponsored by or endorsed by any platform it quotes, and no vendor sees your inputs."
-        }
-      ]
-    },
-    {
-      "id": "cost-drivers",
-      "title": "What moves the price",
-      "body": "Email marketing cost is set by a handful of things, and the calculator accounts for each one. Knowing which driver your list hits helps you predict the next price jump before it lands on your bill.",
-      "table": {
-        "caption": "What moves the bill",
-        "columns": [
-          "Driver",
-          "How it moves the bill",
-          "Read from the vendor pages"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Contact count",
-              "Every platform prices by list size in steps, so 4,900 and 5,100 contacts can sit in different paid tiers.",
-              "Mailchimp's Free plan stops at 250 contacts; Klaviyo's free tier covers 250 active profiles."
-            ]
-          },
-          {
-            "cells": [
-              "Monthly email volume",
-              "Some platforms cap emails per month as well as contacts: a large list with light sending can price very differently from the same list sending weekly.",
-              "Brevo's Starter plan begins at 5,000 emails per month."
-            ]
-          },
-          {
-            "cells": [
-              "Pricing tier",
-              "Where your two numbers land decides the plan name and the price.",
-              "Mailchimp's Standard plan sends up to 6,000 emails each month; its dated entry price is in the direct answer above."
-            ]
-          },
-          {
-            "cells": [
-              "Overage fees",
-              "Charged when a contact or email send limit is exceeded — a plan that looks cheapest at your current size can cost more the month your list grows past its cap.",
-              "Mailchimp applies them, per its own pricing page notes."
-            ]
-          },
-          {
-            "cells": [
-              "SMS add-on",
-              "Text messaging is priced separately where it exists at all.",
-              "Klaviyo: SMS and MMS are an add-on to the Email and Marketing plans; Brevo and Mailchimp price texts outside the email plans."
-            ]
-          }
-        ],
-        "note": "Vendor examples read from each platform's own pricing page; the dated rows are in the direct answer above."
-      }
-    },
-    {
-      "id": "billing-pitfalls",
-      "title": "Common subscription billing traps",
-      "body": "Subscription billing rewards the vendor when you stop watching the counter. These are the traps that recur on every contact-priced platform — each one has a specific check, and the calculator runs the important one before you renew.",
-      "table": {
-        "caption": "The traps that recur on every contact-priced platform, and the check for each",
-        "columns": [
-          "The trap",
-          "What it does",
-          "The check"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "The peak your bill is set on",
-              "Contact-priced plans bill the highest stored count you reach in the cycle: an import or a seasonal push lifts the whole cycle's bill, and deleting those subscribers afterwards does not rewind it.",
-              "Check the audience counter before renewal, not after — the calculator runs this one before you renew."
-            ]
-          },
-          {
-            "cells": [
-              "The promo rate that expires",
-              "Introductory rates end and the regular rate returns.",
-              "Budget from the regular rate, never the intro price — Mailchimp's first-year discounts on Standard and Premium among them."
-            ]
-          },
-          {
-            "cells": [
-              "The annual lock-in",
-              "Annual billing holds a tier's rate for a year, but the tier still applies: a list that outgrows its band mid-year pays peak-contact prices on top of the commitment.",
-              "Run the free projection before committing either way."
-            ]
-          },
-          {
-            "cells": [
-              "The cancellation that still bills",
-              "A paid period already bought usually runs to its end and is not refunded pro rata.",
-              "Downgrade to the free tier first if you want sending to continue without another charge."
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "platform-pages",
-      "title": "Where to go next: the platform pages",
-      "itemsTable": true,
-      "tableHeaders": ["Page", "What it gives you"],
-      "body": "The receipt above is the whole answer for most lists, but the estimate is also a doorway — each page below takes one thread further.",
-      "items": [
-        {
-          "title": "Email marketing cost comparison",
-          "body": "Mailchimp next to Brevo and Klaviyo at your list size, ranked, with the same capture dates on every figure — open the [email marketing cost comparison](/email-marketing-cost-comparison/)."
-        },
-        {
-          "title": "Mailchimp pricing calculator",
-          "body": "A single platform in depth: contact tiers, peak contact billing, what happens when you cross a limit. [Open it](/platforms/mailchimp-pricing-calculator/)."
-        },
-        {
-          "title": "Email marketing cost guide",
-          "body": "The vendor-neutral math behind every bill, walked step by step. [how much does email marketing cost](/how-much-does-email-marketing-cost/)."
-        },
-        {
-          "title": "Price-change log",
-          "body": "Dates every correction, so an estimate you saved last month can be checked against today's rates before you budget from it. [Open the log](/updates/)."
-        }
-      ]
-    },
-    {
-      "id": "plans",
-      "title": "Keep the comparison",
-      "body": "The calculation is free and stays free: no account, no plan, and no limit on how many comparisons you run, with the CSV export and the print version included. Details: [how the site is funded](/pricing/)."
-    },
-    {
-      "id": "closing",
-      "title": "Back to the calculator",
-      "body": "Your list size and send volume are all it takes to see the real monthly cost.",
-      "items": [
-        {
-          "title": "Free, no account",
-          "body": "Enter two figures, get every platform's price side by side, with the source and the date attached to each number."
-        }
-      ]
+      "id": "faq",
+      "title": "Email marketing cost calculator FAQ",
+      "body": "Short answers to the questions visitors ask after their first calculation. The tables and methods behind these figures are on the comparison and updates pages."
     }
   ],
   "faq": [
     {
-      "question": "What counts as a contact in these calculators?",
-      "answer": "A contact is any subscriber in your list that the platform bills you for. Definitions differ slightly: Klaviyo counts active profiles you can market to, while Mailchimp counts contacts across its audience. Because billing tiers step by contact count, a small definitional gap can move you into the next paid tier, which is why the calculator asks for the number your platform reports rather than your best guess."
+      "question": "Is the calculator's figure what I will actually be billed?",
+      "answer": "It is an estimate built from each platform's published prices at your list size and send volume, last checked 21 December 2026. Platform prices change quietly and some cells are calculated from published rules rather than a listed price, so confirm the final number on the platform's own checkout before you commit to a plan."
     },
     {
-      "question": "Do the results include overage fees?",
-      "answer": "The result shows each platform's plan price at your size and flags when your contact count or send volume sits near a plan limit. The vendors themselves document additional charges past a limit; Mailchimp's pricing page notes that overages apply if the contact or email send limit is exceeded. If a vendor publishes an exact overage rate, the calculator applies it; otherwise it flags the risk instead of inventing a figure."
+      "question": "Which list sizes does the calculator use?",
+      "answer": "It computes your exact subscriber count, but the underlying price records are taken at the breakpoints platforms themselves charge at: 500, 1,000, 2,500, 5,000, 10,000, 25,000, 50,000 and 100,000 contacts. Your bill jumps at each tier, not smoothly, which is why two lists of 9,800 and 10,500 can pay very different amounts."
     },
     {
-      "question": "How much does SMS cost on top of email?",
-      "answer": "Text messaging is never bundled into the email price. Klaviyo lists SMS and MMS as an add-on to its Email and Marketing plans, and Brevo and Mailchimp price text messages separately from email too. Where a vendor publishes SMS pricing for your country and volume, the calculator adds it as its own line so you can see the email and text costs apart."
+      "question": "Can I share a calculation with someone else?",
+      "answer": "Yes. Your list size, send volume and billing period are kept in the page address, so the link you copy reopens the same result. Teams use it to agree on a platform before anyone opens a paid account."
     },
     {
-      "question": "How current are the prices?",
-      "answer": "Every figure was read on the vendor's own pricing page on 2 December 2026 and each figure carries its own date. When a platform changes a price or a free-plan cutoff, the change is logged publicly before the calculator's dataset is updated. If a number here and the vendor's page ever disagree, the vendor's own page wins, and the [contact page](/contact/) takes corrections."
-    },
-    {
-      "question": "What happens to the numbers I enter?",
-      "answer": "Comparisons you save are kept in your own browser's storage, not on a server; what the site stores is listed in the [privacy policy](/privacy/). Nothing is required to run a free comparison: no account, no card, no email address."
-    },
-    {
-      "question": "Can I compare a projection for next year?",
-      "answer": "Yes — the projection is free. Every receipt includes a 12-month projection at today's captured rates, side by side for Mailchimp, Brevo, Klaviyo, MailerLite and Kit, so you can see which platform becomes expensive first. Where a platform sells annual billing, the projection charges the year up front in month 1, the way the vendor actually bills it. Save the comparison in your browser and re-run it whenever your list changes."
-    },
-    {
-      "question": "Why does email marketing pricing vary so much between businesses?",
-      "answer": "Because vendors bill in tiers set by your contact count, and every tier has a different plan limit. Two businesses with the same audience can pay very different amounts once one crosses into the next tier, or sends more emails than its plan allows. The [email marketing pricing](/how-much-does-email-marketing-cost/) guide walks through the vendor-neutral math by list size and sending volume, with each vendor's own published limits. ActiveCampaign and Constant Contact sit outside the calculator's five; [ActiveCampaign pricing](/activecampaign-pricing/) and [Constant Contact pricing](/constant-contact-pricing/) each lay out that vendor's full price ladder, dated from its own pricing page."
-    },
-    {
-      "question": "How do I read the calculator's price output?",
-      "answer": "Each receipt lists the plan each vendor would put you on at your contact count and monthly sends, cheapest first, with the date the figure was captured. Where a vendor's free tier covers your size, the receipt shows $0 and the free limit you sit under; past that limit it shows the smallest paid plan and the tier it lands in. Nothing here is a quote — it is the vendor's published rate at your numbers, and the [free email marketing cost calculator](/#calculator) re-runs it whenever you change the inputs."
+      "question": "How often are the prices re-checked?",
+      "answer": "The comparison records are refreshed on a weekly loop and every check is dated, so you can see how fresh a figure is before you rely on it. The site keeps a log of recorded price moves on the [updates page](/updates/), so a change does not pass silently."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "SoftwareApplication",
+        "@type": "WebApplication",
         "name": "Email Marketing Cost Calculator",
-        "applicationCategory": "FinanceApplication",
-        "operatingSystem": "Web",
         "url": "https://emailmarketingcostcalculator.com/",
-        "description": "Calculates monthly email marketing cost by contact count and send volume across Mailchimp, Brevo, Klaviyo, MailerLite and Kit, with dated citations to each vendor's pricing page.",
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Free",
-            "price": "0",
-            "priceCurrency": "USD"
-          }
-        ]
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What counts as a contact in these calculators?",
+            "name": "Is the calculator's figure what I will actually be billed?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A contact is any subscriber in your list that the platform bills you for. Klaviyo counts active profiles you can market to, while Mailchimp counts contacts across its audience. Billing tiers step by contact count, so the calculator asks for the number your platform reports."
+              "text": "It is an estimate built from each platform's published prices at your list size and send volume, last checked 21 December 2026. Platform prices change quietly and some cells are calculated from published rules rather than a listed price, so confirm the final number on the platform's own checkout before you commit to a plan."
             }
           },
           {
             "@type": "Question",
-            "name": "Do the results include overage fees?",
+            "name": "Which list sizes does the calculator use?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The result flags when your contact count or send volume sits near a plan limit. Mailchimp's pricing page notes that overages apply if the contact or email send limit is exceeded; where a vendor publishes an exact overage rate, the calculator applies it."
+              "text": "It computes your exact subscriber count, but the underlying price records are taken at the breakpoints platforms themselves charge at: 500, 1,000, 2,500, 5,000, 10,000, 25,000, 50,000 and 100,000 contacts. Your bill jumps at each tier, not smoothly, which is why two lists of 9,800 and 10,500 can pay very different amounts."
             }
           },
           {
             "@type": "Question",
-            "name": "How current are the prices?",
+            "name": "Can I share a calculation with someone else?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Every figure was read on the vendor's own pricing page on 2 December 2026 and each figure carries its own date. Changes are logged publicly before the dataset updates."
+              "text": "Yes. Your list size, send volume and billing period are kept in the page address, so the link you copy reopens the same result. Teams use it to agree on a platform before anyone opens a paid account."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How often are the prices re-checked?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The comparison records are refreshed on a weekly loop and every check is dated, so you can see how fresh a figure is before you rely on it. The site keeps a log of recorded price moves on the updates page, so a change does not pass silently."
             }
           }
         ]

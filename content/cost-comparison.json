@@ -1,0 +1,453 @@
+{
+  "title": "Email Marketing Cost Comparison (Checked Dec 2026)",
+  "description": "Email marketing cost comparison at eight list sizes, 500 to 100,000 contacts, across seven platforms. Month-to-month prices, every cell checked 21 December 2026.",
+  "h1": "Email Marketing Cost Comparison",
+  "heroText": "This email marketing cost comparison puts seven platforms side by side at eight list sizes, from 500 contacts to 100,000. All figures are month-to-month prices checked 21 December 2026, with free plans left out, so you are comparing what a working list actually costs. For a bill built on your own numbers, use the calculator on the home page.",
+  "ctas": [
+    {
+      "label": "Calculate my own bill",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Mailchimp costs by list size",
+      "href": "/platforms/mailchimp-pricing-calculator/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "answer",
+      "title": "What this comparison shows",
+      "body": "Email platform pricing is tiered, so the cheapest option at 2,500 contacts is often not the cheapest at 25,000. The tables below record the monthly price each vendor charges at the breakpoints vendors themselves sell at, so you can see where the lines cross. For one platform in depth, see [Mailchimp costs by list size](/platforms/mailchimp-pricing-calculator/) or [Klaviyo pricing](/klaviyo-pricing/).",
+      "items": [
+        {
+          "title": "Month-to-month prices",
+          "body": "Every figure is the month-to-month rate. Annual billing usually costs less per month, and each vendor discounts it differently, so a yearly quote can change the ranking."
+        },
+        {
+          "title": "Cheapest paid plan per vendor",
+          "body": "Plans are not feature-matched. Each vendor enters the table on the cheapest paid plan it sells, which is the right comparison if you only need sending."
+        },
+        {
+          "title": "Confidence labels",
+          "body": "Cells marked verified come from the vendor's own published price; cells marked derived are calculated from published rules and are estimates, not quotes."
+        },
+        {
+          "title": "Where the records come from",
+          "body": "The price records are from [SideBySend](https://sidebysend.com), which reads vendor pricing pages on a weekly loop and timestamps every cell. Snapshot 13, checked 21 December 2026, is the set below."
+        }
+      ]
+    },
+    {
+      "id": "cost-table",
+      "title": "Cost table",
+      "body": "The same weekly price snapshot that powers the calculator, laid out as a table. Verified figures come straight from vendor pricing pages; derived figures apply the vendor's published rules to the list size, and are marked as such.",
+      "table": {
+        "caption": "Cheapest paid plan at each list size, month-to-month, checked 21 December 2026",
+        "columns": [
+          "List size",
+          "Vendor",
+          "Plan",
+          "Monthly price",
+          "Type"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "500",
+              "Brevo",
+              "Starter",
+              "$18",
+              "verified"
+            ],
+            "status": "working",
+            "recordKey": "cheapest-500-brevo",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "1,000",
+              "Moosend",
+              "Pro",
+              "$16",
+              "verified"
+            ],
+            "status": "working",
+            "recordKey": "cheapest-1000-moosend",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "2,500",
+              "Brevo",
+              "Starter",
+              "$49",
+              "derived"
+            ],
+            "status": "working",
+            "recordKey": "cheapest-2500-brevo",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "5,000",
+              "Brevo",
+              "Starter",
+              "$69",
+              "derived"
+            ],
+            "status": "working",
+            "recordKey": "cheapest-5000-brevo",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "10,000",
+              "Brevo",
+              "Starter",
+              "$89",
+              "derived"
+            ],
+            "status": "working",
+            "recordKey": "cheapest-10000-brevo",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "25,000",
+              "Brevo",
+              "Starter",
+              "$139",
+              "derived"
+            ],
+            "status": "working",
+            "recordKey": "cheapest-25000-brevo",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "50,000",
+              "Brevo",
+              "Standard",
+              "$249",
+              "derived"
+            ],
+            "status": "working",
+            "recordKey": "cheapest-50000-brevo",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "100,000",
+              "Brevo",
+              "Standard",
+              "$429",
+              "derived"
+            ],
+            "status": "working",
+            "recordKey": "cheapest-100000-brevo",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://sidebysend.com/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-21"
+      }
+    },
+    {
+      "id": "hidden-costs",
+      "title": "Hidden fees the plan price hides",
+      "body": "The monthly figure is rarely the whole email marketing cost. Four charges routinely appear on the invoice without appearing on the pricing page headline, and they differ enough between vendors to change the ranking above.",
+      "items": [
+        {
+          "title": "Contact-based vs email-based billing",
+          "body": "Omnisend, for example, prices by contact count: $330/month at 50,000 contacts and $1,120/month at 150,000, while its email-volume plans run $65/month at 60,000 emails and $720/month at 1.2 million. A low-sender on a big list and a high-sender on a small one get opposite answers from the same vendor. Omnisend publishes these figures in its own [email marketing cost breakdown](https://www.omnisend.com/blog/email-marketing-cost/)."
+        },
+        {
+          "title": "Crossing a tier",
+          "body": "Tiered pricing means a list that grows past a breakpoint can double its bill overnight. Mailchimp Essentials, for instance, charges $110 at 10,000 contacts but $270 at 25,000. Check where your next tier starts before a campaign that grows your list."
+        },
+        {
+          "title": "Annual billing",
+          "body": "Most vendors discount annual billing by roughly the price of one to two months. The discount is only worth taking if your list size will not change, because tiers are re-evaluated when you renew. To see what a year costs all-in, use the [budget planner](/email-marketing-budget/)."
+        },
+        {
+          "title": "Migration and setup",
+          "body": "Moving lists and automations between platforms can carry a fee or require a paid plan. Some vendors, such as Omnisend, offer free migrations from certain platforms with a dedicated team, which can make switching cheaper than the price table suggests."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Cost comparison FAQ",
+      "body": "Short answers to what readers ask about the figures in the tables above. Platform-specific costs live on the platform pages."
+    },
+    {
+      "id": "vendor-grid",
+      "title": "Vendor grid",
+      "body": "Every vendor at every breakpoint, month-to-month, from the same weekly snapshot. A blank cell means the vendor's cheapest plan does not sell at that list size.",
+      "table": {
+        "caption": "Every vendor at every list size, monthly price, Snapshot 13",
+        "columns": [
+          "Vendor (plan)",
+          "500",
+          "1k",
+          "2.5k",
+          "5k",
+          "10k",
+          "25k",
+          "50k",
+          "100k"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Mailchimp Essentials",
+              "$13",
+              "$26.50",
+              "$45",
+              "$75",
+              "$110",
+              "$270",
+              "$385",
+              "n/a"
+            ],
+            "status": "working",
+            "recordKey": "sbs-mailchimp",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "MailerLite Comfort",
+              "$12",
+              "$19",
+              "$33",
+              "$49",
+              "$89",
+              "$179",
+              "$319",
+              "$439"
+            ],
+            "status": "working",
+            "recordKey": "sbs-mailerlite",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "Kit Creator",
+              "$39",
+              "$39",
+              "$59",
+              "$89",
+              "$139",
+              "$199",
+              "$379",
+              "$679"
+            ],
+            "status": "working",
+            "recordKey": "sbs-kit",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "Brevo Standard",
+              "$18",
+              "$35",
+              "$49",
+              "$69",
+              "$89",
+              "$139",
+              "$249",
+              "$429"
+            ],
+            "status": "working",
+            "recordKey": "sbs-brevo",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "beehiiv Lite",
+              "$59",
+              "$59",
+              "$79",
+              "$109",
+              "$139",
+              "$199",
+              "$299",
+              "$469"
+            ],
+            "status": "working",
+            "recordKey": "sbs-beehiiv",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "ActiveCampaign Starter",
+              "$19",
+              "$19",
+              "$49",
+              "$99",
+              "$189",
+              "$489",
+              "n/a",
+              "n/a"
+            ],
+            "status": "working",
+            "recordKey": "sbs-activecampaign",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "Moosend Pro",
+              "$9",
+              "$16",
+              "$32",
+              "$48",
+              "$88",
+              "$160",
+              "$315",
+              "$624"
+            ],
+            "status": "working",
+            "recordKey": "sbs-moosend",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://sidebysend.com/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-21"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why do some cells say derived instead of a verified price?",
+      "answer": "Vendors publish some prices only as rules, such as a per-contact rate, rather than a listed figure. A derived cell applies those published rules to a given list size, which makes it an estimate rather than a quote. Both kinds of cell are dated, and the weekly snapshot records show when either type last changed."
+    },
+    {
+      "question": "Do these figures include annual billing discounts?",
+      "answer": "No. Every figure here is the month-to-month rate, because that is the price you can verify against a vendor's public page today. Annual billing typically lowers the monthly equivalent, but each vendor discounts it differently and locks the tier for a year, so it is compared separately on the platform pages."
+    },
+    {
+      "question": "How do I check the price I would actually pay?",
+      "answer": "Take your subscriber count and monthly send volume to the vendor's own pricing page, or put them into the calculator on this site's home page for the same figures across platforms. Before checkout, confirm the tier the vendor assigns you, since plans are sold at the fixed breakpoints listed above, not at your exact count."
+    },
+    {
+      "question": "Which platform is cheapest for my list?",
+      "answer": "It depends on size and volume, which is why this page is a table and not a verdict. Moosend and MailerLite lead at small lists, Brevo at mid and large sizes, and the cheapest option at 2,500 contacts is not the cheapest at 50,000. Enter your own numbers in the calculator to see your bill side by side."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Email Marketing Cost Comparison (Checked Dec 2026)",
+        "url": "https://emailmarketingcostcalculator.com/email-marketing-cost-comparison/",
+        "author": {
+          "@type": "Organization",
+          "name": "Email Marketing Cost Calculator"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Email Marketing Cost Calculator"
+        },
+        "dateModified": "2026-12-28"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why do some cells say derived instead of a verified price?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Vendors publish some prices only as rules, such as a per-contact rate, rather than a listed figure. A derived cell applies those published rules to a given list size, which makes it an estimate rather than a quote. Both kinds of cell are dated, and the weekly snapshot records show when either type last changed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do these figures include annual billing discounts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every figure here is the month-to-month rate, because that is the price you can verify against a vendor's public page today. Annual billing typically lowers the monthly equivalent, but each vendor discounts it differently and locks the tier for a year, so it is compared separately on the platform pages."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I check the price I would actually pay?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Take your subscriber count and monthly send volume to the vendor's own pricing page, or put them into the calculator on this site's home page for the same figures across platforms. Before checkout, confirm the tier the vendor assigns you, since plans are sold at the fixed breakpoints listed above, not at your exact count."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which platform is cheapest for my list?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It depends on size and volume, which is why this page is a table and not a verdict. Moosend and MailerLite lead at small lists, Brevo at mid and large sizes, and the cheapest option at 2,500 contacts is not the cheapest at 50,000. Enter your own numbers in the calculator to see your bill side by side."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,445 +1,900 @@
 {
-  "title": "Email Marketing Cost Calculator",
-  "description": "Enter your contacts and monthly sends to see what Mailchimp, Brevo and Klaviyo really cost you, computed from each vendor's own dated pricing page.",
+  "title": "Email Marketing Cost Calculator – Compare Prices by List Size",
+  "description": "Free email marketing cost calculator: enter your list size to compare monthly and yearly prices across ESPs, with hidden fees and the date every price was checked.",
   "brandName": "Email Marketing Cost Calculator",
   "domain": "emailmarketingcostcalculator.com",
   "language": "en",
   "locales": [],
   "routes": [
-    {
-      "path": "/",
-      "contentKey": "home",
-      "title": "Email Marketing Cost Calculator – Mailchimp, Brevo, Klaviyo",
-      "description": "Free email marketing cost calculator. Enter your contacts and sends to see what Mailchimp, Brevo and Klaviyo charge, each figure dated and sourced.",
-      "index": true,
-      "canonical": "/",
-      "navLabel": "Calculator",
-      "role": "home",
-      "routeArchetype": "home_tool",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "29b21289fd6af64c1f7c8ad42da92cad286eaaeb5c50a463b7ee00679ee2a75f",
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": "copy:25261756d38c44330186f6401b6fdfe681801bdfe051ff0f21cae8636cc97cfe",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-03"
-    },
-    {
-      "path": "/pricing/",
-      "contentKey": "pricing",
-      "title": "Email Marketing Cost Calculator Pricing",
-      "description": "Nothing on this site costs money: the calculator, the 12-month projection, the exports and saved comparisons are all free, with no account and no upgrade. How the site is funded by affiliate commissions instead.",
-      "index": true,
-      "canonical": "/pricing/",
-      "navLabel": "Pricing",
-      "role": "pricing",
-      "routeArchetype": "pricing",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/pricing/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "d14cab55fdee78a6fdde5bee216c9bcb049deb84245fa27de1f633b628b5b044",
-      "requiredStates": [
-        "plans_ready",
-        "checkout_unavailable_or_removed"
-      ],
-      "requiredActions": [
-        "inspect_plan_limits",
-        "select_plan_or_contact"
-      ],
-      "copyContractRef": "copy:d0770d19ebe32037e2e6a3d484428306f6bc7d1c3aea56fa37db30df1dec4908",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-03"
-    },
-    {
-      "path": "/updates/",
-      "contentKey": "updates",
-      "title": "Email Platform Price Changes — Dated Capture Log",
-      "description": "A dated log of every pricing change and correction recorded for Mailchimp, Brevo and Klaviyo — the same dated captures the email cost calculator quotes on every receipt.",
-      "index": true,
-      "canonical": "/updates/",
-      "navLabel": "Price-change log",
-      "routeArchetype": "article_guide",
-      "lastModified": "2026-12-03"
-    },
-    {
-      "path": "/privacy/",
-      "contentKey": "privacy",
-      "title": "Privacy Policy – Email Marketing Cost Calculator",
-      "description": "What the Email Marketing Cost Calculator stores, who processes it, and how to ask for your data to be deleted.",
-      "index": false,
-      "canonical": "/privacy/",
-      "navLabel": "Privacy",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/privacy/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "58f7cde5c21db693cf5a40a5e5a022cf5a320d6c7604f54e4ee28e3e6fb8ddb2",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:084aff0bc6537c679b5253fafe6320e615496136310c8c6c62eafe72802fbd24",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-03"
-    },
-    {
-      "path": "/terms/",
-      "contentKey": "terms",
-      "title": "Terms of Use – Email Marketing Cost Calculator",
-      "description": "The terms that govern use of the Email Marketing Cost Calculator: acceptable use, what the estimates are, and limits of liability.",
-      "index": false,
-      "canonical": "/terms/",
-      "navLabel": "Terms",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/terms/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "d7f5266082ce13f87239766c83f6a9f7076a3eda1b08c48fd7a19af64fe0b89b",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:3ee7f2e21c62db6b4d64508e0e9989eaf2e0befe2e7c9ad6b6d99d979eb369cc",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-03"
-    },
-    {
-      "path": "/refund-policy/",
-      "contentKey": "refund-policy",
-      "title": "Refund and Cancellation Policy – Email Marketing Cost Calculator",
-      "description": "Email Marketing Cost Calculator is free and takes no payments. What that means for billing and refunds, and what to do about a charge you believe relates to this site.",
-      "index": false,
-      "canonical": "/refund-policy/",
-      "navLabel": "Refunds",
-      "role": "legal",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/refund-policy/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "ff0f5a11e63b132689919df5ae4315dd14424cb63327fc602df10c5f82f69e4e",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:dc23ed8b1fb419025a7427de047709a177fd9eca1b334a3fdfcaa86d16f51e4d",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-03"
-    },
-    {
-      "path": "/cookies/",
-      "contentKey": "cookies",
-      "title": "Cookie Policy – Email Marketing Cost Calculator",
-      "description": "Cookie Policy for Email Marketing Cost Calculator: data practices, commitments, and how to reach the operator.",
-      "index": false,
-      "canonical": "/cookies/",
-      "navLabel": "Cookies",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "publicExposure": true,
-      "lastModified": "2026-12-03"
-    },
-    {
-      "path": "/refund/",
-      "contentKey": "refund",
-      "title": "Refund Policy – Email Marketing Cost Calculator",
-      "description": "The refund policy for Email Marketing Cost Calculator: the site charges nothing, what to do about a charge you believe relates to it, and its non-affiliation statement.",
-      "index": false,
-      "canonical": "/refund/",
-      "navLabel": "Refund",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "publicExposure": true,
-      "lastModified": "2026-12-03"
-    },
-    {
-      "path": "/contact/",
-      "contentKey": "contact",
-      "title": "Contact Us – Email Marketing Cost Calculator",
-      "description": "Write to the Email Marketing Cost Calculator about a result that looks wrong, a missing platform, your plan or billing, or a privacy request.",
-      "index": true,
-      "canonical": "/contact/",
-      "navLabel": "Contact",
-      "role": "contact",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/contact/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "71e5fdda95c9b99b8b3670fd8c2b4a5f428725c609ac80714a297a449c27b51b",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:849345819a1a94ccad7bf7d1b32a4be9589479fe46cf2696e7bca020fcb380b0",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-03"
-    },
-    {
-      "path": "/platforms/mailchimp-pricing-calculator/",
-      "contentKey": "mailchimp-pricing-calculator",
-      "role": "tool_variant",
-      "title": "Mailchimp Pricing Calculator – Cost by Contacts & Sends",
-      "description": "Estimate your Mailchimp monthly cost by contacts and send volume, with tiers, contact-based billing, overages and add-ons explained with dated, sourced figures.",
-      "index": true,
-      "navLabel": "Mailchimp calculator",
-      "lastModified": "2026-12-08",
-      "canonical": "/platforms/mailchimp-pricing-calculator/"
-    },
-    {
-      "path": "/how-much-does-email-marketing-cost/",
-      "contentKey": "how-much-does-email-marketing-cost",
-      "role": "guide",
-      "title": "How Much Does Email Marketing Cost? A Plain Guide",
-      "description": "Typical monthly email marketing costs by list size, what drives the price — contacts, sends, features — and how to estimate your bill before you pick a platform.",
-      "index": true,
-      "navLabel": "Email marketing cost",
-      "lastModified": "2026-12-11",
-      "canonical": "/how-much-does-email-marketing-cost/"
-    },
-    {
-      "path": "/email-marketing-cost-comparison/",
-      "contentKey": "email-marketing-cost-comparison",
-      "role": "compare",
-      "title": "Email Marketing Cost Comparison (Verified Prices)",
-      "description": "Compare email marketing costs side by side at your exact list size, with date-stamped verified prices, real first-year totals and the billing traps sticker pages hide.",
-      "index": true,
-      "navLabel": "Cost comparison",
-      "lastModified": "2026-12-11",
-      "canonical": "/email-marketing-cost-comparison/"
-    },
-    {
-      "path": "/cheaper-alternative-to-mailchimp/",
-      "contentKey": "cheaper-alternative-to-mailchimp",
-      "role": "compare",
-      "title": "Cheaper Alternatives to Mailchimp: Real Cost Compared",
-      "description": "Mailchimp bill higher than expected? See the cheapest workable platform at your contact count, with dated vendor prices, overage warnings and migration cost.",
-      "index": true,
-      "navLabel": "Mailchimp Alternatives",
-      "lastModified": "2026-12-16",
-      "canonical": "/cheaper-alternative-to-mailchimp/"
-    },
-    {
-      "path": "/klaviyo-pricing/",
-      "contentKey": "klaviyo-pricing",
-      "role": "guide",
-      "title": "Klaviyo Pricing 2026: Plans, Costs & Billing Explained",
-      "description": "Klaviyo pricing explained: current plan costs by contact count, how billing works, and what a 12,500-contact list really pays — dated and verified.",
-      "index": true,
-      "navLabel": "Klaviyo pricing",
-      "lastModified": "2026-12-17",
-      "canonical": "/klaviyo-pricing/"
-    },
-    {
-      "path": "/activecampaign-pricing/",
-      "contentKey": "activecampaign-pricing",
-      "role": "article",
-      "title": "ActiveCampaign Pricing: Price Ladder & Platform Comparison",
-      "description": "The full ActiveCampaign price ladder by contact count, with dated sources, plus cost comparisons against Mailchimp, Brevo, Klaviyo, MailerLite and Kit.",
-      "index": true,
-      "navLabel": "ActiveCampaign Pricing",
-      "lastModified": "2026-12-21",
-      "canonical": "/activecampaign-pricing/"
-    },
-    {
-      "path": "/constant-contact-pricing/",
-      "contentKey": "constant-contact-pricing",
-      "role": "article",
-      "title": "Constant Contact Pricing: Price Ladder by List Size",
-      "description": "Constant Contact pricing by list size, with a dated price ladder and how its $12/mo entry plan compares on cost with Mailchimp, Brevo, Klaviyo, MailerLite and Kit.",
-      "index": true,
-      "navLabel": "Constant Contact Pricing",
-      "lastModified": "2026-12-21",
-      "canonical": "/constant-contact-pricing/"
-    },
-    {
-      "path": "/email-marketing-budget/",
-      "contentKey": "email-marketing-budget",
-      "role": "guide",
-      "title": "Email Marketing Budget: How to Plan and Set One",
-      "description": "Plan an email marketing budget from your contact count and send volume. Use the calculator's dated costs, add headroom for overages, and re-check as your list grows.",
-      "index": true,
-      "navLabel": "Email marketing budget",
-      "lastModified": "2026-12-26",
-      "canonical": "/email-marketing-budget/"
-    }
-  ],
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Email Marketing Cost Calculator – Prices by List Size",
+    "description": "Free email marketing cost calculator. Enter your list size and sends to see monthly and 12-month costs across Mailchimp, Klaviyo, Brevo, MailerLite and Kit.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Calculator",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "7cd862c4b33936a834e3d4d2a976f5fc8a8e41ffb75be6f6fb94a2f7c6976589",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:ebdf5b4211fe42482ddf26255f26e344531ec375bf43645ede2c428f24392229",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/email-marketing-cost-comparison/",
+    "contentKey": "cost-comparison",
+    "title": "Email Marketing Cost Comparison (Checked Dec 2026)",
+    "description": "Email marketing cost comparison at eight list sizes, 500 to 100,000 contacts, across seven platforms. Month-to-month prices, every cell checked 21 December 2026.",
+    "index": true,
+    "canonical": "/email-marketing-cost-comparison/",
+    "navLabel": "Cost Comparison",
+    "role": "compare",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/email-marketing-cost-comparison/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "de7d45ee4a1b930d85abb63487ac6a1473708e7a8115999ed2acf78f57df3e25",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:cad9b6db3002cd4da65423681cf93d3d231193b492b9d22f47349637c76a5030",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Email Marketing Cost Calculator Pricing – Pro Plans & Report Packs",
+    "description": "Pro plans from $9 a month (first month $1 for new customers) or a Report Pack at $19 once. Save 17% on yearly billing. Full plan details and billing FAQ.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "fc05bd35a306e33561d4f5a5119e741beca0657e4f747fe363f3351ad1a0194c",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:1120d14ff84e41e4dce22fe20f35760ecdd86d8357dd52bebcf9464706621fda",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/how-much-does-email-marketing-cost/",
+    "contentKey": "how-much-email-marketing-cost",
+    "title": "How Much Does Email Marketing Cost? Costs by List Size",
+    "description": "How much does email marketing cost? A 500-contact list runs $9 to $13 a month, 2,500 runs $15 to $45, 10,000 runs $25 to $109. See the breakdown and price table.",
+    "index": true,
+    "canonical": "/how-much-does-email-marketing-cost/",
+    "navLabel": "Email Costs",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/how-much-does-email-marketing-cost/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "c2eacc6e0c25009596ac5a570acfe99971a33d152b85465caee21c6229273877",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:6756e89ab4e8de627facbf01b5cc45dba45f4ae73ede7b30cca512a6c5f296e6",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Email Marketing Cost Calculator",
+    "description": "Write to the owner of Email Marketing Cost Calculator: report a wrong result, suggest a feature, or ask about a paid plan. The form on this page reaches the site directly.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "c51d15136b26a03298892ae82fe6ba14077e89fc89d13cc95d6d5c02ff425b8f",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:1ba1d1dd990ce8c79dfb47fbe147804888277ce83e0ba2231807f4e7b2cccca3",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy | Email Marketing Cost Calculator",
+    "description": "How Email Marketing Cost Calculator handles data: what the calculator stores, what paid accounts keep, cookies, and how to request deletion.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:54f788b6d0de6249a5c015aed9b7a243d19ba4a4a9fcc2de4930f8b3b65fc5f5",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Service | Email Marketing Cost Calculator",
+    "description": "Terms for using Email Marketing Cost Calculator: what the estimates are, paid plan terms, refunds, and acceptable use.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:3ddbcd6e036bc716a6503602a2a8b70f71bcb74ea89711e4207f055f669c1216",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/updates/",
+    "contentKey": "updates",
+    "title": "Site Updates & Email Platform Price History",
+    "description": "The price history log behind Email Marketing Cost Calculator: weekly-checked platform prices at eight list sizes, plus what changed on this site and when.",
+    "index": true,
+    "canonical": "/updates/",
+    "navLabel": "Updates",
+    "role": "article",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/updates/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "e0093820abd032b6298694ad0174ddff686868afa3ed93234cc8aa9ac4a5dec1",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:c3861e531171a33828edbe12b1399de1543c332dccf5a8a619f0599de6e8865a",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/platforms/mailchimp-pricing-calculator/",
+    "contentKey": "mailchimp-pricing-calculator",
+    "title": "Mailchimp Pricing Calculator – Cost by List Size",
+    "description": "Estimate your Mailchimp bill by contact list size. Free plan caps at 250 contacts; see how tiers, send limits and overage charges move the total. Checked Dec 2026.",
+    "index": true,
+    "canonical": "/platforms/mailchimp-pricing-calculator/",
+    "navLabel": "Mailchimp",
+    "role": "landing_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/platforms/mailchimp-pricing-calculator/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "7f72be0b8102fb8042ce5b3fbc0e0addba8416fe5d22d495cbb59477c1dddb68",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:de49a89c147091f685817eff326f35f8b64bc06b7ab5a4f614b1e17244a730d3",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/klaviyo-pricing/",
+    "contentKey": "klaviyo-pricing",
+    "title": "Klaviyo Pricing – Cost by List Size (Checked Dec 2026)",
+    "description": "What Klaviyo costs by subscriber count: free at 250 active profiles, email from $20/mo, marketing from $25/mo, custom pricing past 150,000. Checked 28 Dec 2026.",
+    "index": true,
+    "canonical": "/klaviyo-pricing/",
+    "navLabel": "Klaviyo Pricing",
+    "role": "landing_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/klaviyo-pricing/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "6a505ce18f395b62c9c3eb5c88ac77e5f5505c7474bb76e2660dd2a24973aca9",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:83ccc8f465a5c1e3bf5565acbb5c92f1be0f741ffac0f26a2c33a3eba05d8386",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/activecampaign-pricing/",
+    "contentKey": "activecampaign-pricing",
+    "title": "ActiveCampaign Pricing – Cost by List Size (Checked Dec 2026)",
+    "description": "ActiveCampaign Starter starts at $19 a month for 1,000 contacts, or $15 paid yearly. See the full price ladder at eight list sizes, checked 21 December 2026.",
+    "index": true,
+    "canonical": "/activecampaign-pricing/",
+    "navLabel": "ActiveCampaign Pricing",
+    "role": "landing_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/activecampaign-pricing/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "146fc8c95202247f0c0d9ba6fbca2df0d4c05c425ece314b4041bf5a0fad8b48",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:d9ea8e9b0137577be5d8b8e56ec67f4b6f8f25939d2e1455dfee93fdfaa1d2dd",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/constant-contact-pricing/",
+    "contentKey": "constant-contact-pricing",
+    "title": "Constant Contact Pricing – Cost by List Size (Checked Dec 2026)",
+    "description": "Constant Contact Lite costs $12 a month at 500 contacts, Standard $35, Premium $80. The full three-plan price table by list size, checked 21 December 2026.",
+    "index": true,
+    "canonical": "/constant-contact-pricing/",
+    "navLabel": "Constant Contact Pricing",
+    "role": "landing_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/constant-contact-pricing/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "063190292d4c00061e312d665a7f7b6db71a35dd6ec8a91579854873308ff12e",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:159f63ac9a3fa92110a66b1762682eedd7c0b5fa4fc78fbd017b9a5bb6240c62",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/cheaper-alternative-to-mailchimp/",
+    "contentKey": "cheaper-alternative-to-mailchimp",
+    "title": "Cheaper Alternatives to Mailchimp (Checked Dec 2026)",
+    "description": "Mailchimp Essentials runs $13–$385 a month across list sizes. MailerLite, Moosend and Brevo undercut it at nearly every size — here are the checked figures.",
+    "index": true,
+    "canonical": "/cheaper-alternative-to-mailchimp/",
+    "navLabel": "Mailchimp Alternatives",
+    "role": "compare",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cheaper-alternative-to-mailchimp/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "329eb3e01988ff353507bf6df70a5711d12431d204868e3432cc7602caea175f",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:b8e42bda4b95ce573fe78aa6a1123d5852c6c2f34a1af1f2a06d5aac19a3fd51",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/email-marketing-budget/",
+    "contentKey": "email-marketing-budget",
+    "title": "Email Marketing Budget Planner – Costs by List Size",
+    "description": "Plan an email marketing budget step by step: price your list size, add the annual cost, budget for overage charges and hidden fees. Worked example at 5,000 contacts.",
+    "index": true,
+    "canonical": "/email-marketing-budget/",
+    "navLabel": "Budget Planner",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/email-marketing-budget/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "d65dc90ec62738fb7f6807a24ef72b4448da39fa40d042e6f64f2eeb15274f67",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:e6c8d190d152c90b56157e5c5895d57cc0de7ee75ec2d452d2b55bdd619f380d",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/refund-policy/",
+    "contentKey": "refund-policy",
+    "title": "Refund Policy",
+    "description": "Refund terms for Email Marketing Cost Calculator Pro subscriptions and Report Packs: cancellations, refunds and how to request one.",
+    "index": false,
+    "canonical": "/refund-policy/",
+    "navLabel": "Refund Policy",
+    "role": "legal",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:6e484ca3f1395eeaa32da59015b2ac0d7a280a8eae31f647aa1a3e9e72e00d32",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Request a Refund",
+    "description": "Request a refund for an Email Marketing Cost Calculator Pro subscription or Report Pack. Include your payment email, the charge date and what went wrong.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "Refund",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:0df7fc3a01945fcc3738d45df7292cdfdbfff74ed510cd430d6465ae6ed4b9cd",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookies & Data Notice",
+    "description": "What Email Marketing Cost Calculator stores in your browser: essential preferences and privacy-friendly analytics only, with no advertising cookies.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookies",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:a2ad7fd120647d3e5c17f73fb9f6598fb85eb3ece6273cd9ea03dacd22a128de",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  }
+],
   "nav": [
-    {
-      "label": "Calculator",
-      "href": "/"
-    },
-    {
-      "label": "Pricing",
-      "href": "/pricing/"
-    },
-    {
-      "label": "Mailchimp calculator",
-      "href": "/platforms/mailchimp-pricing-calculator/"
-    },
-    {
-      "label": "Email marketing cost",
-      "href": "/how-much-does-email-marketing-cost/"
-    },
-    {
-      "label": "Cost comparison",
-      "href": "/email-marketing-cost-comparison/"
-    },
-    {
-      "label": "Email marketing budget",
-      "href": "/email-marketing-budget/"
-    },
-    {
-      "label": "Mailchimp Alternatives",
-      "href": "/cheaper-alternative-to-mailchimp/"
-    },
-    {
-      "label": "Klaviyo pricing",
-      "href": "/klaviyo-pricing/"
-    },
-    {
-      "label": "ActiveCampaign Pricing",
-      "href": "/activecampaign-pricing/"
-    },
-    {
-      "label": "Constant Contact Pricing",
-      "href": "/constant-contact-pricing/"
-    },
-    {
-      "label": "Contact",
-      "href": "/contact/"
-    }
-  ],
-  "navGroups": [],
+  {
+    "label": "Calculator",
+    "href": "/"
+  }
+],
+  "navGroups": [
+  {
+    "label": "Guides",
+    "items": [
+      {
+        "label": "Compare",
+        "href": "/email-marketing-cost-comparison/"
+      },
+      {
+        "label": "Email Costs",
+        "href": "/how-much-does-email-marketing-cost/"
+      },
+      {
+        "label": "Updates",
+        "href": "/updates/"
+      }
+    ]
+  }
+],
   "navMore": [],
   "design": {
-    "background": "#0e2229",
-    "surface": "#17343d",
-    "text": "#eef5f3",
-    "accent": "#f5b31c",
-    "font": "system-ui, sans-serif"
-  },
+  "background": "#0e181b",
+  "surface": "#16252a",
+  "text": "#f2ede0",
+  "accent": "#b8842e",
+  "font": "system-ui, sans-serif"
+},
   "visual": {
-    "layoutArchetype": "A ledger bench: every page is one petrol-ink ground on which",
-    "navigationModel": "Header with the brand mark left, three grouped links (Calcul",
-    "heroComposition": "Two-line amber headline on the dark ground, one lede sentenc",
-    "radiusFamily": "Receipt corners: 14px on cards, 8px on controls, nested corn",
-    "buttonGeometry": "Rectangular with 8px corners, 44px minimum height, one amber",
-    "surfaceTreatment": "Receipt cards are warm-paper white (#f4f1e8) sitting flat on",
-    "backgroundTexture": "None: the flat petrol ground is the desk; the white receipt",
-    "dataDisplay": "Costs print as line-item receipts: vendor, plan, monthly fig",
-    "iconLanguage": "No icon set: the amber date stamp and the receipt card are t",
-    "sectionSequence": [
-      "tool-first",
-      "how-it-works",
-      "where-numbers-come-from",
-      "free-vs-paid",
-      "fees-note",
-      "back-to-the-tool"
-    ],
-    "density": "comfortable",
-    "motion": "subtle",
-    "motionMotifs": [
-      "receipt rows settle in with a short fade-and-rise as figures",
-      "the capture stamp presses in like an ink stamp when a figure",
-      "all motion rests instantly under prefers-reduced-motion"
-    ],
-    "typeScale": 1.4,
-    "headingWeight": 700,
-    "headingCase": "none",
-    "contentMeasure": 72,
-    "maxWidth": 1200,
-    "colors": {
-      "background": "#0e2229",
-      "surface": "#17343d",
-      "text": "#eef5f3",
-      "accent": "#f5b31c",
-      "secondary": "#7fc9bb",
-      "gradient": {
-        "angle": 165,
-        "from": "#2a3327",
-        "to": "#534e25"
-      },
-      "font": "'Public Sans',system-ui,sans-serif",
-      "headingFont": "'Bricolage Grotesque','Public Sans',system-ui,sans-serif"
+  "layoutArchetype": "A tool bench: the home is one centred working object; inner",
+  "navigationModel": "Header with the mark and wordmark left, four grouped links,",
+  "heroComposition": "One compact headline line, then the receipt-paper calculator",
+  "radiusFamily": "10px on cards and the tool, 6px on controls; corners sit lik",
+  "buttonGeometry": "Rectangular 6px corners, 44px minimum height, one flat brass",
+  "surfaceTreatment": "Panels on the petrol ground sit one dark tone apart; the too",
+  "backgroundTexture": "None — the flat petrol ground is the room; the receipt paper",
+  "dataDisplay": "Receipt lines and dated tables: figures in tabular numerals,",
+  "iconLanguage": "Minimal 1.5px line marks drawn in code from the receipt worl",
+  "sectionSequence": [
+    "tool",
+    "tool-help",
+    "data-method",
+    "faq"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "result receipt lines settle in with a 200ms fade-and-rise as",
+    "input focus draws the brass edge",
+    "no looping animation anywhere"
+  ],
+  "typeScale": 1.4,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 72,
+  "maxWidth": 1120,
+  "colors": {
+    "background": "#0e181b",
+    "surface": "#16252a",
+    "text": "#f2ede0",
+    "accent": "#b8842e",
+    "secondary": "#7fb8a4",
+    "gradient": {
+      "angle": 165,
+      "from": "#22251d",
+      "to": "#413821"
     },
-    "variantDefaults": {
-      "tool": "One white receipt card bounding the whole tool: inputs on th"
-    },
-    "aestheticDirection": "dated receipt ledger",
-    "customDialect": {
-      "space": {
-        "related": 1,
-        "group": 1,
-        "section": 1
-      },
-      "headingTracking": "-0.01em",
-      "displayFloorBoost": 1.1,
-      "textureOpacity": 0,
-      "motion": {
-        "duration": 1,
-        "distance": 1,
-        "ease": "cubic-bezier(0.3,0,0.2,1)"
-      }
-    },
-    "firstScreenBrief": "",
-    "brandVoice": {
-      "headline": "Real bills, not marketing pages.",
-      "lede": "Enter your contacts and sends and see what Mailchimp, Brevo and Klaviyo really cost, every figure dated and sourced."
-    },
-    "signatureObject": "",
-    "subjectInventory": []
+    "font": "'Hanken Grotesk','Segoe UI',sans-serif",
+    "headingFont": "'Outfit','Segoe UI',sans-serif"
   },
+  "variantDefaults": {
+    "tool": "One bounded receipt-paper card: field row, one primary butto",
+    "faq": "Questions that open to answers, question lines at heading si",
+    "hero": "One compact H1 on the petrol ground; nothing above the tool"
+  },
+  "aestheticDirection": "dated receipt bench",
+  "customDialect": {
+    "space": {
+      "related": 0.9,
+      "group": 1,
+      "section": 1.1
+    },
+    "displayFloorBoost": 1.05,
+    "textureOpacity": 0.06,
+    "motion": {
+      "duration": 0.9,
+      "distance": 0.8,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Know the bill before you send.",
+    "lede": "Enter your list size and see what Mailchimp, Klaviyo, Brevo, MailerLite and Kit would charge you this month and over twelve."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
   "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "tool",
+        "emphasis": "lead",
+        "capability": "esp-price-table-query"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "prose",
+                "source": "tool-help",
+                "emphasis": "lead"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "prose",
+                "source": "data-method"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "faq",
+        "source": "faq"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "tool",
+          "variant": "receipt-paper card centred on the petrol ground; list size a",
+          "label": "Calculator",
+          "capability": "twelve-month-projection",
+          "motion": "result lines settle in with a short 200ms fade-and-rise as e"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "tool-help",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "data-method"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/email-marketing-cost-comparison/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "group",
+          "children": [
+            {
+              "type": "hero",
+              "source": "answer",
+              "emphasis": "lead"
+            }
+          ]
+        },
+        {
+          "type": "dataGrid",
+          "variant": "eight list sizes as columns, one platform row per band, chea",
+          "source": "cost-table",
+          "collapse": "scroll",
+          "mobilePresentation": "priority"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "hidden-costs"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "quiet vendor notes, no icon tiles",
+                  "source": "vendor-grid"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "group",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "states plainly that the calculator is free for everyone and",
+              "source": "plans",
+              "emphasis": "lead"
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "variant": "what is free and unlimited, and where vendor commissions go",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "variant": "what the tool does free vs what it never charges for, one ro",
+          "source": "comparison"
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/how-much-does-email-marketing-cost/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "group",
+          "children": [
+            {
+              "type": "hero",
+              "source": "direct-answer",
+              "emphasis": "lead"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "cost-breakdown"
+        },
+        {
+          "type": "table",
+          "variant": "cost bands by list size, dated",
+          "source": "by-list-size",
+          "collapse": "stack",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "actions",
+          "variant": "one quiet link into the home tool, worded as the tool's own",
+          "source": "by-list-size"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/email-marketing-budget/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "steps",
+          "variant": "numbered plainly at text size",
+          "source": "steps"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "worked-example"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "the planning photo set to the column, captioned",
+                  "source": "worked-example"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "hidden-fees"
+        },
+        {
+          "type": "faq",
+          "source": "faqs"
+        },
+        {
+          "type": "actions",
+          "variant": "one link into the calculator on the home page",
+          "source": "steps"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
     "root": {
       "type": "shell",
       "children": [
@@ -450,87 +905,19 @@
           "type": "row",
           "children": [
             {
-              "type": "hero",
-              "variant": "two-line amber headline over the petrol ground, one lede sen",
-              "emphasis": "lead",
-              "span": 12
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "tool",
-              "variant": "ledger bench: one white receipt card, inputs stacked on the",
-              "span": 12,
-              "capability": "cost-calculator",
-              "motion": "receipt rows settle in top to bottom with a 250ms fade-and-r"
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
               "type": "group",
               "span": 5,
               "children": [
                 {
-                  "type": "steps",
-                  "variant": "four plainly numbered steps in a single stack, numbers at te",
-                  "source": "how-it-works"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
                   "type": "prose",
-                  "variant": "one dated capture per vendor, each with its outbound pricing",
-                  "source": "where-numbers-come-from"
+                  "source": "what-to-write"
                 },
                 {
-                  "type": "media",
-                  "variant": "one quiet duotone desk photograph under the prose, treated w",
-                  "source": "where-numbers-come-from"
+                  "type": "prose",
+                  "source": "what-we-cannot-help",
+                  "emphasis": "quiet"
                 }
               ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "cards",
-              "variant": "two cards: Free and Planner/Pro, the paid one carrying one l",
-              "source": "free-vs-paid",
-              "span": 8
-            },
-            {
-              "type": "aside",
-              "span": 4,
-              "children": [
-                {
-                  "type": "alert",
-                  "variant": "info",
-                  "source": "fees-note",
-                  "label": "Estimates cover platform fees only and are not a quote from any vendor."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "actions",
-              "variant": "one closing action back to the tool, labelled 'Calculate my",
-              "span": 12
             }
           ]
         },
@@ -540,782 +927,1646 @@
       ]
     }
   },
-  "routeCompositions": {
-    "/pricing/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "short headline naming the buyer, no price in the hero",
-            "emphasis": "lead",
-            "span": 12
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "cards",
-                "variant": "three plan cards side by side (Free, Planner, Pro), each wit",
-                "source": "plan-cards",
-                "emphasis": "lead",
-                "span": 12
-              },
-              {
-                "type": "prose",
-                "source": "most-popular",
-                "emphasis": "quiet",
-                "span": 12
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "table",
-                "variant": "one comparison table of the separating limits only, monthly/",
-                "source": "plan-cards",
-                "span": 12,
-                "mobilePresentation": "cards"
-              }
-            ]
-          },
-          {
-            "type": "faq",
-            "variant": "billing, cancelling, refund and $1 questions only",
-            "span": 12
-          },
-          {
-            "type": "actions",
-            "variant": "one action back to the calculator: 'Back to the calculator'",
-            "span": 12
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/contact/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "one line naming the page and the two-business-day reply expe",
-            "span": 12
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "prose",
-                    "variant": "message kinds with what to include, as a compact list",
-                    "source": "what-to-write"
-                  },
-                  {
-                    "type": "prose",
-                    "variant": "one quiet paragraph",
-                    "source": "what-we-cant-help"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/privacy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead",
-            "span": 12
-          },
-          {
-            "type": "prose",
-            "source": "data-we-collect",
-            "span": 12
-          },
-          {
-            "type": "prose",
-            "source": "processors",
-            "span": 12
-          },
-          {
-            "type": "prose",
-            "source": "retention",
-            "span": 12
-          },
-          {
-            "type": "prose",
-            "source": "cookies",
-            "span": 12
-          },
-          {
-            "type": "prose",
-            "source": "your-rights",
-            "span": 12
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/terms/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead",
-            "span": 12
-          },
-          {
-            "type": "prose",
-            "source": "acceptable-use",
-            "span": 12
-          },
-          {
-            "type": "prose",
-            "source": "estimates",
-            "span": 12
-          },
-          {
-            "type": "prose",
-            "source": "can-spam",
-            "span": 12
-          },
-          {
-            "type": "prose",
-            "source": "warranty",
-            "span": 12
-          },
-          {
-            "type": "prose",
-            "source": "liability",
-            "span": 12
-          },
-          {
-            "type": "prose",
-            "source": "termination",
-            "span": 12
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/refund-policy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead",
-            "span": 12
-          },
-          {
-            "type": "prose",
-            "source": "cancelling",
-            "span": 12
-          },
-          {
-            "type": "prose",
-            "source": "proration",
-            "span": 12
-          },
-          {
-            "type": "prose",
-            "source": "error-charges",
-            "span": 12
-          },
-          {
-            "type": "prose",
-            "source": "price-changes",
-            "span": 12
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "hero",
-                "variant": "two-line amber headline over the petrol ground, one lede sen",
-                "emphasis": "lead",
-                "span": 12
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "tool",
-                "variant": "ledger bench: one white receipt card, inputs stacked on the",
-                "span": 12,
-                "capability": "cost-calculator",
-                "motion": "receipt rows settle in top to bottom with a 250ms fade-and-r"
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "steps",
-                    "variant": "four plainly numbered steps in a single stack, numbers at te",
-                    "source": "how-it-works"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "variant": "one dated capture per vendor, each with its outbound pricing",
-                    "source": "where-numbers-come-from"
-                  },
-                  {
-                    "type": "media",
-                    "variant": "one quiet duotone desk photograph under the prose, treated w",
-                    "source": "where-numbers-come-from"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "cards",
-                "variant": "two cards: Free and Planner/Pro, the paid one carrying one l",
-                "source": "free-vs-paid",
-                "span": 8
-              },
-              {
-                "type": "aside",
-                "span": 4,
-                "children": [
-                  {
-                    "type": "alert",
-                    "variant": "info",
-                    "source": "fees-note",
-                    "label": "Estimates cover platform fees only and are not a quote from any vendor."
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "actions",
-                "variant": "one closing action back to the tool, labelled 'Calculate my",
-                "span": 12
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    }
-  },
-  "capabilities": [
-    {
-      "id": "cost-calculator",
-      "title": "Email cost calculator",
-      "summary": "Computes the estimated monthly cost of each platform's first paid step from the visitor's contact count and sends, using dated per-contact rates captured from the vendors' own pricing pages.",
-      "operation": "formula",
-      "params": {
-        "expression": "round(contacts * rate_per_contact, 2)",
-        "precision": 2,
-        "unit": "USD per month"
-      },
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Inputs are processed on the visitor's device and are never sent to the site's servers unless saved to a paid-plan scenario.",
-      "inputs": [
+  "/updates/": {
+    "root": {
+      "type": "shell",
+      "children": [
         {
-          "id": "contacts",
-          "kind": "number",
-          "label": "Contacts on your list",
-          "required": true
+          "type": "nav"
         },
         {
-          "id": "rate_per_contact",
-          "kind": "select",
-          "label": "Platform plan (dated rate)",
-          "required": true,
-          "options": [
+          "type": "timeline",
+          "variant": "dated price-change entries, each stamped like a receipt line",
+          "source": "price-history"
+        },
+        {
+          "type": "prose",
+          "source": "check-log"
+        },
+        {
+          "type": "prose",
+          "source": "site-changes"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/platforms/mailchimp-pricing-calculator/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "tool",
+          "variant": "the calculator preset to Mailchimp: its receipt prints the M",
+          "capability": "twelve-month-projection"
+        },
+        {
+          "type": "prose",
+          "source": "how-mailchimp-prices"
+        },
+        {
+          "type": "prose",
+          "source": "worked-example"
+        },
+        {
+          "type": "prose",
+          "source": "limits"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/klaviyo-pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "tool",
+          "variant": "the calculator preset to Klaviyo",
+          "capability": "twelve-month-projection"
+        },
+        {
+          "type": "table",
+          "variant": "Klaviyo tier ladder, dated",
+          "source": "tiers",
+          "collapse": "stack",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "prose",
+          "source": "how-bill-grows"
+        },
+        {
+          "type": "table",
+          "variant": "Klaviyo against the other four at three sizes",
+          "source": "klaviyo-vs-others",
+          "collapse": "scroll",
+          "mobilePresentation": "priority"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/activecampaign-pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "tool",
+          "variant": "the calculator preset to ActiveCampaign",
+          "capability": "twelve-month-projection"
+        },
+        {
+          "type": "table",
+          "variant": "ActiveCampaign price ladder, dated",
+          "source": "price-table",
+          "collapse": "stack",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "prose",
+          "source": "annual-prices"
+        },
+        {
+          "type": "prose",
+          "source": "contact-counting"
+        },
+        {
+          "type": "prose",
+          "source": "ladder-limits"
+        },
+        {
+          "type": "faq",
+          "source": "faqs"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/constant-contact-pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "tool",
+          "variant": "the calculator preset to Constant Contact",
+          "capability": "twelve-month-projection"
+        },
+        {
+          "type": "table",
+          "variant": "three plans by list size, dated",
+          "source": "price-table",
+          "collapse": "stack",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "prose",
+          "source": "annual-prices"
+        },
+        {
+          "type": "prose",
+          "source": "sends-and-gaps"
+        },
+        {
+          "type": "faq",
+          "source": "faqs"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cheaper-alternative-to-mailchimp/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "table",
+          "variant": "Mailchimp against cheaper platforms at each list size, savin",
+          "source": "price-table",
+          "collapse": "scroll",
+          "mobilePresentation": "priority"
+        },
+        {
+          "type": "row",
+          "children": [
             {
-              "value": "0.006",
-              "label": "Mailchimp Standard — $20 for 1,000 contacts (2 Dec 2026)"
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "small-lists"
+                }
+              ]
             },
             {
-              "value": "0.009",
-              "label": "Brevo Starter — $9 flat monthly (2 Dec 2026)"
-            },
-            {
-              "value": "0.02",
-              "label": "Klaviyo email, first paid step — $20 for 251–500 profiles (2"
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "big-lists"
+                }
+              ]
             }
           ]
-        }
-      ],
-      "outputs": [
-        {
-          "kind": "value",
-          "label": "Estimated monthly cost"
-        }
-      ],
-      "states": {
-        "idle": "Empty inputs, no result rows drawn; the button reads 'Calculate my email costs'",
-        "working": "Not applicable: arithmetic completes instantly in the browser; the receipt rows",
-        "success": "Five platform rows print as line items with monthly and yearly figures and each",
-        "error": "A non-numeric or out-of-range contact count warns inline under the field while the last valid receipt stays on screen.",
-        "empty": "The result well stays blank until the visitor's own input produces a figure; the worked example sits beside the tool, no"
-      },
-      "validation": [
-        {
-          "id": "contacts-range",
-          "rule": "contacts must be between 1 and 2000000",
-          "message": "Enter a contact count between 1 and 2,000,000."
-        }
-      ],
-      "limits": {
-        "maxInputBytes": 1024,
-        "notes": "Runs entirely in the browser; no server call, no key spent on the free path."
-      },
-      "telemetry": [
-        "task-start",
-        "task-complete"
-      ]
-    },
-    {
-      "id": "pricing-captures",
-      "title": "Dated pricing captures",
-      "summary": "Lets the visitor search and filter the site's own table of dated per-vendor pricing captures published on the home page.",
-      "operation": "dataset-query",
-      "params": {
-        "source": "plan-cards",
-        "pageSize": 25
-      },
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Runs on the visitor's device over static published rows; nothing is sent anywhere.",
-      "inputs": [
-        {
-          "id": "capture-search",
-          "kind": "text",
-          "label": "Search a platform or plan"
-        }
-      ],
-      "outputs": [
-        {
-          "kind": "table",
-          "label": "Dated captures"
-        }
-      ],
-      "states": {
-        "idle": "The full capture table shows with its 3 December 2026 check dates.",
-        "working": "Filtering is instant, client-side.",
-        "success": "Matching rows show with vendor, plan, figure and capture date.",
-        "error": "No match reads 'No capture matches that search.'",
-        "empty": "Same as idle: the table always shows its real rows."
-      },
-      "validation": [],
-      "limits": {
-        "maxInputBytes": 1024,
-        "notes": "Queries only the rows the home page's own capture table publishes."
-      },
-      "telemetry": [
-        "pricing-captures-run"
-      ]
-    }
-  ],
-  "toolSpecs": [],
-  "runtimeRequirements": {
-    "requiresCapability": true,
-    "requiredCapabilityOperations": [
-      "formula",
-      "dataset-query"
-    ],
-    "requiresAuth": true,
-    "requiresBilling": false
-  },
-  "publicSalesAllowed": false,
-  "runtimePrivacy": {
-    "analytics": "aggregate",
-    "requiresConsent": false
-  },
-  "demandSelectionHash": "3216f4de2af41b046510ec3e332a5ce35095ff0cd9e1a45436adb11a36c6f0d3",
-  "assetPlan": [
-    {
-      "path": "/images/owner-at-desk.png",
-      "subject": "A small-business owner at a desk in the evening, laptop open to a pricing page, notebook and pen beside it",
-      "purpose": "",
-      "alt": "A small-business owner at a desk comparing prices on a laptop in the evening",
-      "source": "https://images.pexels.com/photos/5921652/pexels-photo-5921652.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/man-in-gray-suit-jacket-sitting-on-chair-in-front-of-macbook-pro-5921652/",
-      "license": "pexels-license",
-      "attribution": "RDNE Stock project via Pexels",
-      "kind": "decorative",
-      "role": "hero-subject",
-      "route": "/",
-      "sectionId": null,
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Set as a quiet duotone panel tinted into the petrol palette, placed below the tool in the how-it-works region — never competing with the first screen's receipt"
-    },
-    {
-      "path": "/images/planning-notebook.png",
-      "subject": "Hands writing figures in a notebook beside a laptop",
-      "purpose": "",
-      "alt": "Hands writing figures in a notebook beside a laptop",
-      "source": "https://images.pexels.com/photos/6393017/pexels-photo-6393017.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/faceless-freelancer-typing-on-laptop-and-writing-in-journal-indoors-6393017/",
-      "license": "pexels-license",
-      "attribution": "William Fortunato via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "how-it-works",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Small rounded-corner figure beside the steps column, petrol-tinted, captioned as planning arithmetic."
-    },
-    {
-      "path": "/images/storefront-owner.png",
-      "subject": "A small storefront owner standing at their counter checking a phone",
-      "purpose": "",
-      "alt": "A small storefront owner checking a phone at their counter",
-      "source": "https://images.pexels.com/photos/5414327/pexels-photo-5414327.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/pensive-florist-talking-on-mobile-phone-in-shop-5414327/",
-      "license": "pexels-license",
-      "attribution": "Amina Filkins via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "where-numbers-come-from",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Narrow vertical figure at the end of the capture-table column, petrol-tinted, giving the sources section a human anchor."
-    },
-    {
-      "path": "/images/coffee-desk-planning.png",
-      "subject": "A laptop and coffee cup on a small café table, someone planning on the laptop",
-      "purpose": "",
-      "alt": "A laptop and coffee on a café table while someone plans on the laptop",
-      "source": "https://images.pexels.com/photos/5647660/pexels-photo-5647660.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/african-american-entrepreneur-working-in-cafe-5647660/",
-      "license": "pexels-license",
-      "attribution": "Ono Kosuki via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "free-vs-paid",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Wide figure under the two cards, petrol-tinted, reading as the same ledger world at a different hour and place than the desk photo."
-    },
-    {
-      "path": "/images/budget-review-meeting.png",
-      "subject": "Two people reviewing a budget on a laptop screen at a small office table",
-      "purpose": "",
-      "alt": "Two people reviewing a budget on a laptop at a small office table",
-      "source": "https://images.pexels.com/photos/7109240/pexels-photo-7109240.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/two-people-holding-documents-7109240/",
-      "license": "pexels-license",
-      "attribution": "Tiger Lily via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/pricing/",
-      "sectionId": "plan-cards",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "A slim band figure above the plan cards, petrol-tinted, keeping the cards as the page's strongest element."
-    },
-    {
-      "path": "/images/writing-message-notebook.png",
-      "subject": "A hand writing a note on paper beside an open laptop",
-      "purpose": "",
-      "alt": "A hand writing a note beside an open laptop",
-      "source": "https://images.pexels.com/photos/5356684/pexels-photo-5356684.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/photo-of-a-person-s-hands-writing-on-a-pink-sticky-note-5356684/",
-      "license": "pexels-license",
-      "attribution": "Roberto Hund via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/contact/",
-      "sectionId": "what-to-write",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Small figure beside the message-kind list, petrol-tinted, keeping the form as the page's subject."
-    },
-    {
-      "path": "/images/entities/calc-limit.svg",
-      "subject": "Calculations",
-      "purpose": "",
-      "alt": "Calculations",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "calc-limit",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/scenarios.svg",
-      "subject": "Saved scenarios",
-      "purpose": "",
-      "alt": "Saved scenarios",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "scenarios",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/exports.svg",
-      "subject": "Exports per month",
-      "purpose": "",
-      "alt": "Exports per month",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "exports",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/alerts.svg",
-      "subject": "Price-change alerts",
-      "purpose": "",
-      "alt": "Price-change alerts",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "alerts",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/projections.svg",
-      "subject": "Side-by-side annual projections",
-      "purpose": "",
-      "alt": "Side-by-side annual projections",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "projections",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/pdf.svg",
-      "subject": "Branded PDF reports",
-      "purpose": "",
-      "alt": "Branded PDF reports",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "pdf",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    }
-  ],
-  "recipeCss": ":root{--background:#0e2229;--surface:#17343d;--surface-raised:#f4f1e8;--text:#eef5f3;--text-ink:#122a31;--accent:#f5b31c;--accent-ink:#231802;--secondary:#7fc9bb;--space-related:12px;--space-group:32px;--space-section:88px;--radius-card:14px;--radius-control:8px;} body{background:var(--background);color:var(--text);font-family:'Public Sans',system-ui,sans-serif;font-size:17px;line-height:1.6;} h1,h2,h3{font-family:'Bricolage Grotesque','Public Sans',sans-serif;font-weight:700;color:var(--text);text-wrap:balance;} a{color:var(--secondary);} .receipt{background:var(--surface-raised);color:var(--text-ink);border-radius:var(--radius-card);} .stamp{font-size:13px;color:var(--accent-ink);background:var(--accent);border-radius:4px;padding:2px 8px;} button{border-radius:var(--radius-control);} @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;}}",
-  "qualityContractVersion": "site-factory-v2.1@2.1.0",
-  "runtimeCapabilityTruth": {
-    "executableCapabilityIds": [
-      "cost-calculator",
-      "pricing-captures"
-    ],
-    "authE2E": false,
-    "billingE2E": false,
-    "backendMode": "WORKER_REQUIRED"
-  },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap"
-  ],
-  "ogImage": "/images/owner-at-desk.png",
-  "brandLogo": "/brand/logo.svg",
-  "footerGroups": [
-    {
-      "title": "Product",
-      "links": [
-        {
-          "label": "Calculator",
-          "href": "/"
         },
         {
-          "label": "Mailchimp calculator",
-          "href": "/platforms/mailchimp-pricing-calculator/"
+          "type": "prose",
+          "source": "billing-choice"
         },
         {
-          "label": "Klaviyo pricing",
-          "href": "/klaviyo-pricing/"
+          "type": "prose",
+          "source": "switching"
         },
         {
-          "label": "ActiveCampaign Pricing",
-          "href": "/activecampaign-pricing/"
+          "type": "faq",
+          "source": "faqs"
         },
         {
-          "label": "Pricing",
-          "href": "/pricing/"
-        },
-        {
-          "label": "Price-change log",
-          "href": "/updates/"
-        },
-        {
-          "label": "Contact",
-          "href": "/contact/"
+          "type": "footer"
         }
       ]
-    },
-    {
-      "title": "Legal",
-      "links": [
-        {
-          "label": "Privacy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms",
-          "href": "/terms/"
-        },
-        {
-          "label": "Refunds",
-          "href": "/refund-policy/"
-        },
-        {
-          "label": "Refund Policy",
-          "href": "/refund/"
-        },
-        {
-          "label": "Cookies",
-          "href": "/cookies/"
-        }
-      ]
-    }
-  ],
-  "footerNote": "An independent calculator, not affiliated with Mailchimp, Brevo or Klaviyo. Figures are planning estimates computed from each platform's published pricing page on the date shown, not a quote from any vendor.",
-  "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in"
-    ]
-  },
-  "analyticsTags": {
-    "ga4": "G-HWWJ8SK8H9",
-    "clarity": "zqmaxh0agk",
-    "cloudflare": "d8b432d9db67423a82667c9090db594c",
-    "gtm": "GTM-P6QSRM4M",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "emailmarketingcostcalculator.com"
     }
   }
+},
+  "capabilities": [
+  {
+    "id": "esp-price-table-query",
+    "title": "Platform price lookup by list size",
+    "summary": "Searches and filters the checked price rows the cost-table section publishes, by the visitor's list size, entirely in the browser.",
+    "operation": "dataset-query",
+    "params": {
+      "source": "cost-table",
+      "pageSize": 25,
+      "searchColumns": [
+        "0",
+        "1"
+      ]
+    },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Nothing leaves the browser; no account and no cookies required.",
+    "inputs": [
+      {
+        "id": "list-size",
+        "kind": "number",
+        "label": "Subscribers on your list",
+        "required": true
+      }
+    ],
+    "outputs": [
+      {
+        "kind": "table",
+        "label": "Monthly and 12-month cost per platform"
+      }
+    ],
+    "states": {
+      "idle": "Waiting for a list size",
+      "working": "Not used — the lookup is instant",
+      "success": "Receipt rows for all five platforms with dates",
+      "error": "Message beside the field: enter between 100 and 200,000",
+      "empty": "No result area shown before the first input"
+    },
+    "validation": [
+      {
+        "id": "list-size-range",
+        "rule": "100–200000",
+        "message": "Enter a list size between 100 and 200,000"
+      }
+    ],
+    "limits": {
+      "maxInputBytes": 1024,
+      "notes": "Runs client-side against the bundled checked price table"
+    },
+    "telemetry": [
+      "task-start",
+      "task-complete"
+    ]
+  },
+  {
+    "id": "twelve-month-projection",
+    "title": "12-month cost projection",
+    "summary": "Projects each platform's monthly figure over the chosen billing horizon and adds any known one-off cost.",
+    "operation": "formula",
+    "params": {
+      "expression": "monthly_price * months + setup_cost",
+      "precision": 2,
+      "unit": "USD"
+    },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Runs in the visitor's browser.",
+    "inputs": [
+      {
+        "id": "monthly_price",
+        "kind": "number",
+        "label": "Monthly price from the price table",
+        "required": true
+      },
+      {
+        "id": "months",
+        "kind": "number",
+        "label": "Months to project",
+        "required": true
+      },
+      {
+        "id": "setup_cost",
+        "kind": "number",
+        "label": "One-off setup cost"
+      }
+    ],
+    "outputs": [
+      {
+        "kind": "value",
+        "label": "12-month total"
+      }
+    ],
+    "states": {
+      "idle": "Hidden until a lookup succeeds",
+      "working": "Instant",
+      "success": "Total printed on the receipt line",
+      "error": "Not applicable",
+      "empty": "Not shown before a result"
+    },
+    "validation": [
+      {
+        "id": "months-range",
+        "rule": "1–36",
+        "message": "Months must be between 1 and 36"
+      }
+    ],
+    "limits": {
+      "maxInputBytes": 1024,
+      "notes": "Client-side arithmetic on the looked-up monthly price"
+    },
+    "telemetry": [
+      "recalc"
+    ]
+  }
+],
+  "toolSpecs": [],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["formula","dataset-query"],"requiresAuth":true,"requiresBilling":true},
+  "publicSalesAllowed": true,
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "154ae0ebfdfe00e48b265de9b0595c52282c3390b389657d427325c4cb80b592",
+  "assetPlan": [
+  {
+    "path": "/images/planning-notebook.png",
+    "subject": "Overhead view of hands writing a budget in a notebook beside a laptop on a white desk",
+    "purpose": "",
+    "alt": "Hands writing a budget in a notebook beside an open laptop on a white desk",
+    "source": "https://images.pexels.com/photos/6393017/pexels-photo-6393017.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/faceless-freelancer-typing-on-laptop-and-writing-in-journal-indoors-6393017/",
+    "license": "pexels-license",
+    "attribution": "William Fortunato via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/email-marketing-budget/",
+    "sectionId": "worked-example",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Set to the worked-example column's width with a thin paper-line edge and a caption set like a receipt stamp; the page tone steps the photo's white desk into the"
+  },
+  {
+    "path": "/images/coffee-desk-planning.png",
+    "subject": "A man in a tan jacket writing in a notebook at a metal café table with an open laptop",
+    "purpose": "",
+    "alt": "A man writing notes in a notebook at a café table beside an open laptop and a coffee cup",
+    "source": "https://images.pexels.com/photos/5647660/pexels-photo-5647660.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/african-american-entrepreneur-working-in-cafe-5647660/",
+    "license": "pexels-license",
+    "attribution": "Ono Kosuki via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/how-much-does-email-marketing-cost/",
+    "sectionId": "by-list-size",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "A wide figure under the by-list-size table, edges feathered into the page ground with no card frame, caption carrying the scene's own facts only"
+  },
+  {
+    "path": "/images/entities/cheapest-1000-moosend.svg",
+    "subject": "1,000",
+    "purpose": "",
+    "alt": "1,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cheapest-1000-moosend",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cheapest-2500-brevo.svg",
+    "subject": "2,500",
+    "purpose": "",
+    "alt": "2,500",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cheapest-2500-brevo",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cheapest-5000-brevo.svg",
+    "subject": "5,000",
+    "purpose": "",
+    "alt": "5,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cheapest-5000-brevo",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cheapest-10000-brevo.svg",
+    "subject": "10,000",
+    "purpose": "",
+    "alt": "10,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cheapest-10000-brevo",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cheapest-25000-brevo.svg",
+    "subject": "25,000",
+    "purpose": "",
+    "alt": "25,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cheapest-25000-brevo",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cheapest-50000-brevo.svg",
+    "subject": "50,000",
+    "purpose": "",
+    "alt": "50,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cheapest-50000-brevo",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cheapest-100000-brevo.svg",
+    "subject": "100,000",
+    "purpose": "",
+    "alt": "100,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cheapest-100000-brevo",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/sbs-mailchimp.svg",
+    "subject": "Mailchimp Essentials",
+    "purpose": "",
+    "alt": "Mailchimp Essentials",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "sbs-mailchimp",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/sbs-mailerlite.svg",
+    "subject": "MailerLite Comfort",
+    "purpose": "",
+    "alt": "MailerLite Comfort",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "sbs-mailerlite",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/sbs-kit.svg",
+    "subject": "Kit Creator",
+    "purpose": "",
+    "alt": "Kit Creator",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "sbs-kit",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/sbs-brevo.svg",
+    "subject": "Brevo Standard",
+    "purpose": "",
+    "alt": "Brevo Standard",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "sbs-brevo",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/sbs-beehiiv.svg",
+    "subject": "beehiiv Lite",
+    "purpose": "",
+    "alt": "beehiiv Lite",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "sbs-beehiiv",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/sbs-activecampaign.svg",
+    "subject": "ActiveCampaign Starter",
+    "purpose": "",
+    "alt": "ActiveCampaign Starter",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "sbs-activecampaign",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/sbs-moosend.svg",
+    "subject": "Moosend Pro",
+    "purpose": "",
+    "alt": "Moosend Pro",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "sbs-moosend",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-price-row.svg",
+    "subject": "Price",
+    "purpose": "",
+    "alt": "Price",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-price-row",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-runs-row.svg",
+    "subject": "Calculator runs",
+    "purpose": "",
+    "alt": "Calculator runs",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-runs-row",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-scenarios-row.svg",
+    "subject": "Saved scenarios",
+    "purpose": "",
+    "alt": "Saved scenarios",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-scenarios-row",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-alerts-row.svg",
+    "subject": "Price alert platforms",
+    "purpose": "",
+    "alt": "Price alert platforms",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-alerts-row",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-delivery-row.svg",
+    "subject": "Alert delivery",
+    "purpose": "",
+    "alt": "Alert delivery",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-delivery-row",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-reports-row.svg",
+    "subject": "Sourced reports",
+    "purpose": "",
+    "alt": "Sourced reports",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-reports-row",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cheapest-1000.svg",
+    "subject": "1,000",
+    "purpose": "",
+    "alt": "1,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cheapest-1000",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cheapest-2500.svg",
+    "subject": "2,500",
+    "purpose": "",
+    "alt": "2,500",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cheapest-2500",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cheapest-5000.svg",
+    "subject": "5,000",
+    "purpose": "",
+    "alt": "5,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cheapest-5000",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cheapest-10000.svg",
+    "subject": "10,000",
+    "purpose": "",
+    "alt": "10,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cheapest-10000",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cheapest-25000.svg",
+    "subject": "25,000",
+    "purpose": "",
+    "alt": "25,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cheapest-25000",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cheapest-50000.svg",
+    "subject": "50,000",
+    "purpose": "",
+    "alt": "50,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cheapest-50000",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cheapest-100000.svg",
+    "subject": "100,000",
+    "purpose": "",
+    "alt": "100,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cheapest-100000",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/ph-1000-moosend.svg",
+    "subject": "1,000",
+    "purpose": "",
+    "alt": "1,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "ph-1000-moosend",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/ph-2500-brevo.svg",
+    "subject": "2,500",
+    "purpose": "",
+    "alt": "2,500",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "ph-2500-brevo",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/ph-5000-brevo.svg",
+    "subject": "5,000",
+    "purpose": "",
+    "alt": "5,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "ph-5000-brevo",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/ph-10000-brevo.svg",
+    "subject": "10,000",
+    "purpose": "",
+    "alt": "10,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "ph-10000-brevo",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/ph-25000-brevo.svg",
+    "subject": "25,000",
+    "purpose": "",
+    "alt": "25,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "ph-25000-brevo",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/ph-50000-brevo.svg",
+    "subject": "50,000",
+    "purpose": "",
+    "alt": "50,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "ph-50000-brevo",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/ph-100000-brevo.svg",
+    "subject": "100,000",
+    "purpose": "",
+    "alt": "100,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "ph-100000-brevo",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/klaviyo-free.svg",
+    "subject": "Free",
+    "purpose": "",
+    "alt": "Free",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "klaviyo-free",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/klaviyo-email-20.svg",
+    "subject": "Email plan",
+    "purpose": "",
+    "alt": "Email plan",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "klaviyo-email-20",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/klaviyo-marketing-25.svg",
+    "subject": "Marketing plan",
+    "purpose": "",
+    "alt": "Marketing plan",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "klaviyo-marketing-25",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/klaviyo-custom.svg",
+    "subject": "Custom",
+    "purpose": "",
+    "alt": "Custom",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "klaviyo-custom",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/ac-1000.svg",
+    "subject": "1,000",
+    "purpose": "",
+    "alt": "1,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "ac-1000",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/ac-2500.svg",
+    "subject": "2,500",
+    "purpose": "",
+    "alt": "2,500",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "ac-2500",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/ac-5000.svg",
+    "subject": "5,000",
+    "purpose": "",
+    "alt": "5,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "ac-5000",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/ac-10000.svg",
+    "subject": "10,000",
+    "purpose": "",
+    "alt": "10,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "ac-10000",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/ac-25000.svg",
+    "subject": "25,000",
+    "purpose": "",
+    "alt": "25,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "ac-25000",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/ac-50000.svg",
+    "subject": "50,000",
+    "purpose": "",
+    "alt": "50,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "ac-50000",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/ac-100000.svg",
+    "subject": "100,000",
+    "purpose": "",
+    "alt": "100,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "ac-100000",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cc-1000.svg",
+    "subject": "1,000",
+    "purpose": "",
+    "alt": "1,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cc-1000",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cc-2500.svg",
+    "subject": "2,500",
+    "purpose": "",
+    "alt": "2,500",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cc-2500",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cc-5000.svg",
+    "subject": "5,000",
+    "purpose": "",
+    "alt": "5,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cc-5000",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cc-10000.svg",
+    "subject": "10,000",
+    "purpose": "",
+    "alt": "10,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cc-10000",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cc-25000.svg",
+    "subject": "25,000",
+    "purpose": "",
+    "alt": "25,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cc-25000",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cc-50000.svg",
+    "subject": "50,000",
+    "purpose": "",
+    "alt": "50,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cc-50000",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cc-100000.svg",
+    "subject": "100,000",
+    "purpose": "",
+    "alt": "100,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cc-100000",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/alt-1000.svg",
+    "subject": "1,000",
+    "purpose": "",
+    "alt": "1,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "alt-1000",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/alt-2500.svg",
+    "subject": "2,500",
+    "purpose": "",
+    "alt": "2,500",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "alt-2500",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/alt-5000.svg",
+    "subject": "5,000",
+    "purpose": "",
+    "alt": "5,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "alt-5000",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/alt-10000.svg",
+    "subject": "10,000",
+    "purpose": "",
+    "alt": "10,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "alt-10000",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/alt-25000.svg",
+    "subject": "25,000",
+    "purpose": "",
+    "alt": "25,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "alt-25000",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/alt-50000.svg",
+    "subject": "50,000",
+    "purpose": "",
+    "alt": "50,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "alt-50000",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/alt-100000.svg",
+    "subject": "100,000",
+    "purpose": "",
+    "alt": "100,000",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "alt-100000",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/budget-cc.svg",
+    "subject": "Constant Contact Standard",
+    "purpose": "",
+    "alt": "Constant Contact Standard",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "budget-cc",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/budget-ml.svg",
+    "subject": "MailerLite Comfort",
+    "purpose": "",
+    "alt": "MailerLite Comfort",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "budget-ml",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/budget-mo.svg",
+    "subject": "Moosend Pro",
+    "purpose": "",
+    "alt": "Moosend Pro",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "budget-mo",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/budget-buffer.svg",
+    "subject": "10% overage buffer (on Moosend)",
+    "purpose": "",
+    "alt": "10% overage buffer (on Moosend)",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "budget-buffer",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/budget-total.svg",
+    "subject": "Budget total (Moosend + buffer)",
+    "purpose": "",
+    "alt": "Budget total (Moosend + buffer)",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "budget-total",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#0e181b;--surface:#16252a;--surface-alt:#1d2f35;--text:#f2ede0;--accent:#b8842e;--secondary:#7fb8a4;--paper:#f4efe2;--ink:#1f282a;--paper-line:#d8d0bd;--accent-ink-on-paper:#8a5514;--radius:10px;--radius-control:6px}html{background:var(--background);color:var(--text);font-family:'Hanken Grotesk','Segoe UI',sans-serif;font-size:17px;line-height:1.6}h1,h2,h3{font-family:'Outfit','Segoe UI',sans-serif;font-weight:600;letter-spacing:-0.015em;color:var(--text)}a{color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}::selection{background:var(--accent);color:#0e181b}.ss-tool{background:var(--paper);color:var(--ink);border-radius:var(--radius)}.ss-tool h1,.ss-tool h2,.ss-tool h3,.ss-tool label{color:var(--ink)}.ss-primary{background:var(--accent-ink-on-paper);color:#fff;border-radius:var(--radius-control);min-height:44px;padding:0 22px;border:none;cursor:pointer}.ss-primary:hover{background:#75450e}.ss-primary:active{background:#613a0c}.ss-primary[aria-disabled='true']{background:#c2b391;color:#f4efe2;cursor:not-allowed}.ss-secondary{background:transparent;color:var(--ink);border:1.5px solid var(--accent-ink-on-paper);border-radius:var(--radius-control);min-height:44px;padding:0 18px;cursor:pointer}.ss-secondary:hover{background:#ece4d0}a.ss-quiet{text-decoration:underline;text-underline-offset:3px;color:inherit;min-height:24px;display:inline-block}.ss-field input,.ss-field select,.ss-field textarea{border:1.5px solid #6f7871;border-radius:var(--radius-control);background:#fbf8f0;color:var(--ink);min-height:44px;padding:0 12px;font:inherit}.ss-field select{appearance:none;padding-right:34px}.ss-field .ss-select-wrap::after{content:'';position:absolute;right:12px;top:50%;width:9px;height:9px;margin-top:-7px;border-right:1.5px solid #1f282a;border-bottom:1.5px solid #1f282a;transform:rotate(45deg);pointer-events:none}.ss-field input:hover,.ss-field select:hover{border-color:#4d5651}.ss-field input:focus,.ss-field select:focus,.ss-field textarea:focus{border-color:var(--accent-ink-on-paper);outline:none}.ss-field input:disabled{background:#e7e1d2;color:#7a7264;border-color:#b9b19d;cursor:not-allowed}.ss-drop{border:1.5px dashed #6f7871;border-radius:var(--radius-control);background:#fbf8f0;min-height:88px}.ss-drop:hover,.ss-drop.is-over{border-color:var(--accent-ink-on-paper);background:#f3ecdb}.ss-range{appearance:none;height:6px;border-radius:3px;background:#d8d0bd;outline:none}.ss-range::-webkit-slider-thumb{appearance:none;width:22px;height:22px;border-radius:50%;background:var(--accent-ink-on-paper);border:2px solid #f4efe2}.ss-range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--accent-ink-on-paper);border:2px solid #f4efe2}.receipt-line{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed var(--paper-line);padding:10px 0;font-variant-numeric:tabular-nums}.receipt-stamp{font-size:13px;color:#5c665f}.receipt-cheapest{color:var(--accent-ink-on-paper);font-weight:700}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
+  "qualityData": {"cloudUploads":false,"retentionDays":0,"donation":false},
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "esp-price-table-query",
+    "twelve-month-projection"
+  ],
+  "authE2E": true,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap"],
+  "ogImage": "/images/coffee-desk-planning.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Tool",
+    "links": [
+      {
+        "label": "Calculator",
+        "href": "/"
+      },
+      {
+        "label": "Cost Comparison",
+        "href": "/email-marketing-cost-comparison/"
+      },
+      {
+        "label": "Budget Planner",
+        "href": "/email-marketing-budget/"
+      },
+      {
+        "label": "Updates",
+        "href": "/updates/"
+      }
+    ]
+  },
+  {
+    "title": "Guides",
+    "links": [
+      {
+        "label": "How Much Email Marketing Costs",
+        "href": "/how-much-does-email-marketing-cost/"
+      },
+      {
+        "label": "Cheaper Than Mailchimp",
+        "href": "/cheaper-alternative-to-mailchimp/"
+      },
+      {
+        "label": "Mailchimp Pricing",
+        "href": "/platforms/mailchimp-pricing-calculator/"
+      },
+      {
+        "label": "Klaviyo Pricing",
+        "href": "/klaviyo-pricing/"
+      },
+      {
+        "label": "ActiveCampaign Pricing",
+        "href": "/activecampaign-pricing/"
+      },
+      {
+        "label": "Constant Contact Pricing",
+        "href": "/constant-contact-pricing/"
+      }
+    ]
+  },
+  {
+    "title": "Site",
+    "links": [
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Refund Policy",
+        "href": "/refund-policy/"
+      },
+      {
+        "label": "Request a Refund",
+        "href": "/refund/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      }
+    ]
+  }
+],
+  "footerNote": "Email Marketing Cost Calculator is independent and not affiliated with Mailchimp, Klaviyo, Brevo, MailerLite, Kit, ActiveCampaign or Constant Contact. Figures are estimates checked on the dates shown and may change. Some vendor links earn us a commission, which never changes your price or our number"
 }

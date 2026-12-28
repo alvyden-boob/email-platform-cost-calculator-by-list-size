@@ -1,105 +1,224 @@
 {
-  "title": "Cheaper Alternatives to Mailchimp: Real Cost Compared",
-  "description": "Mailchimp bill higher than expected? See the cheapest workable platform at your contact count, with dated vendor prices, overage warnings and migration cost.",
-  "h1": "Cheaper Alternative to Mailchimp: What Actually Costs Less at Your List Size",
-  "lastUpdated": "2026-12-21",
-  "heroText": "Mailchimp is not expensive at every list size — it is expensive at some, and the point where another platform undercuts it depends on your contacts and your sends. This page answers the question narrowly: among the five platforms this site actually verifies — Mailchimp, Brevo, Klaviyo, MailerLite and Kit — which one is cheap enough to do the job at 500, 2,500 and 10,000 contacts, where Mailchimp's billing bites, and what switching really costs after the move. This is not a best-of ranking; it is a cost comparison computed from dated captures of each vendor's own pricing page, and your exact numbers belong in the calculator, not in a table built for the average reader.",
+  "title": "Cheaper Alternatives to Mailchimp (Checked Dec 2026)",
+  "description": "Mailchimp Essentials runs $13–$385 a month across list sizes. MailerLite, Moosend and Brevo undercut it at nearly every size — here are the checked figures.",
+  "h1": "Cheaper Alternatives to Mailchimp",
+  "heroText": "Mailchimp's cheapest paid plan, Essentials, costs $13 a month at 500 contacts and $270 a month at 25,000. Three platforms undercut it at almost every list size: Moosend, MailerLite and Brevo. The figures below were checked on 21 December 2026, and you can run your own list size through the calculator on our home page for an exact number.",
   "ctas": [
     {
-      "label": "Price my list against Mailchimp",
+      "label": "Compare prices for my list size",
       "href": "/",
       "primary": true
     },
     {
-      "label": "Mailchimp only, priced",
-      "href": "/platforms/mailchimp-pricing-calculator/"
+      "label": "See the full cost comparison",
+      "href": "/email-marketing-cost-comparison/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "who-should-leave",
-      "title": "Who should leave Mailchimp: the free-plan ceiling and the tier jump",
-      "body": "Two specific triggers justify leaving Mailchimp, and both are visible in your own account before any comparison: a list pressing on a plan limit, and a renewal that stepped into a band you did not plan for. Everything else — features, taste, habit — is a preference question, not a cost question.",
-      "items": [
-        {
-          "title": "Trigger 1: the free-plan ceiling",
-          "body": "Mailchimp's free plan ends at 250 stored contacts and 500 sends a month (captured 3 December 2026). Once your list has outgrown that ceiling you are choosing paid plans on every platform, so the comparison is paid plan against paid plan — and the Mailchimp free plan is no longer part of the answer."
-        },
-        {
-          "title": "Trigger 2: the tier jump",
-          "body": "Stored contacts are billed in bands, and a list that grows past a band edge moves the whole account onto the dearer band. If a renewal jumped more than your list grew in people, peak-contact billing has moved you a tier for one busy month — that is the moment to price the same list elsewhere."
-        }
-      ]
+      "id": "price-table",
+      "title": "Mailchimp against the cheaper options",
+      "body": "Month-to-month prices on each platform's cheapest paid plan. Free plans are left out, and plans are not feature-matched — Mailchimp Essentials includes more design and reporting than Moosend Pro at some sizes.",
+      "table": {
+        "caption": "Cheapest paid plan, monthly price by list size",
+        "columns": [
+          "Contacts",
+          "Mailchimp Essentials",
+          "Moosend Pro",
+          "MailerLite Comfort",
+          "Brevo Standard"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "500",
+              "$13",
+              "$9",
+              "$12",
+              "$18"
+            ],
+            "status": "working",
+            "recordKey": "alt-500",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "1,000",
+              "$26.50",
+              "$16",
+              "$19",
+              "$35"
+            ],
+            "status": "working",
+            "recordKey": "alt-1000",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "2,500",
+              "$45",
+              "$32",
+              "$33",
+              "$49"
+            ],
+            "status": "working",
+            "recordKey": "alt-2500",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "5,000",
+              "$75",
+              "$48",
+              "$49",
+              "$69"
+            ],
+            "status": "working",
+            "recordKey": "alt-5000",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "10,000",
+              "$110",
+              "$88",
+              "$89",
+              "$46"
+            ],
+            "status": "working",
+            "recordKey": "alt-10000",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "25,000",
+              "$270",
+              "$160",
+              "$179",
+              "$139"
+            ],
+            "status": "working",
+            "recordKey": "alt-25000",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "50,000",
+              "$385",
+              "$315",
+              "$319",
+              "$249"
+            ],
+            "status": "working",
+            "recordKey": "alt-50000",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "100,000",
+              "not recorded",
+              "$624",
+              "$439",
+              "$429"
+            ],
+            "status": "working",
+            "recordKey": "alt-100000",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://sidebysend.com/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-21"
+      }
     },
     {
-      "id": "monthly-cost-conclusions",
-      "title": "What each alternative costs per month by contact count (captured December 2026)",
-      "body": "The table gives conclusions, not the ladder: the cheapest published plan that fits each contact count on all five verified platforms, computed from prices captured 3 and 9 December 2026 from each vendor's own pricing page. Mailchimp's full per-tier ladder — every band with its dated monthly price — lives on the [Mailchimp pricing calculator](/platforms/mailchimp-pricing-calculator/) page, and this page links to it rather than reprinting the tiers.",
-      "ratesTable": true
+      "id": "small-lists",
+      "title": "Small lists: the gap is real but modest",
+      "body": "At 500 contacts the spread runs from $9 (Moosend) to $13 (Mailchimp) — a few dollars a month. At 1,000 contacts it opens up: $16 or $19 against Mailchimp's $26.50, roughly 30 to 40 percent less for the same list. On a small budget that difference buys another tool or a month of ads; it does not change your life. The bigger savings come as the list grows."
     },
     {
-      "id": "who-each-alternative-fits",
-      "title": "Each alternative platform: who it fits and where its limits sit",
-      "items": [
-        {
-          "title": "Brevo",
-          "body": "Bills by monthly send volume rather than contact count, so a small, chatty list can price better there than on any contact band — while near-daily sending is exactly the habit its billing punishes. Captured from Brevo's own pricing page, 3 December 2026."
-        },
-        {
-          "title": "Klaviyo",
-          "body": "Contact-tiered and priced for shops that live on its automation and segmentation; on cost alone it is rarely the answer at 500, 2,500 or 10,000 contacts. Its $1 first month is a limited-time promotion, not a plan rate. The full ladder and a worked 12,500-contact bill are in [Klaviyo pricing: what you actually pay](/klaviyo-pricing/)."
-        },
-        {
-          "title": "MailerLite",
-          "body": "Contact-tiered with a free tier underneath. Its plans were renamed on 16 June 2026 (Growing Business became Comfort, Advanced became Power), so older guides still quote retired names. Captured from MailerLite's own pricing catalog, checked 9 December 2026."
-        },
-        {
-          "title": "Kit",
-          "body": "Built for creators and priced in contact tiers with a free entry plan — a fit when the job is newsletter and audience rather than commerce automation. Captured 9 December 2026; its own page publishes tier prices behind a JavaScript slider, so paid quotes on this site carry the estimate stamp."
-        },
-        {
-          "title": "ActiveCampaign",
-          "body": "Contact-tiered, with the Starter plan at $19/month for 1,000 contacts on monthly billing as its entry — and no permanent free plan below it, so a first bill arrives in month one (confirm stamp: read from ActiveCampaign's own pricing page, 12 December 2026). The full ladder by list size is in [ActiveCampaign pricing: the full price ladder](/activecampaign-pricing/)."
-        },
-        {
-          "title": "Constant Contact",
-          "body": "Priced by contact count with no permanent free plan at all — its $12/month entry tier is the cheapest paid step and the only way in, which is the core difference from Mailchimp's free tier (confirm stamp: read by hand from Constant Contact's own pricing page, 12 December 2026). The full ladder is in [Constant Contact pricing: the full price ladder](/constant-contact-pricing/)."
-        }
-      ]
+      "id": "big-lists",
+      "title": "Bigger lists: where Mailchimp falls behind",
+      "body": "From 10,000 contacts up, the ordering flips. Brevo Standard, derived from its published send volume, is $46 a month at 10,000 contacts against Mailchimp's $110 — 58 percent less. At 25,000 the gap is $139 versus $270, and at 50,000 $249 versus $385. MailerLite and Moosend also undercut Mailchimp at every recorded size up to 50,000, which makes the decision less about which alternative and more about leaving at all."
     },
     {
-      "id": "beyond-price",
-      "title": "Three things that matter more than price: deliverability, migration, templates",
-      "body": "A sticker-price win is not a switching win. Three costs sit between you and the savings, and the honest comparison counts all of them.",
-      "items": [
-        {
-          "title": "Deliverability has to re-warm",
-          "body": "A new platform means a new sending reputation. Deliverability dips while the new domain warms, and a campaign that lands in promotions for its first month can cost more in sales than the price difference saves."
-        },
-        {
-          "title": "The migration itself",
-          "body": "Importing the list is the easy part; cleaning it first is what keeps bounces from poisoning the new account's reputation, and every platform's importer mangles some merge fields. Budget an afternoon, not a click."
-        },
-        {
-          "title": "Templates and automations rebuild",
-          "body": "Templates, sign-up forms and automations are rebuilt by hand on the new platform, and workflows that lean on a Mailchimp feature the alternatives price separately may not survive the move at any price. Before committing, export one template and one automation out of Mailchimp and rebuild each in the candidate platform — an hour of hands-on testing shows which pieces the move really breaks."
-        }
-      ]
+      "id": "billing-choice",
+      "title": "How you pay changes the price too",
+      "body": "None of the platforms in the table sell a true pay as you go option — each bills a recurring plan whether you send weekly or twice a year. Most do discount the annual cost for paying a year up front, so the same plan has two prices depending on billing. Whichever platform you pick, price both ways before you commit: [the budget planner](/email-marketing-budget/) walks through that arithmetic with a worked example."
     },
     {
-      "id": "check-your-bill",
-      "title": "Check your own bill in the calculator",
-      "body": "Conclusions at three sizes are not your bill: your exact contact count and send volume decide it. The site's [free calculator](/) takes both inputs and prices all five platforms instantly at your numbers, side by side and ranked — enter your contact count and compare the five platforms in one screen, free, no sign-in, nothing to install. If Mailchimp is the only platform you want priced, the [Mailchimp pricing calculator](/platforms/mailchimp-pricing-calculator/) runs the same check for Mailchimp alone, with its full price ladder. For ActiveCampaign, the sixth major platform, the [ActiveCampaign pricing page](/activecampaign-pricing/) reads the same ladder from the vendor's own numbers. And for the one major platform here with no free plan at all, the [Constant Contact pricing page](/constant-contact-pricing/) sets out its full price ladder, dated."
+      "id": "switching",
+      "title": "Switching costs are the hidden line item",
+      "body": "Subscribers, templates and automations do not move themselves. Exporting a Mailchimp list is quick, but rebuilding automations is the work that keeps people on an overpriced plan. A fair comparison adds one-off migration time against the monthly saving: leaving Mailchimp for Brevo at 10,000 contacts saves $768 a year, so even two days of rebuilding pays for itself in the first month."
+    },
+    {
+      "id": "faqs",
+      "title": "Cheaper-than-Mailchimp questions",
+      "body": "Short answers to what the table raises."
     }
   ],
   "faq": [
     {
-      "question": "When is switching away from Mailchimp worth it?",
-      "answer": "Three moments justify the move: a recent invoice that surprised you, a list that has grown past a tier break so you are paying a step you did not plan for, and peak-contact billing biting after a one-off import pushed your period's highest count up. In each case, run your renewal-time contact count and send volume through the calculator first — if the computed monthly savings are real and repeated, the migration effort pays for itself."
+      "question": "What is the cheapest alternative to Mailchimp?",
+      "answer": "On the checked figures, Moosend Pro is the cheapest at most small and mid sizes ($9 at 500 contacts, $88 at 10,000), while Brevo Standard is cheapest from 10,000 contacts up ($46 at 10,000, $139 at 25,000). Cheapest depends on your list size, so price your own count before choosing."
     },
     {
-      "question": "When is it not worth switching?",
-      "answer": "Stay put when you are mid-cycle on an annual commitment, because the tier is locked and leaving forfeits it; when the computed savings are small enough that rebuilding templates and automations costs more than they return; or when your workflows depend on Mailchimp features the alternatives price separately or do not match. The cost facts on this page come from dated vendor captures — they tell you what leaving saves, not whether your setup survives the move."
+      "question": "Is Mailchimp more expensive than its competitors?",
+      "answer": "At the list sizes checked on 21 December 2026, Mailchimp Essentials cost more than Moosend Pro, MailerLite Comfort and Brevo Standard at every size from 1,000 contacts up. The gap widens with list size, from a few dollars at 500 contacts to more than double at 25,000."
+    },
+    {
+      "question": "Do cheaper platforms have worse deliverability?",
+      "answer": "Deliverability is not priced in this table and was not measured in the check behind it. All four platforms are established senders, but if deliverability is your deciding factor, test with a small segment of your own list rather than trusting any vendor's claim either way."
+    },
+    {
+      "question": "Can I stay on Mailchimp's free plan instead?",
+      "answer": "Free plans were left out of this comparison because the question here is what a paid plan costs. Mailchimp's free tier carries its own limits on contacts and features that change independently of the paid prices, so check the current terms on Mailchimp's own page before relying on it."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Cheaper Alternatives to Mailchimp (Checked Dec 2026)",
+    "author": {
+      "@type": "Organization",
+      "name": "Email Marketing Cost Calculator"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Email Marketing Cost Calculator"
+    },
+    "url": "https://emailmarketingcostcalculator.com/cheaper-alternative-to-mailchimp/",
+    "datePublished": "2026-12-21"
+  }
 }

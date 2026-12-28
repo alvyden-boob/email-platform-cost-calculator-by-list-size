@@ -1,102 +1,164 @@
 {
-  "title": "Klaviyo Pricing 2026: Plans, Costs & Billing Explained",
-  "description": "Klaviyo pricing explained: current plan costs by contact count, how billing works, and what a 12,500-contact list really pays — dated and verified.",
-  "h1": "Klaviyo Pricing: What You Actually Pay, by Contact Count",
-  "heroText": "Klaviyo prices email by contact-count tier and sells SMS separately, so your bill is set by how many profiles you store, not how much you send. Every Klaviyo figure on this page was read from Klaviyo's own pricing page on 2 December 2026, and each one carries that date and a link to the vendor page beside it. Last updated: 2 December 2026.",
+  "title": "Klaviyo Pricing – Cost by List Size (Checked Dec 2026)",
+  "description": "What Klaviyo costs by subscriber count: free at 250 active profiles, email from $20/mo, marketing from $25/mo, custom pricing past 150,000. Checked 28 Dec 2026.",
+  "h1": "Klaviyo pricing by list size",
+  "heroText": "Klaviyo prices by your active profile count — the number of engaged subscribers on your list — rather than a flat monthly fee, so your bill rises in steps as the list grows. Checked on Klaviyo's own pricing page on 28 December 2026: email plans start free at 250 active profiles, the $20/mo email tier is the first paid step, the $25/mo marketing plan adds SMS and more, and lists past 150,000 profiles move to custom pricing.",
   "ctas": [
     {
-      "label": "Price my list now",
-      "href": "/",
+      "label": "Calculate Klaviyo's cost for my list",
+      "href": "/klaviyo-pricing/",
       "primary": true
     },
     {
-      "label": "Mailchimp costs, computed",
-      "href": "/platforms/mailchimp-pricing-calculator/"
+      "label": "Compare Klaviyo across list sizes",
+      "href": "/email-marketing-cost-comparison/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "quick-answer",
-      "title": "How much does Klaviyo cost? The dated short answer",
-      "body": "There is no single Klaviyo price: the platform steps you through contact tiers as your stored profile count grows, and each step resets the bill. That shape is stable even when the dollars are not — ESP prices move often enough that quoting one without a date is how stale numbers spread. So this page does the opposite of a sticker page: every Klaviyo figure below was captured from Klaviyo's own pricing page on 2 December 2026, and the table that carries the figures also carries the capture date and a link to the source, so nothing on this page looks more certain than it is. If you want one number for one list size, the calculator at the bottom of the page produces it in front of you."
+      "id": "tiers",
+      "title": "Klaviyo's tiers by subscriber count",
+      "body": "Klaviyo's pricing page, read 28 December 2026, publishes these entry points. Between them, the price scales with your active profile count, so two stores with the same revenue can pay very different amounts.",
+      "table": {
+        "caption": "Klaviyo entry tiers, checked 28 December 2026",
+        "columns": [
+          "Tier",
+          "Entry price",
+          "What it covers",
+          "Fits up to"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Free",
+              "$0",
+              "Email included",
+              "250 active profiles"
+            ],
+            "status": "working",
+            "recordKey": "klaviyo-free",
+            "evidenceRefs": [
+              "ev_037"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://www.klaviyo.com/pricing"
+          },
+          {
+            "cells": [
+              "Email plan",
+              "$20/mo",
+              "Email sends",
+              "entry paid tier; scales by profile count"
+            ],
+            "status": "working",
+            "recordKey": "klaviyo-email-20",
+            "evidenceRefs": [
+              "ev_037"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://www.klaviyo.com/pricing"
+          },
+          {
+            "cells": [
+              "Marketing plan",
+              "$25/mo",
+              "Email plus SMS in one plan",
+              "entry paid tier; scales by profile count"
+            ],
+            "status": "working",
+            "recordKey": "klaviyo-marketing-25",
+            "evidenceRefs": [
+              "ev_037"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://www.klaviyo.com/pricing"
+          },
+          {
+            "cells": [
+              "Custom",
+              "quoted",
+              "Suite plans designed for growth",
+              "150,000+ active profiles"
+            ],
+            "status": "working",
+            "recordKey": "klaviyo-custom",
+            "evidenceRefs": [
+              "ev_037"
+            ],
+            "observedAt": "2026-12-28",
+            "sourceUrl": "https://www.klaviyo.com/pricing"
+          }
+        ],
+        "lastCheckedAt": "2026-12-28"
+      }
     },
     {
-      "id": "plan-tiers",
-      "title": "Klaviyo plan prices by contact count",
-      "body": "The table lists Klaviyo's current plan prices by contact-count tier, taken only from this site's dated capture of Klaviyo's own page — every price carries its capture date and links to the vendor page it was read from. The tier you land in is set by your stored profile count, and each tier's published feature set — the automations, support level and reporting Klaviyo lists on its own page — travels with it.",
+      "id": "how-bill-grows",
+      "title": "How the bill grows with your list",
+      "body": "Active profiles are the lever: as your subscriber count passes each breakpoint, the monthly price steps up to the next band. That makes inactive subscribers expensive to keep — pruning unengaged profiles can drop you into a lower band. First-month promotions appear on the entry tiers from time to time; the calculator reads the published structure, and the band it returns is the one your profile count falls in. For the exact figure at your list size, enter your subscriber count in the calculator above, or read [Klaviyo's pricing page](https://www.klaviyo.com/pricing) directly.",
       "items": [
         {
-          "title": "What moves you up a tier",
-          "body": "Stored profiles, not sends. Klaviyo bills on the contacts you keep, so cleaning inactive profiles does as much for your bill as any negotiation."
+          "title": "Profiles, not sends",
+          "body": "Klaviyo's plans are sized by active profiles, so a list that sends rarely still bills at its full profile band."
         },
         {
-          "title": "The $1 first month is a promotion, not a price",
-          "body": "Klaviyo's page currently advertises a $1 first month for Marketing, captured on 2 December 2026 as a limited-time offer. Budget from the regular tier rate, not the teaser — the promotion expires and the regular rate is what remains."
+          "title": "Steps, not slopes",
+          "body": "Price bands change at fixed profile breakpoints, so crossing one by a handful of subscribers can move your monthly cost up a tier."
+        },
+        {
+          "title": "Email vs Marketing",
+          "body": "The $25/mo marketing plan bundles email and SMS; the $20/mo email plan covers email alone — the difference is the cheapest way to add SMS at entry size."
         }
       ]
     },
     {
-      "id": "how-billing-works",
-      "title": "Profiles, email and SMS: what the sticker price hides",
-      "body": "Klaviyo's billing has three moving parts, and headline prices rarely show where they bite. In plain language: the price is driven by the number of stored profiles; the email plan is priced on that count; SMS is priced separately, on top; and both cutoffs and overage terms sit below the sticker. These are the same warnings the calculator prints beside every Klaviyo quote, so what you read here is what the tool will tell you.",
-      "items": [
-        {
-          "title": "Profiles set the price, and the peak counts",
-          "body": "Your tier follows your stored profile count — and like most platforms, the count that matters is the one in the billing period, so a mid-cycle import can step the whole bill up. Use the contact count you expect at renewal when you estimate."
-        },
-        {
-          "title": "SMS bills separately",
-          "body": "An email plan that looks right for your list does not include text messages. Klaviyo prices SMS as its own line, so a send strategy that mixes email and texts pays twice — once for the contacts, again for the messages."
-        },
-        {
-          "title": "The cutoff and the overage",
-          "body": "Two quiet terms hide under every tier price: the point where the free allowance stops carrying you, and what happens when you grow past your tier — billed excess or paused sending. Sticker pages rarely spell either out; the calculator flags both beside every figure so the surprise arrives before the invoice does."
-        }
-      ]
-    },
-    {
-      "id": "worked-example",
-      "title": "What a 12,500-contact list actually pays",
-      "body": "The bill below is computed with exactly the same formula the calculator uses, run over this site's dated Klaviyo dataset — the dollar figure is produced from the captured tiers, not typed onto the page. Read the stamp beside the number: 'confirmed' means the figure was read directly from the vendor's own page on the capture date shown; 'estimated' marks a figure derived from those captured tiers rather than read as a line item. Either way, the date tells you how fresh the arithmetic is."
-    },
-    {
-      "id": "billing-and-growth",
-      "title": "Monthly vs annual, and how the tier breaks move the bill",
-      "body": "Klaviyo, like the other platforms here, discounts the monthly rate when a year is paid up front. The discount is real money — but only if the tier holds. Paying annually for a tier you will outgrow mid-year can cost more than month-to-month billing, because the tier break resets the bill whether you prepaid or not. The way to decide is to lay the year out month by month against your expected list growth, and mark where each break lands. The [methodology page](/methodology/) shows the formula behind every figure on this page, including Klaviyo's exact tier thresholds and where the breaks sit.",
-      "items": [
-        {
-          "title": "When annual wins",
-          "body": "When your expected contact count at the end of the year sits inside the tier you prepaid. The calculator's 12-month projection lays this out month by month so you can see the break before you commit."
-        },
-        {
-          "title": "When monthly wins",
-          "body": "When the list is growing fast enough to cross a tier break mid-year, or when you are cleaning the list down and may drop a tier. Month-to-month keeps the breaks negotiable."
-        }
-      ]
-    },
-    {
-      "id": "calculator",
-      "title": "Compare Klaviyo against Mailchimp and Brevo at your list size",
-      "body": "Tiers and formulas describe the shape of the bill; your contact count and send volume set the dollars. The calculator below runs this site's preset that prices Klaviyo, Mailchimp and Brevo together at your exact numbers, every figure dated and linked to the vendor's own page, with the cutoff and overage warnings printed beside each quote. If Klaviyo comes out above what the list justifies, [the cheaper alternative to Mailchimp](/cheaper-alternative-to-mailchimp/) shows what actually costs less at your size — and for Mailchimp alone, broken down band by band, the [Mailchimp pricing calculator](/platforms/mailchimp-pricing-calculator/) does that platform in isolation. For ActiveCampaign, the [ActiveCampaign pricing page](/activecampaign-pricing/) prices that platform's full ladder by list size, and the [Constant Contact pricing page](/constant-contact-pricing/) does the same for Constant Contact, the ladder that starts paid with no free tier."
-    },
-    {
-      "id": "scope",
-      "title": "What these figures cover — and what they don't",
-      "body": "Every number on this page is a platform fee: the subscription cost of storing your contacts and sending through Klaviyo. Legal sending obligations — CAN-SPAM compliance among them — sit outside these estimates. Budget the platform fee from the table and the calculator; budget the rest from your own obligations."
+      "id": "klaviyo-vs-others",
+      "title": "Where Klaviyo sits against other platforms",
+      "body": "At entry list sizes Klaviyo's $20–25 starting band sits above commodity senders that charge under $10 for 500 contacts, and the gap widens as profiles accumulate. Whether that premium pays back depends on how much of your revenue the channel drives. Put the numbers side by side at your exact list size with the [cost comparison](/email-marketing-cost-comparison/), or see how Mailchimp's stepped structure differs on the [Mailchimp calculator page](/platforms/mailchimp-pricing-calculator/). To turn a Klaviyo bill into a yearly planning number, the [budget planner](/email-marketing-budget/) spreads it across twelve months."
     }
   ],
   "faq": [
     {
-      "question": "How much does Klaviyo cost per month for 10,000 contacts?",
-      "answer": "The worked example above prices 12,500 contacts with the full stamp beside it; for 10,000, enter the number in the calculator and it returns the exact monthly figure for Klaviyo, Mailchimp and Brevo together — each dated to the day its price was captured from the vendor's own page."
+      "question": "Is Klaviyo free for a small list?",
+      "answer": "Yes. The free email plan covers up to 250 active profiles, checked 28 December 2026. Past that you move to the $20/mo email tier or the $25/mo marketing tier, both scaling with profile count."
     },
     {
-      "question": "Is Klaviyo more expensive than Mailchimp and Brevo?",
-      "answer": "At the same contact count, Klaviyo generally prices above both — it is the premium option of the three. But the ranking that matters is the one at your exact count and send volume, and that is what the calculator's preset below returns: all three bills, dated, side by side."
+      "question": "What counts as an active profile in Klaviyo?",
+      "answer": "Klaviyo sizes its plans by active profiles — the engaged subscribers your account holds — and the price band steps up as that count grows. Inactive profiles can usually be suppressed or cleaned so they stop occupying a band."
     },
     {
-      "question": "How current are the prices on this page?",
-      "answer": "The stamp at the top of the page is the date every Klaviyo figure here was captured from Klaviyo's own pricing page, and the page's data is updated when the site is rebuilt — the stamp is the last-checked date to trust. Prices move, so before you commit budget, treat the calculator's dated output — not your memory of this page — as the figure to plan from."
+      "question": "How much does Klaviyo cost for 10,000 subscribers?",
+      "answer": "The published entry figures ($20 email, $25 marketing) are the first paid bands; at 10,000 profiles the price is higher and quoted by band on Klaviyo's pricing page. Enter the count in the calculator above for the band your list falls in, and confirm the exact figure with Klaviyo before you commit."
+    },
+    {
+      "question": "When does Klaviyo switch to custom pricing?",
+      "answer": "At 150,000+ active profiles, Klaviyo moves from published bands to custom plans designed for growth, quoted directly (checked 28 December 2026)."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Klaviyo pricing by list size",
+        "url": "https://emailmarketingcostcalculator.com/klaviyo-pricing/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Email Marketing Cost Calculator"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Klaviyo pricing calculator",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
 }

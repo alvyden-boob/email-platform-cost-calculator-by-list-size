@@ -1,37 +1,30 @@
 {
-  "title": "Terms of Service – Email Marketing Cost Calculator",
-  "description": "The terms that govern use of Email Marketing Cost Calculator.",
-  "h1": "Terms of service",
-  "heroText": "By using this site you agree to these terms. The short version: the calculator is free, runs in your browser and is provided as-is, and you are responsible for how you use the results.",
-  "ctas": [],
-  "sections": [
+  "title": "Terms of Service | Email Marketing Cost Calculator",
+  "description": "Terms for using Email Marketing Cost Calculator: what the estimates are, paid plan terms, refunds, and acceptable use.",
+  "h1": "Terms of Service",
+  "heroText": "These terms cover the use of this site's calculators and paid plans.",
+  "ctas": [
     {
-      "id": "use",
-      "title": "Using the site",
-      "body": "The calculator's estimates are for planning, not a quotation: platform prices change and every figure should be checked against the platform's own pricing page before you commit money. You may use exported results in your own work; we make no claim over them.",
-      "items": [
-        {
-          "title": "Free, and as-is",
-          "body": "The calculator is free and runs in your browser: there are no paid plans, no subscriptions and nothing to pay for on this site. The prices it shows are the email platforms' own published rates, and any subscription you take with a platform is governed by that platform's own terms. Billing questions about this site itself are covered in the [refund and billing policy](/refund-policy/)."
-        },
-        {
-          "title": "No affiliation",
-          "body": "This site is independent and not affiliated with, sponsored or endorsed by Mailchimp, Brevo, Klaviyo or any other platform named here. Those names are used to identify what the calculator estimates the cost of."
-        },
-        {
-          "title": "Liability",
-          "body": "The site is provided as-is. We are not liable for decisions made from calculator estimates, or for platform price changes between our checks."
-        }
-      ]
-    },
-    {
-      "id": "changes",
-      "title": "Changes to these terms",
-      "body": "When these terms change, we post the new version on this page and update the date below. Continued use of the site after a change means you accept the updated terms."
+      "label": "Back to the calculator",
+      "href": "/",
+      "primary": true
     }
   ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "WebPage"
-  }
+  "sections": [
+    {
+      "id": "estimates",
+      "title": "What the estimates are",
+      "body": "Calculator results are estimates compiled from publicly published platform pricing and are not a quote or an invoice. Platform prices change without notice; confirm with the platform before you spend. The site is independent and not affiliated with, endorsed by, or sponsored by Mailchimp, Klaviyo or any other platform named on it."
+    },
+    {
+      "id": "paid-plans",
+      "title": "Paid plan terms",
+      "body": "Pro subscriptions bill monthly ($9, with a $1 first month for new customers, once only) or yearly ($90), and the Report Pack is a $19 one-time purchase of 5 sourced reports. Subscriptions renew at the regular rate and can be cancelled any time; cancelling keeps access to the end of the paid period. Refund terms are on the [refund policy page](/refund-policy/)."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Use the site for genuine calculations. Do not attempt to disrupt the service, scrape it at volume, or resell its sourced reports as your own."
+    }
+  ]
 }

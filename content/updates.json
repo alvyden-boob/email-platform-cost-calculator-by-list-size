@@ -1,179 +1,224 @@
 {
- "title": "Email Platform Price Changes – Updates",
- "description": "What Mailchimp, Brevo, Klaviyo, MailerLite and Kit charge as of December 2026: current offers, how often email platform prices move, and how to react before your renewal.",
- "h1": "Email platform price changes",
- "heroText": "Compare a renewal quote against a dated figure: every price below was read from the platform's own pricing page.",
- "ctas": [],
- "sections": [
-  {
-   "id": "observed",
-   "title": "Observed this check",
-   "body": "Each row was read from the platform's own pricing page on the date shown — evidence of that day, not a quote.",
-   "table": {
-    "caption": "Published platform prices, observed 2 and 9 December 2026",
-    "columns": [
-     "Platform",
-     "What was observed",
-     "Observed"
-    ],
-    "rows": [
-     {
-      "cells": [
-       "Mailchimp",
-       "Save 15% on 10,000+ contacts for the first 12 months; Premium shown at $350/mo for 12 months; Standard shown at $200/mo for 12 months at that contact count",
-       "2026-12-02"
-      ],
-      "status": "working",
-      "recordKey": "upd-mailchimp-offer",
-      "evidenceRefs": [
-       "ev_013",
-       "ev_015"
-      ],
-      "observedAt": "2026-12-02",
-      "sourceUrl": "https://mailchimp.com/pricing/"
-     },
-     {
-      "cells": [
-       "Brevo",
-       "Starter $9 per month or $97 per year; Standard $18 per month or $194 per year; Professional $499 per month or $5,389 per year",
-       "2026-12-02"
-      ],
-      "status": "working",
-      "recordKey": "upd-brevo-tiers",
-      "evidenceRefs": [
-       "ev_014"
-      ],
-      "observedAt": "2026-12-02",
-      "sourceUrl": "https://www.brevo.com/pricing/"
-     },
-     {
-      "cells": [
-       "Klaviyo",
-       "Free plan up to 250 active profiles and 500 emails per month; Email plan from $20/month for 500 active profiles and 5,000 emails",
-       "2026-12-02"
-      ],
-      "status": "working",
-      "recordKey": "upd-klaviyo-tiers",
-      "evidenceRefs": [
-       "ev_016"
-      ],
-      "observedAt": "2026-12-02",
-      "sourceUrl": "https://www.klaviyo.com/pricing"
-     },
-     {
-      "cells": [
-       "MailerLite",
-       "First capture: free plan up to 250 subscribers and 2,500 emails a month (2 seats); Comfort monthly tiers 500→$12 up to 100,000→$439, annual billing 10% off; Power from $25 with no monthly send cap under the vendor's fair-use policy. Plans renamed in June 2026: Growing Business → Comfort, Advanced → Power.",
-       "2026-12-09"
-      ],
-      "status": "working",
-      "recordKey": "upd-mailerlite-capture",
-      "observedAt": "2026-12-09",
-      "sourceUrl": "https://www.mailerlite.com/pricing"
-     },
-     {
-      "cells": [
-       "Kit",
-       "First capture: free Newsletter plan up to 10,000 subscribers with sends uncapped on every plan (no automations or sequences, Kit branding shown); Creator monthly steps 1,000→$39 up to 25,000→$199. The page renders prices in a JavaScript slider, so figures are anchored to two independent August-2026 reviews and checkout confirms the exact step.",
-       "2026-12-09"
-      ],
-      "status": "working",
-      "recordKey": "upd-kit-capture",
-      "observedAt": "2026-12-09",
-      "sourceUrl": "https://kit.com/pricing"
-     }
-    ],
-    "lastCheckedAt": "2026-12-09"
-   }
-  },
-  {
-   "id": "what-drives",
-   "title": "What drives the changes",
-   "body": "Three levers move a platform's invoice, and they interact:",
-   "items": [
+  "title": "Site Updates & Email Platform Price History",
+  "description": "The price history log behind Email Marketing Cost Calculator: weekly-checked platform prices at eight list sizes, plus what changed on this site and when.",
+  "h1": "Site updates & price check log",
+  "heroText": "Email platform prices change quietly, so this log records what was checked and when. The table below is the price history this site's calculators read: the cheapest paid plan at each recorded subscriber count, week to week.",
+  "ctas": [
     {
-     "title": "List size",
-     "lead": "Platforms price by contact count — growing past a threshold can double a bill overnight.",
-     "body": "Mailchimp's first-year offer applies only from 10,000 contacts; Klaviyo's email plan starts at 500 active profiles."
+      "label": "Run the cost calculator",
+      "href": "/",
+      "primary": true
     },
     {
-     "title": "Emails versus contacts",
-     "lead": "Brevo bills monthly email volume; Klaviyo bills active profiles.",
-     "body": "Brevo Starter starts at 5,000 emails/month; Klaviyo's email plan pairs active profiles with an email allowance. The same audience can price differently on each model."
-    },
-    {
-     "title": "Annual discount",
-     "lead": "Where a standing annual rate exists, it is the cheapest lever most senders never pull.",
-     "body": "Brevo publishes one — Starter is $97/yr against $108 billed monthly. Mailchimp does not: it bills monthly and offers only a limited-term first-year discount, after which the price reverts."
+      "label": "See the full comparison",
+      "href": "/email-marketing-cost-comparison/",
+      "primary": false
     }
-   ],
-   "image": {
-    "src": "/images/planning-notebook.png",
-    "alt": "A freelancer typing on a laptop while writing in a journal",
-    "credit": "William Fortunato via Pexels",
-    "sourceUrl": "https://www.pexels.com/photo/faceless-freelancer-typing-on-laptop-and-writing-in-journal-indoors-6393017/"
-   }
-  },
-  {
-   "id": "how-to-react",
-   "title": "How to react before renewal",
-   "body": "A price letter is not a decision. Work the steps and you will know within an hour whether to stay, switch or renegotiate.",
-   "steps": [
+  ],
+  "sections": [
     {
-     "title": "Get your real numbers",
-     "body": "Pull last month's contact count and email volume from your current platform — the numbers the invoice is built on, not the size of your full database."
+      "id": "price-history",
+      "title": "Price history",
+      "body": "Snapshot 13 of the weekly price loop, recorded 21 December 2026, from seven vendor records at eight list sizes, month-to-month billing, free plans excluded. Brevo figures are derived from published send volume at four sends per contact per month; rows marked derived are calculated from published rules, not quoted figures, so treat them as estimates and confirm with the vendor.",
+      "table": {
+        "caption": "Cheapest paid plan by list size, snapshot 13",
+        "columns": [
+          "Contacts",
+          "Cheapest vendor",
+          "Plan",
+          "Monthly price",
+          "Confidence"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "500",
+              "Brevo",
+              "Starter",
+              "$9",
+              "derived"
+            ],
+            "status": "working",
+            "recordKey": "ph-500-brevo",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "1,000",
+              "Moosend",
+              "Pro",
+              "$16",
+              "verified"
+            ],
+            "status": "working",
+            "recordKey": "ph-1000-moosend",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "2,500",
+              "Brevo",
+              "Starter",
+              "$25",
+              "derived"
+            ],
+            "status": "working",
+            "recordKey": "ph-2500-brevo",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "5,000",
+              "Brevo",
+              "Starter",
+              "$32",
+              "derived"
+            ],
+            "status": "working",
+            "recordKey": "ph-5000-brevo",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "10,000",
+              "Brevo",
+              "Starter",
+              "$46",
+              "derived"
+            ],
+            "status": "working",
+            "recordKey": "ph-10000-brevo",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "25,000",
+              "Brevo",
+              "Starter",
+              "$82",
+              "derived"
+            ],
+            "status": "working",
+            "recordKey": "ph-25000-brevo",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "50,000",
+              "Brevo",
+              "Standard",
+              "$249",
+              "derived"
+            ],
+            "status": "working",
+            "recordKey": "ph-50000-brevo",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "100,000",
+              "Brevo",
+              "Standard",
+              "$429",
+              "derived"
+            ],
+            "status": "working",
+            "recordKey": "ph-100000-brevo",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://sidebysend.com/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-21"
+      }
     },
     {
-     "title": "Re-price your list elsewhere",
-     "body": "Run those numbers through the [email marketing cost calculator](/) and the [mailchimp pricing calculator](/platforms/mailchimp-pricing-calculator/) to see what the same list costs on each platform's current pricing tiers."
+      "id": "check-log",
+      "title": "Platform checks this month",
+      "body": "Beyond the weekly snapshot, individual vendor pricing pages were read directly for the platform pages on this site.",
+      "items": [
+        {
+          "title": "Mailchimp pricing, checked 28 December 2026",
+          "body": "Read on [Mailchimp's own pricing page](https://mailchimp.com/pricing/): the Free plan caps at 250 contacts, paid tiers are Essentials, Standard and Premium, charges above a contact or send limit incur overages, and businesses with 10,000+ contacts can save 15% on their first 12 months. Feeds the [Mailchimp calculator](/platforms/mailchimp-pricing-calculator/)."
+        },
+        {
+          "title": "Klaviyo pricing, checked 28 December 2026",
+          "body": "Read on [Klaviyo's own pricing page](https://www.klaviyo.com/pricing): email plans start free at 250 active profiles and scale by profile count; a $20/mo email plan and a $25/mo marketing plan sit at the entry tiers, and 150,000+ profiles move to custom pricing. Feeds the [Klaviyo pricing page](/klaviyo-pricing/)."
+        }
+      ]
     },
     {
-     "title": "Ask about annual billing",
-     "body": "Before you accept a monthly renewal, price the yearly rate: Brevo publishes standing yearly rates below its monthly prices, while Mailchimp's 15% offer covers only the first 12 months and then reverts. On Brevo it is a settings change rather than a new contract; check what your own platform actually offers."
-    },
-    {
-     "title": "Re-check before you sign",
-     "body": "Prices on this page are dated 2 and 9 December 2026. Re-read the platform's own pricing page the week you decide — the rows here are a baseline, not a live quote."
+      "id": "site-changes",
+      "title": "Site changes",
+      "body": "What shipped on this site, newest first.",
+      "items": [
+        {
+          "title": "December 2026",
+          "body": "Platform pages refreshed with the 28 December checks; the eight-list-size price history table above added to this log."
+        },
+        {
+          "title": "Earlier in 2026",
+          "body": "Calculator launched with cost estimates by subscriber count, followed by the site-wide comparison and the budget planner."
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "why-track",
-   "title": "Why a dated log beats a price list",
-   "body": "A price page that never dates itself quietly goes wrong: an offer ends, a threshold moves, and the number you compared against last quarter is no longer what anyone charges. Dated rows make the drift visible, which is the only honest way to track email marketing pricing across platforms. When we next re-check the platforms, this page records what moved."
+  ],
+  "faq": [
+    {
+      "question": "How often are prices re-checked?",
+      "answer": "The comparison loop behind the price history table records prices every week at the same eight list sizes, with each cell timestamped; individual platform pages are re-read when their vendor changes a published price."
+    },
+    {
+      "question": "Why does a price here differ from the platform's website?",
+      "answer": "Some rows are derived from published rules rather than quoted figures, and vendors change prices between checks. Each row carries the date it was recorded; treat the calculator's result as an estimate and confirm with the platform."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Site updates & price check log",
+        "url": "https://emailmarketingcostcalculator.com/updates/",
+        "author": {
+          "@type": "Organization",
+          "name": "Email Marketing Cost Calculator"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Email Marketing Cost Calculator"
+        }
+      }
+    ]
   }
- ],
- "faq": [
-  {
-   "question": "How often do platform prices change?",
-   "answer": "There is no fixed schedule; platforms adjust plans, contact thresholds and offers throughout the year. That is why every row on this page carries the date we observed it, so you can judge how fresh the figure is before you rely on it."
-  },
-  {
-   "question": "Are the yearly prices shown the same as an annual discount?",
-   "answer": "For Brevo, yes: the page publishes a yearly rate per tier ($97, $194, $5,389) that is lower than twelve monthly payments. Mailchimp's observed offer was a different shape — 15% off the first 12 months at 10,000+ contacts — which is a limited-term offer, not a standing annual rate."
-  },
-  {
-   "question": "Does this site track my platform for me?",
-   "answer": "Not by alert. The rows above are what we observed at the last dated check; when a platform's price or free-plan cutoff moves, the change is logged on this page before the calculator's rates are updated, and every figure in the calculator carries the date it was read from the vendor's own page. The calculator itself, including the [Mailchimp pricing calculator](/platforms/mailchimp-pricing-calculator/), runs free in your browser — no sign-up, nothing to subscribe to."
-  }
- ],
- "schema": {
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "Email platform price changes",
-  "author": {
-   "@type": "Organization",
-   "name": "Email Marketing Cost Calculator"
-  },
-  "publisher": {
-   "@type": "Organization",
-   "name": "Email Marketing Cost Calculator"
-  },
-  "datePublished": "2026-12-02",
-  "mainEntityOfPage": "https://emailmarketingcostcalculator.com/updates/"
- },
- "intro": [
-  "New to the whole subject? The [how much does email marketing cost](/how-much-does-email-marketing-cost/) guide explains what drives the bill before any vendor letter does.",
-  "Deciding between vendors? The [email marketing cost comparison](/email-marketing-cost-comparison/) lays the five dated bills out side by side at one list size."
- ]
 }

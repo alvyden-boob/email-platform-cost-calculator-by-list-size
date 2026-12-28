@@ -1,111 +1,184 @@
 {
-  "title": "Email Marketing Budget: How to Plan and Set One",
-  "description": "Plan an email marketing budget from your contact count and send volume. Use the calculator's dated costs, add headroom for overages, and re-check as your list grows.",
-  "h1": "Email Marketing Budget: How to Plan and Set One",
-  "heroText": "An email marketing budget is a monthly and annual figure built from two inputs you already have — your contact count and your monthly email volume. Set it by running those numbers through the calculator on the home page, which prices Mailchimp, Brevo and Klaviyo from each vendor's own published prices, captured and dated, instead of from sticker figures guessed at second hand. This page walks the five steps: size the inputs, price them, add headroom for what sticker prices hide, choose a billing period, and set a re-check trigger so the budget stays true as your list grows.",
+  "title": "Email Marketing Budget Planner – Costs by List Size",
+  "description": "Plan an email marketing budget step by step: price your list size, add the annual cost, budget for overage charges and hidden fees. Worked example at 5,000 contacts.",
+  "h1": "Email Marketing Budget Planner",
+  "heroText": "An email marketing budget comes down to four numbers: your list size, the platform's price at that size, how you pay (monthly or annual), and the fees hiding behind the contact counter. This page walks through each one with a worked example at 5,000 contacts, and the calculator on our home page prices your own list in seconds.",
   "ctas": [
     {
       "label": "Price my list now",
-      "href": "/#calculator",
+      "href": "/",
       "primary": true
     },
     {
-      "label": "See verified prices side by side",
-      "href": "/email-marketing-cost-comparison/"
+      "label": "How much does email marketing cost?",
+      "href": "/how-much-does-email-marketing-cost/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "quick-answer",
-      "title": "The short answer: two inputs, checked prices, one figure",
-      "body": "A defensible email marketing budget is not a round number picked from a blog post. It is a monthly figure and its annual equivalent, built from your contact count and your monthly send volume, then checked against what each platform actually charges at those numbers. The check matters because sticker prices mislead: contact tiers, free-plan cutoffs and overage terms mean the bill you are quoted rarely matches the bill you pay.\n\nThat is why every step below routes through the calculator rather than through published headline rates. The arithmetic is deterministic and shown, and each price it quotes is a dated capture of the vendor's own pricing page — so when you present the budget to a partner or a spreadsheet, every line can be traced to its source. The five steps take about fifteen minutes the first time and about five on every re-check."
-    },
-    {
-      "id": "step-1-size-the-inputs",
-      "title": "Step 1: Size the inputs before you price anything",
-      "body": "Write down three numbers before you touch a pricing page. Skipping this step is the most common budgeting mistake, because the numbers you guess tend to be the numbers that flatter the budget.",
-      "items": [
+      "id": "steps",
+      "title": "Build the budget in four steps",
+      "body": "Work through the steps in order. Each one produces a number that goes into the final budget.",
+      "steps": [
         {
-          "title": "Your current contact count",
-          "body": "Use the stored-contacts figure from your platform's dashboard, not your active or engaged count. Plans meter stored contacts, and a list you have not cleaned in a while is usually larger than you think — this is the single input that moves the bill most."
+          "title": "1. Count the contacts that will be billed",
+          "body": "Platform pricing keys off your subscriber count, and some platforms bill unsubscribed and bounced addresses too. Take your current contact figure, not your mailable list, if your platform's counting rule includes inactive addresses — this one number moves your whole tier."
         },
         {
-          "title": "Your monthly email volume",
-          "body": "Total sends across campaigns and automations in a typical month. One platform on this site, Brevo, prices by monthly send volume rather than contacts, so this input decides its ranking as much as your list size does."
+          "title": "2. Price the list on two or three platforms",
+          "body": "Enter your contact count for the platforms you are considering. Note the monthly cost and which plan tier your count lands in. A list of 4,900 and 5,100 can bill differently, so use your real number, not a rounded one."
         },
         {
-          "title": "A realistic twelve-month growth projection",
-          "body": "Estimate where the list lands in a year — signup rate minus churn, not a best case. Tier breaks and overage fees are what move the bill, so a budget set at today's contact count is a budget built to be broken by growth."
+          "title": "3. Price the annual cost",
+          "body": "Most platforms discount yearly billing by 10 to 20 percent. Multiply the monthly cost by twelve for both: twelve monthly payments, and the annual cost paid up front. The difference is your switching-or-staying discount for the year."
+        },
+        {
+          "title": "4. Add a buffer for overage charges",
+          "body": "Going over a send allowance or crossing a contact tier mid-month costs extra on most platforms. Budget 10 to 20 percent above the plan price as a buffer, especially in your growth months when list growth pushes you into the next tier."
         }
       ]
     },
     {
-      "id": "step-2-price-it",
-      "title": "Step 2: Price it with the calculator",
-      "body": "Take your two current numbers to the calculator on the home page, enter contacts and monthly sends, and it returns a ranked receipt of monthly and annual costs for Mailchimp, Brevo and Klaviyo. Every figure on the receipt carries its capture date and a link to the vendor's own pricing page, so the budget is built on verifiable numbers rather than on a marketing page's rounded headline. Prices captured on 3 December 2026 back the three platforms' figures as of this writing, and the receipt states the date beside each line so you always know how fresh the number you are budgeting from is.\n\nThe receipt is not just a table of prices — it is the auditable core of your budget, and it works like this:",
+      "id": "worked-example",
+      "title": "Worked example: 5,000 contacts",
+      "body": "A store with a 5,000-contact list, sending two campaigns a month, priced on three platforms from the December 2026 check.",
+      "table": {
+        "caption": "Sample annual budget at 5,000 contacts, month-to-month billing",
+        "columns": [
+          "Platform / line item",
+          "Monthly",
+          "Annual cost"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Constant Contact Standard",
+              "$110",
+              "$1,320 ($1,122 paid yearly)"
+            ],
+            "status": "working",
+            "recordKey": "budget-cc",
+            "evidenceRefs": [
+              "ev_037"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://sidebysend.com/constant-contact-pricing"
+          },
+          {
+            "cells": [
+              "MailerLite Comfort",
+              "$49",
+              "$588"
+            ],
+            "status": "working",
+            "recordKey": "budget-ml",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "Moosend Pro",
+              "$48",
+              "$576"
+            ],
+            "status": "working",
+            "recordKey": "budget-mo",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "10% overage buffer (on Moosend)",
+              "$4.80",
+              "$57.60"
+            ],
+            "status": "working",
+            "recordKey": "budget-buffer",
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://sidebysend.com/"
+          },
+          {
+            "cells": [
+              "Budget total (Moosend + buffer)",
+              "$52.80",
+              "$633.60"
+            ],
+            "status": "working",
+            "recordKey": "budget-total",
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://sidebysend.com/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-21"
+      }
+    },
+    {
+      "id": "hidden-fees",
+      "title": "Hidden fees to check before you set the number",
+      "body": "The plan price is rarely the whole bill. Four places to look before you finalise the budget.",
       "items": [
         {
-          "title": "Worked example: inputs in",
-          "body": "A shop with 8,000 stored contacts sending about 24,000 emails a month enters those two numbers. No other input is needed — the calculator prices each platform's plans at that exact contact band and send volume."
+          "title": "Contact counting",
+          "body": "Whether unsubscribed and bounced addresses still count toward your bill. ActiveCampaign, for accounts opened from November 2025, bills every contact; some platforms publish no rule at all."
         },
         {
-          "title": "The receipt out",
-          "body": "It returns a ranked list: each platform's monthly cost and its annual equivalent, computed from that vendor's published tiers. At this list size the shop is well past every free tier and into the paid plans — the entry paid band starts around $9–$25/month across platforms, with the largest self-serve plans topping out at $499/month — but the receipt gives the exact figure at 8,000 contacts, not a band."
+          "title": "Send allowances",
+          "body": "Going over the included sends costs per-email fees, typically around half a cent. Heavy senders should price sends, not just contacts."
         },
         {
-          "title": "The warnings beside it",
-          "body": "Where the real bill differs from the sticker price, the receipt says so — which platform bills overages, which pauses sending, which is running a limited-time promotion. Those warnings are inputs to the next step, not decoration."
+          "title": "Tier cliffs",
+          "body": "Growing past a tier's ceiling jumps you to the next published price, which can be a 50 to 100 percent increase in one month. Map your expected list growth against the ladder."
+        },
+        {
+          "title": "Add-ons",
+          "body": "SMS credits, extra seats and advanced reporting are often quoted separately. If you need one, ask for its price before you pick the plan."
         }
       ]
     },
     {
-      "id": "step-3-budget-headroom",
-      "title": "Step 3: Budget beyond the sticker price",
-      "body": "The calculator's figure is the honest core of the budget, but sticker prices hide four things that move the real bill. Set your budget line slightly above the calculated figure so the cushion is planned rather than absorbed as a surprise.",
-      "items": [
-        {
-          "title": "Free-plan cutoffs around 250 contacts",
-          "body": "The free tiers on the major platforms end at roughly 250 stored contacts. If your projection shows the list crossing that line, the budget's first month and its twelfth can differ by a whole plan price — budget from the paid figure the calculator returns, not from \"free\"."
-        },
-        {
-          "title": "Overage fees past plan limits",
-          "body": "Grow past your tier mid-cycle and most platforms bill the excess rather than wait for your next renewal. A cushion above the calculated figure is what keeps a growth month from becoming an unbudgeted invoice."
-        },
-        {
-          "title": "Mailchimp pausing sending",
-          "body": "Mailchimp does not always bill the excess — once overage limits are hit, it can pause your sending instead. A paused campaign is worse than an invoice, so the headroom you budget here buys deliverability of your schedule, not just price stability."
-        },
-        {
-          "title": "Promotions that expire",
-          "body": "Klaviyo's $1 first-month price is a limited-time promotional offer, not a plan rate. If your first invoice benefits from it, budget from the regular rate the calculator quotes — a promotion is not a run rate."
-        }
-      ]
-    },
-    {
-      "id": "step-4-billing-period",
-      "title": "Step 4: Choose the billing period deliberately",
-      "body": "Monthly versus annual billing is a real fork: most platforms discount the monthly rate when a year is paid up front, and the discount changes the yearly figure your budget states. Price both ways for the platforms you are considering before committing, because the annual saving is only real if the tier is right — paying annually for a tier you will outgrow in six months can cost more than staying monthly and stepping up.\n\nThe [email marketing cost comparison](/email-marketing-cost-comparison/) shows the verified, dated prices side by side for each platform, so the monthly-versus-annual decision is made from the same sourced arithmetic as the rest of the budget rather than from whichever checkout page you saw last. A practical rule: budget annually only where your growth projection keeps you inside the same contact tier for the year, and stay monthly where a tier break is likely."
-    },
-    {
-      "id": "step-5-recheck-trigger",
-      "title": "Step 5: Set a re-check trigger, not a one-off",
-      "body": "A budget is a figure with an expiry date. Two events invalidate it: your list passing a tier break, and a vendor changing its prices. Set both as triggers in your calendar now — when either fires, re-run the two inputs through the calculator and update the budget line; the whole re-check is a five-minute task, not a re-do.\n\nVendor price changes are the trigger you cannot predict, so the site maintains a price-change log that records each vendor's moves with dates. Checking it as part of the re-check means you learn the bill moved from a dated record rather than from a surprising invoice. This is also why every figure in your budget should keep its capture date: a budget line without a date is a number you cannot tell is stale."
-    },
-    {
-      "id": "scope-note",
-      "title": "What this budget covers — and what it does not",
-      "body": "Stated plainly so the budget is not quietly underfunded: these figures cover platform fees only. Agency retainers, content production — copy, design, photography — and legal sending obligations such as CAN-SPAM compliance sit outside the estimate entirely. If any of those apply to you, carry them as separate budget lines alongside the platform figure, and do not fold them into the calculator's number to make one tidy total; the platform figure is the line you can re-verify, and mixing unpriced work into it destroys that property."
-    },
-    {
-      "id": "where-next",
-      "title": "Where to go next",
-      "body": "Two pages on this site carry the rest. The [cost guide](/how-much-does-email-marketing-cost/) explains what drives the figures — contact tiers, send allowances, add-ons and annual billing — if you want the mechanics behind the receipt. The [comparison page](/email-marketing-cost-comparison/) shows the verified prices side by side when you are ready to commit to a platform and a billing period. One rule to carry with you: only quote platform prices the calculator or these pages state, with their capture dates attached — a budget built from dated, linked figures is one nobody has to take on faith."
+      "id": "faqs",
+      "title": "Budget planning questions",
+      "body": "Answers to what comes up when the numbers are on the table."
     }
   ],
   "faq": [
     {
-      "question": "Does the budget need a separate line for SMS?",
-      "answer": "Yes. SMS is priced separately from email on these platforms, so a plan that looks right for email can bill again for texts. The calculator prices email sending only — if you send text messages too, carry SMS as its own budget line rather than folding it into the platform figure."
+      "question": "How much should a small business budget for email marketing?",
+      "answer": "At 5,000 contacts, the platforms checked in December 2026 ran $48 to $110 a month, so $576 to $1,320 a year before add-ons. Adding a 10 percent buffer for overage charges, a realistic starting budget is roughly $650 to $1,450 a year. Your exact figure depends on your list size and platform."
+    },
+    {
+      "question": "Is annual billing cheaper than paying monthly?",
+      "answer": "Usually, yes. Constant Contact discounts 15 percent for annual billing, and ActiveCampaign's yearly rate saves $48 a year at 1,000 contacts on Starter. Annual billing only pays off if you would have kept the plan for the full year anyway — otherwise the monthly option's flexibility is worth more than the discount."
+    },
+    {
+      "question": "What percentage of a marketing budget goes to email?",
+      "answer": "There is no fixed rule, and any share-of-budget figure would be a guess. What this page can give is the platform line: at small list sizes the tool itself costs roughly $50 to $130 a month, leaving most of a small business's email budget free for design, copy and list growth rather than software."
+    },
+    {
+      "question": "How do I budget when my list is growing?",
+      "answer": "Price the tier your list will reach, not the one it is in today. A list growing past a tier's ceiling moves to the next published price overnight, so budget against your expected count in six to twelve months and treat today's price as the floor, not the plan."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Email Marketing Budget Planner – Costs by List Size",
+    "author": {
+      "@type": "Organization",
+      "name": "Email Marketing Cost Calculator"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Email Marketing Cost Calculator"
+    },
+    "url": "https://emailmarketingcostcalculator.com/email-marketing-budget/",
+    "datePublished": "2026-12-28"
+  }
 }

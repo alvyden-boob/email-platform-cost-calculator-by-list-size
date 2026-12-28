@@ -1,13 +1,12 @@
 {
   "title": "Contact Email Marketing Cost Calculator",
-  "description": "Write to Email Marketing Cost Calculator: report a wrong result, flag a platform price change, or ask a billing or privacy question.",
-  "h1": "Contact Email Marketing Cost Calculator",
-  "heroText": "This is an independent site run by its owner. Write through the form on this page and you reach the person who maintains the calculator and the price data behind it.",
-  "lastUpdated": "2026-12-11",
+  "description": "Write to the owner of Email Marketing Cost Calculator: report a wrong result, suggest a feature, or ask about a paid plan. The form on this page reaches the site directly.",
+  "h1": "Contact us",
+  "heroText": "The message form below goes straight to the site's own mailbox, kept by the site itself. Tell us what you need and include enough detail to act on it.",
   "ctas": [
     {
-      "label": "Back to the calculator",
-      "href": "/",
+      "label": "Send a message",
+      "href": "/contact/",
       "primary": true
     }
   ],
@@ -15,36 +14,30 @@
     {
       "id": "what-to-write",
       "title": "What to write about",
-      "body": "One place per kind of message, with what helps act on it.",
+      "body": "Use the form for anything about this site or its calculators, and include the details listed for your kind of message so it can be acted on.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Include the inputs you entered (contact count, monthly email volume, platform) and the result you expected. A specific input and expected output is usually enough to trace it."
+          "body": "Include the platform, the subscriber count you entered, the result you got and the result you expected."
         },
         {
-          "title": "A platform price change",
-          "body": "Tell us which platform and plan moved, and link or quote the page where you saw the new figure. Price corrections keep the tables current."
+          "title": "A missing feature or platform",
+          "body": "Name the platform or list size you wanted calculated."
         },
         {
-          "title": "A billing or refund question",
-          "body": "This site charges nothing — the calculator has no plans and nothing to subscribe to. If a charge on your statement relates to this site, include the amount, the date it was taken and the name shown on the statement."
+          "title": "A paid plan or billing question",
+          "body": "Include the plan name and, for billing, the date of the charge. See the [plans](/pricing/) first if your question is about what a plan includes."
         },
         {
-          "title": "Privacy or deletion",
-          "body": "Say what you want removed and the email the request concerns."
+          "title": "Privacy or deletion requests",
+          "body": "Say what data concerns you; see the [privacy policy](/privacy/) for what the site stores."
         }
       ]
     },
     {
       "id": "what-we-cannot-help",
       "title": "What this site cannot help with",
-      "body": "This site estimates platform costs; it is not affiliated with Mailchimp, Brevo, Klaviyo or any platform, and cannot change your subscription on another company's service, recover another platform's account, or advise on deliverability problems inside your sending tool. Take those to the platform's own support. Spam-compliance questions are covered by the FTC's [CAN-SPAM guide](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business)."
+      "body": "This site is an independent price calculator and is not affiliated with Mailchimp, Klaviyo or any other platform, so it cannot answer support questions about another company's account, change your subscription with them, or negotiate their prices. For those, contact the platform directly. Answers to form messages come from the owner; expect a reply within a few days."
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Contact Email Marketing Cost Calculator",
-    "dateModified": "2026-12-11"
-  }
+  ]
 }
