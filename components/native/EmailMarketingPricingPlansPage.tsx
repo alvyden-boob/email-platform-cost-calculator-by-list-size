@@ -207,19 +207,6 @@ const mailerliteRows: TierRow[] = [
   }),
 ];
 
-function SectionCards({ items }: { items: SectionItem[] }) {
-  return (
-    <div className="grid grid--2">
-      {items.map((item) => (
-        <div className="card" key={item.title}>
-          <h3>{item.title}</h3>
-          <p className="muted">{renderRich(item.body ?? "")}</p>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 function FaqItems({ items }: { items: SectionItem[] }) {
   return (
     <div className="faq">

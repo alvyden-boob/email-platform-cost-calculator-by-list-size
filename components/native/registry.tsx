@@ -4,24 +4,24 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 
 import type { PageContent } from "../../lib/content";
 
-import HomePage from "./HomePage.tsx";
-import ContactPage from "./ContactPage.tsx";
-import PricingPage from "./PricingPage.tsx";
-import PrivacyPage from "./PrivacyPage.tsx";
-import CookiesPage from "./CookiesPage.tsx";
-import RefundPolicyPage from "./RefundPolicyPage.tsx";
-import RefundPage from "./RefundPage.tsx";
-import TermsPage from "./TermsPage.tsx";
-import UpdatesPage from "./UpdatesPage.tsx";
-import MailchimpPricingCalculatorPage from "./MailchimpPricingCalculatorPage.tsx";
-import EmailCostGuidePage from "./EmailCostGuidePage.tsx";
-import EmailCostComparisonPage from "./EmailCostComparisonPage.tsx";
-import CheaperAlternativePage from "./CheaperAlternativePage.tsx";
-import KlaviyoPricingPage from "./KlaviyoPricingPage.tsx";
-import ActiveCampaignPricingPage from "./ActiveCampaignPricingPage.tsx";
-import ConstantContactPricingPage from "./ConstantContactPricingPage.tsx";
-import EmailMarketingBudgetPage from "./EmailMarketingBudgetPage.tsx";
-import EmailMarketingPricingPlansPage from "./EmailMarketingPricingPlansPage.tsx";
+import HomePage from "./HomePage";
+import ContactPage from "./ContactPage";
+import PricingPage from "./PricingPage";
+import PrivacyPage from "./PrivacyPage";
+import CookiesPage from "./CookiesPage";
+import RefundPolicyPage from "./RefundPolicyPage";
+import RefundPage from "./RefundPage";
+import TermsPage from "./TermsPage";
+import UpdatesPage from "./UpdatesPage";
+import MailchimpPricingCalculatorPage from "./MailchimpPricingCalculatorPage";
+import EmailCostGuidePage from "./EmailCostGuidePage";
+import EmailCostComparisonPage from "./EmailCostComparisonPage";
+import CheaperAlternativePage from "./CheaperAlternativePage";
+import KlaviyoPricingPage from "./KlaviyoPricingPage";
+import ActiveCampaignPricingPage from "./ActiveCampaignPricingPage";
+import ConstantContactPricingPage from "./ConstantContactPricingPage";
+import EmailMarketingBudgetPage from "./EmailMarketingBudgetPage";
+import EmailMarketingPricingPlansPage from "./EmailMarketingPricingPlansPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
