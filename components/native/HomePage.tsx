@@ -84,13 +84,10 @@ const ctas = content.ctas ?? [];
 const primaryCta = ctas.find((cta) => cta.primary);
 const quietCtas = ctas.filter((cta) => !cta.primary);
 
-// The approved lede is longer than one first screen should carry, so its first
-// sentence stays as the lede above the tool and the rest continues under it -
-// every word of the copy is still rendered, in order.
+// The approved lede is longer than one first screen should carry, so the whole
+// intro renders under the tool - every word of the copy is still rendered, and
+// the first screen carries only the hint line above the calculator.
 const heroText = content.heroText ?? "";
-const heroLedeEnd = heroText.indexOf(". ");
-const heroLede = heroLedeEnd === -1 ? heroText : heroText.slice(0, heroLedeEnd + 1);
-const heroRest = heroLedeEnd === -1 ? "" : heroText.slice(heroLedeEnd + 2);
 
 function Cards({ items }: { items: HomeItem[] }) {
   return (
@@ -361,7 +358,6 @@ export default function HomePage() {
                 <p className="muted small home-hero-hint">{renderRich(content.heroHint)}</p>
               ) : null}
             </div>
-            <p className="lead home-lede">{renderRich(heroLede)}</p>
             <p className="muted home-updated">
               Last checked <time dateTime={CAPTURED_AT}>3 December 2026</time> — rates
               updated when the site is rebuilt, straight from each vendor's pricing page.
@@ -372,7 +368,7 @@ export default function HomePage() {
             {calculator?.body ? (
               <p className="muted prose-measure home-calculator-note">{renderRich(calculator.body)}</p>
             ) : null}
-            {heroRest ? <p className="muted home-hero-rest">{renderRich(heroRest)}</p> : null}
+            {heroText ? <p className="lead home-hero-rest">{renderRich(heroText)}</p> : null}
           </div>
 
           {/* How it works renders alone; the capture-date section slots into

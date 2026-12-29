@@ -34,7 +34,7 @@
     {
       "id": "monthly-cost-conclusions",
       "title": "What each alternative costs per month by contact count (captured December 2026)",
-      "body": "The table gives conclusions, not the ladder: the cheapest published plan that fits each contact count on all five verified platforms, computed from prices captured 3 and 9 December 2026 from each vendor's own pricing page. Mailchimp's full per-tier ladder — every band with its dated monthly price — lives on the [Mailchimp pricing calculator](/platforms/mailchimp-pricing-calculator/) page, and this page links to it rather than reprinting the tiers.",
+      "body": "The table gives conclusions, not the ladder: the cheapest published plan that fits each contact count on all five verified platforms, computed from prices captured 3 and 9 December 2026 from each vendor's own pricing page — check any figure against the source it was read from: [Mailchimp pricing](https://mailchimp.com/pricing/), [Brevo pricing](https://www.brevo.com/pricing/), [Klaviyo pricing](https://www.klaviyo.com/pricing), [MailerLite pricing](https://www.mailerlite.com/pricing) and [Kit pricing](https://kit.com/pricing). Mailchimp's full per-tier ladder — every band with its dated monthly price — lives on the [Mailchimp pricing calculator](/platforms/mailchimp-pricing-calculator/) page, and this page links to it rather than reprinting the tiers.",
       "ratesTable": true
     },
     {
