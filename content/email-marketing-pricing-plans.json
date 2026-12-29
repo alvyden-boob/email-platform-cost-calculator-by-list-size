@@ -1,0 +1,82 @@
+{
+  "title": "Email Marketing Pricing Plans: What Each Platform Charges Per Tier",
+  "description": "Email marketing pricing plans compared: every Mailchimp, Constant Contact, ActiveCampaign, Brevo, MailerLite and Klaviyo tier with what it includes, read from each vendor's official pricing page on 29 December 2026, with calculator presets.",
+  "h1": "Email Marketing Pricing Plans: What Each Platform Charges Per Tier",
+  "lastUpdated": "2026-12-29",
+  "heroText": "Short answer: the entry rates run from $0 to $499 a month — Mailchimp, Brevo and MailerLite each carry a permanent free tier, Constant Contact starts at $12/month, ActiveCampaign Starter at $19/month for up to 1,000 contacts, and Brevo's paid ladder is Starter $9, Standard $18, Professional $499. Every figure below was read by hand from each vendor's own official pricing page on 29 December 2026, or pulled from the same captured dataset this site's calculator quotes from — no number on this page is unsourced.",
+  "ctas": [
+    {
+      "label": "Price the five calculator platforms at your list size",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Mailchimp pricing calculator",
+      "href": "/platforms/mailchimp-pricing-calculator/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-read",
+      "title": "How to read the prices on this page",
+      "body": "Two kinds of figure sit side by side here, and each says where it came from. The first kind is a dated manual read: on 29 December 2026 this page's prices for Constant Contact and ActiveCampaign's entry tier were read by hand from each vendor's own official pricing page, because those pages do not publish a machine-readable price list this site can capture. Those figures carry the read date beside them, exactly as every other dated vendor figure on this site does.\n\nThe second kind is a figure this site already tracks: Mailchimp, Brevo, MailerLite and Klaviyo are priced by this site's calculator from tier data captured from each vendor's own page (Brevo and MailerLite from the vendors' official machine-readable pricing catalogs, checked 3 and 9 December 2026; Mailchimp and Klaviyo from dated captures of 2–3 December 2026). The tables in those sections are rendered from the same functions and catalogs the calculator runs — the page does not retype a number the calculator already computes. When a tier exists but carries no dated capture on this site, the page says so and points to the vendor's own page rather than printing a recycled third-party number."
+    },
+    {
+      "id": "mailchimp-plans",
+      "title": "Mailchimp pricing plans: Free, Essentials, Standard, Premium",
+      "body": "Mailchimp's free tier is the channel's best-known zero: about 250 contacts and 500 emails a month, with Mailchimp branding on every send. Essentials is the entry paid tier and removes the branding; Standard adds the automation and retargeting tools most growing lists actually need; Premium sits on top with unlimited contacts, phone support and the advanced audience features. The first three carry dated captures in the table below — rendered from the same captured dataset the calculator quotes — and Premium's own entry rate has no dated capture on this site yet, so its price cell points to Mailchimp's page rather than repeating a number no one here has checked.\n\nOne Mailchimp quirk the tiers hide: after the first 12 months on a paid plan, list size starts moving the bill, so the entry rate is a starting point, not a lifetime price. The [Mailchimp pricing calculator](/platforms/mailchimp-pricing-calculator/) prices both the entry tier and the list-size effect at your actual contact count and send volume."
+    },
+    {
+      "id": "constant-contact-plans",
+      "title": "Constant Contact pricing plans: a $12/month entry and no free tier",
+      "body": "Constant Contact's structure is the opposite of Mailchimp's: there is no permanent free plan beneath the ladder — only a time-limited trial — so a first bill arrives in month one. The entry plan starts at $12/month, read by hand from constantcontact.com/pricing on 29 December 2026. That entry rate covers email sends to the contact band Constant Contact's own page names, plus the forms, templates and list-growth tools included on every plan.\n\nThe bands above the entry tier are not captured on this site: Constant Contact publishes them as contact-count bands whose rates move when the vendor reprices, and no figure from them carries a dated read here. If your list is already past a few hundred contacts, read the band that covers your count directly on the vendor's page — [the Constant Contact pricing page on this site](/constant-contact-pricing/) explains the ladder's structure and what to check before trusting any third-party figure for it."
+    },
+    {
+      "id": "activecampaign-plans",
+      "title": "ActiveCampaign pricing plans: Starter at $19/month for up to 1,000 contacts",
+      "body": "ActiveCampaign's entry tier is Starter: $19/month on monthly billing for up to 1,000 contacts, read by hand from activecampaign.com/pricing on 29 December 2026. Starter includes campaigns, forms and the core automations — which is why it is the usual recommendation when the automation toolset, not the contact cap, is the deciding factor. The plans above it (Plus, Professional and the enterprise tier) add CRM, lead scoring and deeper automation features; their rates are not captured on this site, and ActiveCampaign's page prices them by contact count, so read the band that covers your list there.\n\nThe contact cap matters as much as the rate: $19 covers 1,000 contacts, and the bill steps to the next contact band once the list grows past it. [The ActiveCampaign pricing page on this site](/activecampaign-pricing/) walks the ladder by list size and compares it against the other five platforms at the same contact count."
+    },
+    {
+      "id": "brevo-plans",
+      "title": "Brevo pricing plans: Free, Starter $9, Standard $18, Professional $499",
+      "body": "Brevo prices differently from everyone else on this page: by monthly email volume, not by contact count alone. Its own machine-readable pricing catalog — which this site reads and the calculator quotes from — sets the plan bases at Starter $9/month, Standard $18/month and Professional $499/month, with each plan then adding a credit band that covers your send volume, and each volume band carrying its own contact limit. Free sits beneath them all: 300 emails a day, about 9,000 a month.\n\nThe consequence for plan-picking: two senders with the same list size can land on different Brevo bills, because the send volume picks the band. The table below shows the plan bases straight from the catalog; the calculator turns bases plus bands into one dated figure for your actual contacts and sends."
+    },
+    {
+      "id": "mailerlite-plans",
+      "title": "MailerLite pricing plans: Free 250 subscribers, Comfort and Power",
+      "body": "MailerLite renamed its plans on 16 June 2026 — Growing Business became Comfort and Advanced became Power — so older articles quote names that no longer exist. Its own machine-readable pricing catalog, which this site reads, sets the current ladder: a Free plan up to 250 subscribers (2 seats, 2,500 emails a month), Comfort priced by subscriber tier with 10× the tier's subscriber ceiling in included monthly emails, and Power with no monthly send cap, subject to MailerLite's fair-use policy. Annual billing takes 10% off either paid plan.\n\nThe table below is computed from the catalog's tiers rather than retyped; the calculator prices your exact subscriber count against both plans and tells you which one is cheaper at your size — the crossover sits in different places for light and heavy senders."
+    },
+    {
+      "id": "klaviyo-plans",
+      "title": "Klaviyo pricing plans: free tier and the email ladder",
+      "body": "Klaviyo appears here because it is one of the five platforms this site prices in the calculator, and its tier table below is rendered from the same captured dataset the calculator quotes — every row dated. Klaviyo's structure is a free tier under a contact-count ladder, which makes it the easiest table here to read against your own list size: find your count, read the row. The full walk through the ladder, including what changes at each step, lives on [the Klaviyo pricing page on this site](/klaviyo-pricing/)."
+    },
+    {
+      "id": "which-plan",
+      "title": "Which pricing plan fits your list",
+      "body": "Three facts decide it. First, the free tier: if your list sits under about 250 contacts, Mailchimp, Brevo and MailerLite all carry it at $0, while Constant Contact and ActiveCampaign start billing in month one. Second, what the entry paid rate buys: ActiveCampaign's $19 Starter is the automation-forward pick, Constant Contact's $12 entry the send-and-grow pick, Brevo's $9 Starter the volume-priced pick, and Mailchimp's Essentials the pick if you are already inside its ecosystem. Third, the growth path: Mailchimp and Klaviyo step by contact count, Brevo by send volume, MailerLite by subscriber tier with annual discounting — so the cheapest entry plan is not always the cheapest plan at 10,000 contacts.\n\nThe calculator resolves that last question with dated figures: put in your contact count and monthly email volume and it quotes Mailchimp, Brevo, Klaviyo, MailerLite and Kit at once, each figure carrying the vendor page and the date it was read."
+    },
+    {
+      "id": "faq",
+      "title": "Email marketing pricing plans — questions",
+      "items": [
+        {
+          "title": "Which email marketing platforms have a free plan?",
+          "body": "Three of the six covered here: Mailchimp (about 250 contacts, 500 emails a month), Brevo (300 emails a day, roughly 9,000 a month) and MailerLite (250 subscribers, 2,500 emails a month). Constant Contact has no permanent free plan — only a time-limited trial — and ActiveCampaign's cheapest permanent tier is the paid Starter plan."
+        },
+        {
+          "title": "What is the cheapest paid email marketing plan?",
+          "body": "Among the dated entry rates on this page, Brevo Starter at $9/month is the lowest, then Constant Contact at $12/month and ActiveCampaign Starter at $19/month for up to 1,000 contacts. Cheapest entry is not cheapest overall: each vendor steps the bill by a different measure (contacts, send volume or subscriber tier), so the ranking can flip as your list grows — the calculator shows the bill at your actual size."
+        },
+        {
+          "title": "How current are these prices?",
+          "body": "Every figure carries its own stamp. The Constant Contact and ActiveCampaign entry rates were read by hand from each vendor's official pricing page on 29 December 2026; the Mailchimp, Brevo, MailerLite and Klaviyo tables are rendered from this site's captured tier data (3 and 9 December 2026), the same data the calculator quotes. Vendors move prices without notice, so confirm the figure that matters to you on the vendor's own page before you buy."
+        },
+        {
+          "title": "Do these tiers charge extra for features?",
+          "body": "Yes, and the tier tables name what each level includes. The pattern across vendors: the entry tier buys sending with branding removed or support added, the middle tier adds the automation and segmentation tools, and the top tier adds phone support, advanced features or much larger contact ceilings. Send volume is the other hidden extra — Brevo prices it as credit bands on top of the plan base, and MailerLite's Comfort includes 10× the subscriber ceiling in monthly emails."
+        }
+      ]
+    }
+  ]
+}

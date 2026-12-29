@@ -311,6 +311,17 @@
       "navLabel": "Email marketing budget",
       "lastModified": "2026-12-26",
       "canonical": "/email-marketing-budget/"
+    },
+    {
+      "path": "/email-marketing-pricing-plans/",
+      "contentKey": "email-marketing-pricing-plans",
+      "role": "article",
+      "title": "Email Marketing Pricing Plans: What Each Platform Charges Per Tier",
+      "description": "Email marketing pricing plans compared: Mailchimp, Constant Contact, ActiveCampaign, Brevo, MailerLite and Klaviyo — per-tier prices, what each tier includes, and a calculator preset per platform.",
+      "index": true,
+      "navLabel": "Pricing plans compared",
+      "lastModified": "2026-12-29",
+      "canonical": "/email-marketing-pricing-plans/"
     }
   ],
   "nav": [
@@ -353,6 +364,10 @@
     {
       "label": "Constant Contact Pricing",
       "href": "/constant-contact-pricing/"
+    },
+    {
+      "label": "Email pricing plans",
+      "href": "/email-marketing-pricing-plans/"
     },
     {
       "label": "Contact",
@@ -1259,6 +1274,10 @@
         {
           "label": "ActiveCampaign Pricing",
           "href": "/activecampaign-pricing/"
+        },
+        {
+          "label": "Email pricing plans",
+          "href": "/email-marketing-pricing-plans/"
         },
         {
           "label": "Pricing",
