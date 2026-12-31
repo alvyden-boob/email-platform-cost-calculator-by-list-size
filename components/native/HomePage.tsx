@@ -359,7 +359,7 @@ export default function HomePage() {
             </div>
             <p className="muted home-updated">
               Last checked <time dateTime={CAPTURED_AT}>3 December 2026</time> — rates
-              updated when the site is rebuilt, straight from each vendor's pricing page.
+              refresh on each rebuild.
             </p>
             <section className="home-tool" id="calculator">
               <CostCalculator strings={t} language={config.language} />
