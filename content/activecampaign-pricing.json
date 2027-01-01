@@ -3,7 +3,7 @@
   "description": "The full ActiveCampaign price ladder by contact count, with dated sources, plus cost comparisons against Mailchimp, Brevo, Klaviyo, MailerLite and Kit.",
   "h1": "ActiveCampaign Pricing: Full Price Ladder by List Size",
   "lastUpdated": "2026-12-12",
-  "heroText": "Short answer: ActiveCampaign's entry tier is the Starter plan at $19/month for 1,000 contacts on monthly billing, read from ActiveCampaign's own pricing page on 12 December 2026 (confirm stamp — captured from the vendor's official page). There is no permanent free plan below it, so a first bill arrives in month one. This page walks the full price ladder by contact count, sets it against the five platforms this site prices, and hands off to the free calculator for an exact bill at your own numbers.",
+  "heroText": "Short answer: ActiveCampaign's entry tier is the Starter plan, sold on a 1,000-contact floor at monthly billing, read from ActiveCampaign's own pricing page on 12 December 2026 (confirm stamp — captured from the vendor's official page). There is no permanent free plan below it, so a first bill arrives in month one. This page walks the full price ladder by contact count, sets it against the five platforms this site prices, and hands off to the free calculator for an exact bill at your own numbers.",
   "ctas": [
     {
       "label": "Price the five covered platforms",
@@ -19,7 +19,7 @@
     {
       "id": "short-answer",
       "title": "What ActiveCampaign costs right now",
-      "body": "As read on 12 December 2026 from ActiveCampaign's own pricing page (activecampaign.com/pricing), the cheapest permanent plan is Starter: $19/month on monthly billing for up to 1,000 contacts, with campaigns, forms and core automations included. That figure carries a confirm stamp: it was captured directly from the vendor's official page on the date shown, not estimated.\n\nTwo things sit beside that headline rate. First, the entry plan is sold with a 1,000-contact floor — a 500-contact list pays the same $19, because there is no smaller paid band. Second, annual billing discounts the monthly rate, which is worth checking only if the tier will still fit your list in a year. Every other figure on this page carries the same source, the same date and the same stamp, and none of them is repeated in a second section."
+      "body": "As read on 12 December 2026 from ActiveCampaign's own pricing page (activecampaign.com/pricing), the cheapest permanent plan is Starter: $19/month on monthly billing for up to 1,000 contacts, with campaigns, forms and core automations included. That figure carries a confirm stamp: it was captured directly from the vendor's official page on the date shown, not estimated.\n\nTwo things sit beside that headline rate. First, the entry plan is sold with a 1,000-contact floor — a 500-contact list pays the same entry rate, because there is no smaller paid band. Second, annual billing discounts the monthly rate, which is worth checking only if the tier will still fit your list in a year. Every other figure on this page carries the same source, the same date and the same stamp, and none of them is repeated in a second section."
     },
     {
       "id": "price-ladder",
@@ -32,7 +32,7 @@
         },
         {
           "title": "1,000 contacts — the entry tier",
-          "body": "$19/month on monthly billing — the Starter rate captured in the short answer above, from ActiveCampaign's own page on 12 December 2026."
+          "body": "The Starter entry rate captured in the short answer above, on monthly billing, from ActiveCampaign's own page on 12 December 2026 — the smallest band on the ladder."
         },
         {
           "title": "2,500 contacts",
@@ -51,12 +51,12 @@
     {
       "id": "price-per-contact",
       "title": "Price per contact at each tier: each band's monthly price divided by that band's contact cap",
-      "body": "Divide each ladder band's monthly price by that band's contact cap and you get what one stored contact costs per month on the Starter plan: $19 ÷ 1,000 = $0.019 per contact per month; $35 ÷ 2,500 = $0.014; $59 ÷ 5,000 = $0.0118; $89 ÷ 10,000 = $0.0089. Every dividend in those divisions is a rate read from activecampaign.com/pricing on 12 December 2026 with a confirm stamp; the per-contact results are plain arithmetic on those captured figures, not separately captured rates.\n\nThe 500-contact case behaves differently, and the ladder above says why: there is no 500-contact band, so such a list bills at the 1,000-contact floor and pays $19. Its effective rate is therefore $19 ÷ 500 = $0.038 per contact per month — more than twice the entry tier's $0.019 — because the floor bills for 1,000 contacts regardless of how many are stored. Per contact, ActiveCampaign's Starter plan gets cheaper at every step up the captured ladder, and the cheapest place to stand on it is the largest band your list actually fits."
+      "body": "Divide each ladder band's monthly price by that band's contact cap and you get what one stored contact costs per month on the Starter plan: the entry rate ÷ 1,000 = $0.019 per contact per month; $35 ÷ 2,500 = $0.014; $59 ÷ 5,000 = $0.0118; the 10,000-contact ladder rate ÷ 10,000 = $0.0089. Every dividend in those divisions is a rate read from activecampaign.com/pricing on 12 December 2026 with a confirm stamp; the per-contact results are plain arithmetic on those captured figures, not separately captured rates.\n\nThe 500-contact case behaves differently, and the ladder above says why: there is no 500-contact band, so such a list bills at the 1,000-contact floor and pays the entry rate. Its effective rate is therefore that entry rate ÷ 500 = $0.038 per contact per month — more than twice the entry tier's $0.019 — because the floor bills for 1,000 contacts regardless of how many are stored. Per contact, ActiveCampaign's Starter plan gets cheaper at every step up the captured ladder, and the cheapest place to stand on it is the largest band your list actually fits."
     },
     {
       "id": "annual-vs-monthly",
       "title": "Annual vs monthly billing side by side: same tier, 12-month total and annual savings",
-      "body": "Held to the same tier and multiplied out to a 12-month total on monthly billing, the captured bands come to: 1,000 contacts, $19 × 12 = $228 a year; 2,500 contacts, $35 × 12 = $420; 5,000 contacts, $59 × 12 = $708; 10,000 contacts, $89 × 12 = $1,068. The four monthly rates those totals are built on are the captured confirms from activecampaign.com/pricing read on 12 December 2026; the totals are arithmetic on them and nothing else.\n\nWhat this section deliberately does not show is an annual-billing column, and that is a dataset limit, not an oversight. ActiveCampaign does discount annual billing, but this site's captured dataset holds monthly-billing rates only, so an annual price or a discount percentage here would be invented rather than read from the vendor's page. The annual column will be filled at the next vendor-page re-read, once annual rates are captured with their own date and stamp; until then no estimate stamp appears here, because nothing on this page is estimated."
+      "body": "Held to the same tier and multiplied out to a 12-month total on monthly billing, the captured bands come to: 1,000 contacts, the entry rate × 12 = $228 a year; 2,500 contacts, $35 × 12 = $420; 5,000 contacts, $59 × 12 = $708; 10,000 contacts, the ladder's 10,000-contact rate × 12 = $1,068. The four monthly rates those totals are built on are the captured confirms from activecampaign.com/pricing read on 12 December 2026; the totals are arithmetic on them and nothing else.\n\nWhat this section deliberately does not show is an annual-billing column, and that is a dataset limit, not an oversight. ActiveCampaign does discount annual billing, but this site's captured dataset holds monthly-billing rates only, so an annual price or a discount percentage here would be invented rather than read from the vendor's page. The annual column will be filled at the next vendor-page re-read, once annual rates are captured with their own date and stamp; until then no estimate stamp appears here, because nothing on this page is estimated."
     },
     {
       "id": "real-bill-2500",
