@@ -24,13 +24,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // siteConfig.routes still belong in the sitemap. /mailchimp-pricing/ is the
   // Mailchimp pricing guide written with the 2 Jan 2027 growth turn; the
   // filter skips any URL the config already lists, so none prints twice.
-  const standaloneGuides: MetadataRoute.Sitemap = [
+  // The guide entries get their own annotated constant: an inline literal
+  // chained straight into .filter() is inferred before the annotation can
+  // narrow it, so "monthly" widens to string and the assignment fails to
+  // type-check (TS2322, the build this fixes).
+  const standaloneGuideEntries: MetadataRoute.Sitemap = [
     {
       url: absoluteSiteUrl("/mailchimp-pricing/"),
       lastModified: "2027-01-02",
       changeFrequency: "monthly",
       priority: 0.7,
     },
-  ].filter((guide) => !primary.some((entry) => entry.url === guide.url));
+  ];
+  const standaloneGuides: MetadataRoute.Sitemap = standaloneGuideEntries.filter(
+    (guide) => !primary.some((entry) => entry.url === guide.url),
+  );
   return [...primary, ...standaloneGuides, ...locales];
 }
