@@ -311,6 +311,17 @@
       "navLabel": "Email marketing budget",
       "lastModified": "2026-12-26",
       "canonical": "/email-marketing-budget/"
+    },
+    {
+      "path": "/mailchimp-pricing/",
+      "contentKey": "mailchimp-pricing",
+      "role": "guide",
+      "title": "Mailchimp Pricing 2027: What Each Plan Actually Costs",
+      "description": "Mailchimp pricing explained: Free plan limits, Essentials, Standard and Premium prices by contact tier in USD/month, dated and read from Mailchimp's own pricing page.",
+      "index": true,
+      "navLabel": "Mailchimp pricing",
+      "lastModified": "2027-01-02",
+      "canonical": "/mailchimp-pricing/"
     }
   ],
   "nav": [
