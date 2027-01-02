@@ -21,6 +21,7 @@ import KlaviyoPricingPage from "./KlaviyoPricingPage.tsx";
 import ActiveCampaignPricingPage from "./ActiveCampaignPricingPage.tsx";
 import ConstantContactPricingPage from "./ConstantContactPricingPage.tsx";
 import EmailMarketingBudgetPage from "./EmailMarketingBudgetPage.tsx";
+import MailchimpPricingGuidePage from "./MailchimpPricingGuidePage.tsx";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -53,5 +54,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/activecampaign-pricing/": ActiveCampaignPricingPage,
   "/constant-contact-pricing/": ConstantContactPricingPage,
   "/email-marketing-budget/": EmailMarketingBudgetPage,
+  "/mailchimp-pricing/": MailchimpPricingGuidePage,
 };
 
