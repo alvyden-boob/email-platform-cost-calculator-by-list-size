@@ -19,7 +19,7 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { renderRich } from "../site/richText";
 
-const t = uiStringsFor(config.language);
+const t = uiStringsFor(config.language ?? "en");
 
 type SectionItem = { title?: string; body?: string };
 type CaptureTableData = {
